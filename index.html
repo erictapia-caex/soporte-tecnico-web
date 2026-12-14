@@ -6953,6 +6953,16 @@ V3D.culata=new Viewer(function(P,K){var T=K.T,Y=HQ.paint(T),S=HQ.steel(T),SM=HQ.
   if(window.flechaFR)window.flechaFR(P,K,14.2,[0,8.9,HZ1+.08],false);
 });
 V3D.culata.real=true;V3D.culata.hq=true;V3D.culata.hDir=[.55,.45,1];V3D.culata.dDir=[.45,.3,1];V3D.culata.fitArmado=true;V3D.culata.fitK=1.1;V3D.culata.fitD=1.25;
+// Botón SIN TAPA (pedido de Eric): oculta la tapa de válvulas y su base para ver balancines, varillas e inyector
+(function(){var OC={T1:1,T2:1,T3:1,T4:1,B4:1,B4A:1,B4B:1,B2:1,M1:1,M4:1,M5:1,M30:1,M19:1,M22:1,M23:1,M24:1,M25:1};
+  function aplicar(){var V=V3D.culata;(V.parts||[]).forEach(function(p){if(OC[p.userData.n])p.visible=!V.sinTapa;});
+    if(V.bl)[].forEach.call(V.bl.children,function(b){var n=b.dataset&&b.dataset.n||b.textContent.trim();if(OC[n])b.style.display=V.sinTapa?'none':'';});}
+  function poner(){var c=document.querySelector('#conj-culata .v3d');if(!c||c.querySelector('.btn-tapa'))return;
+    var b=document.createElement('button');b.type='button';b.className='btn-tapa';b.textContent='SIN TAPA';
+    b.style.cssText='position:absolute;top:52px;right:118px;z-index:4;width:84px;padding:9px 0;font-weight:bold;font-size:13px;border:0;border-radius:8px;background:#1f2328;color:#ffb020;box-shadow:0 2px 4px rgba(0,0,0,.3);text-align:center;cursor:pointer';
+    b.onclick=function(){var V=V3D.culata;V.sinTapa=!V.sinTapa;b.textContent=V.sinTapa?'CON TAPA':'SIN TAPA';b.style.background=V.sinTapa?'#ffb020':'#1f2328';b.style.color=V.sinTapa?'#1f2328':'#ffb020';aplicar();};
+    c.appendChild(b);setInterval(function(){if(V3D.culata.sinTapa)aplicar();},700);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poner);else setTimeout(poner,0);})();
 V3D.culata.keep={};['1','2','3','4','5','6','7','8','9','10','11','12','13','14','G1','G3','G4','G5','G6','G7','G8','G9','W12','W13','W18','K7','K8','K9','K16','L1','L2','L3','R1','R1A','R1B','R1C','R2','R3','R4','R5','R6','R7','R8','R9','R9A','R10','R11','R12','R13','R14','B1','B2','B3','B4','B4A','B4B','T1','T2','T3','T4','N1','N1A','N1B','N1C','N2','N3','N4','N5','M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12','M13','M14','M15','M16','M17','M18','M19','M20','M21','M22','M23','M24','M25','M27','M28','M29','M30','M31'].forEach(function(c){V3D.culata.keep[c]=1;});
 V3D.culata.colors={'3':0xe8b100,'13':0xe6e9ec,'4':0xb7a07a,'2':0xb08d57,'7':0xb08d57,'8':0x111111,'G9':0x8a8f94,'W12':0xc6cbd0,'W18':0x111111,'G5':0x3a2a22,'G8':0x6a5a2a,'B4':0xe8b100,'T1':0xe8b100,'M25':0x111111,'R2':0xb87333,'R1C':0xb08d57,'L1':0x9a9fa5};
 // ===== Modelo: MÚLTIPLE DE ESCAPE 3516B (SEBP27900389) — vista real =====
