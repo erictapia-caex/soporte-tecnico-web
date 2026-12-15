@@ -8961,7 +8961,7 @@ V3D.enfria=new Viewer(function(P,K){var T=K.T,ZN=HQ.zinc(T);
   // MAS · caja de agua delantera 278-0539 (HOUSING-OIL COOLER del 160-9849, así viene en el 3D del SIS en lugar de la tapa 7N-4939), con su resalte de salida hacia afuera
   var mas=grp();mas.add(xc(10.8,87.7,89.2,SIE,EY,EZ));mas.add(xc(8.6,89.2,93.8,SIE,EY,EZ));mas.add(xc(10.0,93.8,95.3,SIE,EY,EZ));
   mas.add(xc(7.0,89.5,97.4,SIE,29.6,8.5,40));mas.add(box(7.5,12,9,1,SIE,[93.2,29.6,3.5]));
-  mas.add(xc(4.8,93.5,96.7,SIE,40.5,-1));
+  mas.add(xc(4.8,93.5,96.7,SIE,40.5,-3.5));
   P('MAS',[12,22,0],mas);
   // ===== SALIDA DE AGUA DELANTERA (160-9849): tubo 8N-7641, brida 8N-0386, adaptador 1W-1475 con llave de drenaje y codo 4W-7722 hacia abajo =====
   P('A1',[22,22,10],xc(6.1,97.4,104.5,GRN,29.6,8.5,40));
@@ -8976,9 +8976,9 @@ V3D.enfria=new Viewer(function(P,K){var T=K.T,ZN=HQ.zinc(T);
   // M5 · 8 pernos 8S-9191 (4 pulg) con la cabeza adelante
   for(var i=0;i<8;i++){var a=i*Math.PI/4+Math.PI/8;var o=P('M5',[18,22,0],bolt(10.2,.42,[95.3,EY+8.3*Math.sin(a),EZ+8.3*Math.cos(a)],[1,0,0]));if(i)nb(o);}
   // MOS · codo 7N-5416 (381-8703): desde la tapa delantera hacia adelante y baja a su brida rectangular
-  var mos=grp();mos.add(xc(5.6,96.7,97.9,MOS,40.5,-1));
-  mos.add(path([['L',[97.8,40.5,-1],[104,40.5,-1]],['Q',[104,40.5,-1],[112,40.5,-1],[112,32.5,-1]],['L',[112,32.5,-1],[112,30.1,-1]]],4.5,MOS));
-  mos.add(box(15,1.6,20,.5,MOS,[112,29.4,-1]));
+  var mos=grp();mos.add(xc(5.6,96.7,97.9,MOS,40.5,-3.5));
+  mos.add(path([['L',[97.8,40.5,-3.5],[104,40.5,-3.5]],['Q',[104,40.5,-3.5],[112,40.5,-3.5],[112,32.5,-3.5]],['L',[112,32.5,-3.5],[112,30.1,-3.5]]],4.5,MOS));
+  mos.add(box(15,1.6,13,.5,MOS,[112,29.4,-4.6]));
   P('MOS',[20,26,0],mos);
   // MOE · codo 369-9509 (381-8703) en el cabezal trasero, lado de afuera; sigue hacia adelante con el tubo 7W-1930
   var moe=grp();moe.add(box(10.6,12.8,1.4,.3,SIE,[-16.3,34.7,7.0]));moe.add(xc(4.4,-19.2,-7.3,SIE,35.75,7.6,40));moe.add(capX(4.4,-19.2,35.75,7.6,-1,.55,SIE));
