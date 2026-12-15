@@ -8965,136 +8965,152 @@ V3D.compac.colors={'2':0x5a5f66,'4':0x5a5f66,'5':0xb9bdc2,'10':0x8d949b,'12':0xb
 V3D.compac.metal={'16':.15,'17':.15,'3':0,'8':0,'11':.2,'7':0};V3D.compac.rough={'16':.55,'17':.55,'3':.85,'8':.8,'7':.85};
 // ===== Modelo: VÁLVULA DE EMBRAGUE DE TRABA 8E-6146 (SEBP27900909) — según despiece SIS =====
 // Ejes reales del camión (como el 3D del SIS): +X = FRENTE, Y = arriba, +Z = lado derecho. 1 unidad = 20 mm; origen = (4330, 362, 171 mm) del 3D.
-// Forma tomada del 3D del SIS: bloque principal 1 (153×148×122 mm) con la cara delantera de montaje (sellos L5); bloque elevado 6 arriba adelante;
-// domo 25 (CAT 6Y-4539) hacia la derecha sobre brida cuadrada de 4 pernos; 4 lumbreras redondas en la cara izquierda; toma de presión 18 atrás.
+// Medidas sacadas de vistas ortogonales del 3D del SIS (frente, atrás, arriba, abajo, izquierda, derecha):
+//  bloque principal 1: x 4285-4436, y 257-389, z 46-145 · bloque superior 6 (atrás) x 4340-4404, y 389-451 · barra delantera x 4404-4446, y 376-451, z 46-197
+//  resalte del codo L1 arriba (x 4421, z 76) · domo 25: centro (x 4371, y 316), Ø116 en la base, Ø100 en la punta, z 157-296 · brida de 121 mm con 4 pernos.
 V3D.valvtr=new Viewer(function(P,K){
   var T=K.T,g,i,Y=HQ.paint(T),S=HQ.steel(T),SM=HQ.steel(T,0xc6cbd0,.3),SD=HQ.steel(T,0x8f969d,.45),ZN=HQ.zinc(T),BK=HQ.black(T),
-      OR=new T.MeshStandardMaterial({color:0x111111,roughness:.6}),RB=HQ.rubber(T),GR=new T.MeshStandardMaterial({color:0x2f9a44,roughness:.45,metalness:.1}),
-      HX=HQ.steel(T,0x9aa0a6,.35);
+      GB=new T.MeshStandardMaterial({color:new T.Color(0xa9adb1).convertSRGBToLinear(),metalness:.35,roughness:.55,envMapIntensity:.8}),
+      GF=new T.MeshStandardMaterial({color:new T.Color(0xbfc3c7).convertSRGBToLinear(),metalness:.6,roughness:.35,envMapIntensity:1}),
+      OR=new T.MeshStandardMaterial({color:0x111111,roughness:.6}),RB=HQ.rubber(T),GR=new T.MeshStandardMaterial({color:0x2fb04a,roughness:.45,metalness:.05}),
+      HX=HQ.steel(T,0x9aa0a6,.35),HOLE=new T.MeshStandardMaterial({color:0x1a1a1a,roughness:.9});
   function M(geo,m){return HQ.mesh(geo,m);}
   function grp(){return new T.Group();}
   function ori(o,d){o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(d[0],d[1],d[2]).normalize());return o;}
   function pos(o,p){o.position.set(p[0],p[1],p[2]);return o;}
   function at(o,p,d){var g=grp();g.add(o);if(d)ori(g,d);return pos(g,p);}
   function cy(r,h,m,s,r2){return M(new T.CylinderGeometry(r2!=null?r2:r,r,h,s||32),m);}
+  function box(w,h,d,m,p,r){var b=HQ.rblock(T,w,h,d,r||.12,m);b.position.set(p[0],p[1],p[2]);return b;}
   function hex(r,h,m){var g=grp();g.add(M(new T.CylinderGeometry(r,r,h*.8,6),m||HX));var c=M(new T.CylinderGeometry(r*.86,r,h*.2,6),m||HX);c.position.y=h*.5;g.add(c);return g;}
   function HW(n,off,o){P(n,off,o).userData.nb=true;}
   function bolt(L,r){return HQ.hexBolt(T,L,r,ZN);}
   function sbolt(L,r){var g=grp();g.add(cy(r,L,ZN,16));var h=cy(r*1.5,r*1.6,ZN,28);h.position.y=L/2+r*.8;g.add(h);var k=M(new T.CylinderGeometry(r*.6,r*.6,r*.3,6),BK);k.position.y=L/2+r*1.52;g.add(k);return g;}
-  // tapón ORB: collar + cabeza hexagonal; eje +Y (sale de la cara)
-  function plug(r){var g=grp();var c=cy(r*1.15,r*.25,SM,28);c.position.y=r*.12;g.add(c);var h=hex(r*1.05,r*.75);h.position.y=r*.25+r*.37;g.add(h);var s=cy(r*.82,r*.9,SD,20);s.position.y=-r*.45;g.add(s);return g;}
+  // tapón ORB al ras (como se ve en el 3D): cara plana con hexágono interior; eje +Y sale de la cara
+  function fplug(r){var g=grp();var c=cy(r,.1,GF,36);c.position.y=.05;g.add(c);var hx=M(new T.CylinderGeometry(r*.42,r*.42,.04,6),HOLE);hx.position.y=.1;g.add(hx);var s=cy(r*.85,r*.9,SD,20);s.position.y=-r*.45;g.add(s);return g;}
   function oring(R,r){return M(new T.TorusGeometry(R,r,10,40).rotateX(Math.PI/2),OR);}
-  function spot(R){var g=grp();g.add(cy(R,.08,SM,40));var gr=M(new T.TorusGeometry(R*.72,.04,6,40).rotateX(Math.PI/2),BK);gr.position.y=.04;g.add(gr);return g;}
+  function spot(R){var g=grp();g.add(cy(R,.06,GF,44));var gr=M(new T.TorusGeometry(R*.93,.035,6,44).rotateX(Math.PI/2),HOLE);gr.position.y=.035;g.add(gr);return g;}
+  function hole(r,p,d,m){var h=cy(r,.05,m||HOLE,20);return at(h,p,d);}
   function spring(R,L,n,w){var pts=[],N=n*20;for(var k=0;k<=N;k++){var a=k/20*Math.PI*2;pts.push(new T.Vector3(Math.cos(a)*R,-L/2+L*k/N,Math.sin(a)*R));}return M(new T.TubeGeometry(new T.CatmullRomCurve3(pts),N*2,w,8,false),S);}
   function spool(L,r,n){var g=grp();g.add(cy(r*.6,L,SM,20));for(var k=0;k<(n||3);k++){var l=cy(r,L*.2,SM,28);l.position.y=-L/2+L*.1+k*(L*.8/((n||3)-1));g.add(l);}return g;}
   function disc(R,t){return cy(R,t,SM,32);}
-  // codo de 90°: sale por +Y local desde la cara (tuerca hex) y gira hacia d2; salida en g.userData.out (coordenadas locales)
+  // codo de 90°: sale por +Y local (tuerca hex) y gira hacia d2; salida en userData.out (local)
   function elbow(r,L1,L2,d2){var g=grp(),D=new T.Vector3(d2[0],d2[1],d2[2]).normalize();var h=hex(r*1.45,r*1.3);h.position.y=r*.65;g.add(h);
     var a=cy(r,L1-r*1.3,S,24);a.position.y=r*1.3+(L1-r*1.3)/2;g.add(a);
     var p0=new T.Vector3(0,L1,0),e0=new T.Vector3(0,L1+r*1.2,0).addScaledVector(D,r*1.2),c=[p0.clone().add(new T.Vector3(0,-r*.3,0)),p0,new T.Vector3(0,L1+r*.85,0).addScaledVector(D,r*.35),new T.Vector3(0,L1+r*1.2,0).addScaledVector(D,r*.9),e0];
     g.add(M(new T.TubeGeometry(new T.CatmullRomCurve3(c),24,r,24,false),S));
     var t=cy(r,L2,S,24);ori(t,d2);t.position.copy(e0).addScaledVector(D,L2/2);g.add(t);var n=hex(r*1.4,r*1.1);ori(n,d2);n.position.copy(e0).addScaledVector(D,L2+r*.4);g.add(n);
     g.userData.out=e0.clone().addScaledVector(D,L2+r*.95);return g;}
-  var XF=5.4,XR=-2.25,YB=-5.25,YM=2.15,YT=4.45,ZL=-6.4,ZR=-.3,cx=-.75,cy0=-.35;
-  // ---------- 1 BLOQUE PRINCIPAL 7T-6428 ----------
-  g=grp();g.add(pos(HQ.rblock(T,7.65,7.4,6.1,.35,Y),[1.575,-1.55,-3.35]));
-  var fm=M(new T.BoxGeometry(.05,7.0,5.7),SM);fm.position.set(XF+.01,-1.55,-3.35);g.add(fm);              // cara delantera mecanizada (montaje)
-  [[-4.2,-4.55],[.05,-2.45]].forEach(function(q){var h=cy(.3,.06,BK,20);h.rotation.z=Math.PI/2;h.position.set(XF+.04,q[0],q[1]);g.add(h);});
-  [[3.9,-1.0],[2.0,-2.1],[3.5,-3.35],[-.4,-1.65]].forEach(function(q){var s=spot(.88);ori(s,[0,0,-1]);s.position.set(q[0],q[1],ZL-.02);g.add(s);}); // lumbreras cara izquierda
-  [-3.6,1.2].forEach(function(z){var r=HQ.rblock(T,.25,6.2,.5,.1,Y);r.position.set(XR-.1,-1.6,z);g.add(r);});   // nervios traseros
+  var XF=5.3,XR=-2.25,YB=-5.25,YA=1.35,YT=4.45,ZL=-6.25,ZA=-1.3,DX=2.05,DY=-2.3;
+  var NX=[-1,0,0],PX=[1,0,0],NY=[0,-1,0],PY=[0,1,0],NZ=[0,0,-1],PZ=[0,0,1];
+  // ---------- 1 CUERPO PRINCIPAL 7T-6428 (gris, como en el 3D) ----------
+  g=grp();g.add(box(7.55,6.6,4.95,GB,[1.525,-1.95,-3.775],.1));
+  // lumbreras planas de la cara izquierda (L3 y 3 tapones) y del fondo
+  [[-.85,-2.15],[3.4,-1.4],[1.55,-2.45],[3.1,-3.6]].forEach(function(q){g.add(at(spot(.85),[q[0],q[1],ZL-.01],NZ));});
+  g.add(at(spot(1.05),[-.3,YB-.01,-4.15],NY));
+  // cara delantera de montaje: agujeros de pernos y lumbreras con sus sellos
+  [[.1,-2.55],[-4.6,-4.95]].forEach(function(q){g.add(hole(.3,[XF+.01,q[0],q[1]],PX));});
+  [[-2.35,-3.2],[-3.8,-5.15],[-4.8,-2.55],[.1,-4.6]].forEach(function(q){g.add(hole(.36,[XF+.01,q[0],q[1]],PX));});
+  // agujeros de pernos atrás
+  [[.3,-2.1],[-4.6,-4.95]].forEach(function(q){g.add(hole(.32,[XR-.01,q[0],q[1]],NX));});
   P(1,[0,0,0],g);
-  // ---------- 6 BLOQUE SUPERIOR 6T-9055 (arriba adelante) con 4 pernos 15 y arandelas 11 ----------
-  g=grp();g.add(pos(HQ.rblock(T,4.65,2.3,6.1,.3,Y),[3.075,3.3,-3.35]));var sf=spot(.7);sf.position.set(3.65,YT+.01,-4.45);g.add(sf);
+  // ---------- 6 CUERPO DE VÁLVULA 6T-9055: bloque superior + barra delantera que sobresale a la derecha + resalte del codo L1 ----------
+  g=grp();g.add(box(3.2,3.1,4.95,GB,[2.1,2.9,-3.775],.08));
+  g.add(box(2.1,3.75,7.55,GB,[4.75,2.575,-2.475],.08));
+  var bs=cy(.82,1.3,GB,36);bs.position.set(4.55,YT+.65,-4.75);g.add(bs);var bst=cy(.62,.04,GF,32);bst.position.set(4.55,YT+1.31,-4.75);g.add(bst);
+  g.add(at(spot(.62),[4.55,3.7,ZL-.01],NZ));
   P(6,[0,6,0],g);
-  [[1.3,-5.8],[4.85,-5.8],[1.3,-.85],[4.85,-.85]].forEach(function(q){HW(15,[0,10,0],pos(bolt(3.5,.17),[q[0],YT-1.75,q[1]]));HW(11,[0,8.5,0],pos(cy(.36,.08,ZN,24),[q[0],YT+.04,q[1]]));});
-  // carrete 10 con resorte 12 (adentro, a lo largo de Z); tapón 13 en la cara derecha del bloque con sello 17
-  P(10,[0,5,4],at(spool(4,.55,3),[3.3,3.3,-3.6],[0,0,1]));
-  P(12,[0,5,6],at(spring(.42,2,9,.06),[3.3,3.3,-.9],[0,0,1]));
-  P(13,[0,5,8],at(plug(.5),[3.3,3.85,ZR],[0,0,1]));P(17,[0,5,6.8],at(oring(.45,.06),[3.3,3.85,ZR+.02],[0,0,1]));
+  // pernos 15 1D-4540 (cabeza baja) que unen el bloque superior al principal, con arandelas 11
+  [[.85,-5.8],[3.35,-5.8],[.85,-1.75],[3.35,-1.75]].forEach(function(q){HW(15,[0,10,0],pos(bolt(3.5,.15),[q[0],YT-1.75,q[1]]));HW(11,[0,8.5,0],pos(cy(.33,.07,ZN,24),[q[0],YT+.035,q[1]]));});
+  // carrete 10 + resorte 12 adentro de la barra delantera; tapón 13 9S-8005 en su punta derecha con sello 17
+  P(10,[0,5,4],at(spool(4,.5,3),[4.75,2.6,-2.6],PZ));
+  P(12,[0,5,6],at(spring(.4,1.8,9,.06),[4.75,2.6,.0],PZ));
+  P(13,[0,5,8.5],at(fplug(.48),[4.75,2.6,1.3],PZ));P(17,[0,5,7],at(oring(.45,.05),[4.75,2.6,1.31],PZ));
   // tapones de orificio 35 y 47 en la cara trasera del bloque superior
-  P(35,[-5,4,0],at(plug(.34),[.75,3.3,-5.0],[-1,0,0]));P(17,[-3.8,4,0],at(oring(.3,.05),[.73,3.3,-5.0],[-1,0,0])).userData.nb=true;
-  P(47,[-5,4,0],at(plug(.3),[.75,3.3,-1.7],[-1,0,0]));P(5,[-3.8,4,0],at(oring(.26,.04),[.73,3.3,-1.7],[-1,0,0]));
-  // ---------- 8 CONECTOR 1U-3176 arriba (sello 14) + codo L1 148-8378 + manguera L1h 8W-3708 hacia atrás ----------
-  g=grp();var h8=hex(.62,.45);h8.position.y=.22;g.add(h8);var n8=cy(.42,.4,S,24);n8.position.y=.65;g.add(n8);P(8,[0,4,0],pos(g,[3.65,YT,-4.45]));
-  P(14,[0,2.6,0],pos(oring(.5,.07),[3.65,YT+.03,-4.45]));
-  var e1=elbow(.36,.55,.4,[-1,0,0]),o1=e1.userData.out.clone().add(new T.Vector3(3.65,YT+.85,-4.45));P('L1',[0,6.5,0],pos(e1,[3.65,YT+.85,-4.45]));
-  P('L1h',[-3,8,0],HQ.hose(T,[[o1.x,o1.y,o1.z],[o1.x-1,o1.y,o1.z],[-1,o1.y+.35,-4.3],[-4.5,o1.y+1.0,-3.8],[-8.5,o1.y+1.8,-3.0]],.3,RB,SM));
-  // ---------- cara izquierda (-Z): codo L2 148-8365 + manguera L2h 8W-3707; conector L3 148-8327 + manguera L3h 253-0909 ----------
-  var e2=elbow(.36,.6,.4,[-1,0,0]);ori(e2,[0,0,-1]);var o2=e2.userData.out.clone().applyQuaternion(e2.quaternion).add(new T.Vector3(4.6,3.3,ZL));P('L2',[0,0,-6],pos(e2,[4.6,3.3,ZL]));
-  P(7,[0,0,-3.5],at(oring(.45,.07),[4.6,3.3,ZL-.02],[0,0,-1]));
-  P('L2h',[-3,0,-8],HQ.hose(T,[[o2.x,o2.y,o2.z],[o2.x-1,o2.y,o2.z],[0,3.5,o2.z-.25],[-4,4.1,o2.z-.15],[-8,4.9,o2.z+.35]],.3,RB,SM));
-  g=grp();var h3=hex(.78,.55);h3.position.y=.27;g.add(h3);var n3=cy(.55,.45,S,24);n3.position.y=.75;g.add(n3);P('L3',[0,0,-4.5],at(g,[-.4,-1.65,ZL],[0,0,-1]));
-  P(9,[0,0,-3],at(oring(.6,.07),[-.4,-1.65,ZL-.03],[0,0,-1]));
-  P('L3h',[0,-2,-7],HQ.hose(T,[[-.4,-1.65,ZL-.98],[-.4,-1.65,ZL-2],[0,-2.6,ZL-3.6],[1.4,-5,ZL-4.8],[3,-8,ZL-5.3]],.48,RB,SM));
-  // tapones 2 9S-8008 en las otras 3 lumbreras de la cara izquierda (con sello 3)
-  [[3.9,-1.0],[2.0,-2.1],[3.5,-3.35]].forEach(function(q,k){var o=P(2,[0,0,-4],at(plug(.62),[q[0],q[1],ZL],[0,0,-1]));o.userData.nb=k>0;var s=P(3,[0,0,-2.6],at(oring(.58,.07),[q[0],q[1],ZL-.02],[0,0,-1]));s.userData.nb=k>0;});
-  // ---------- atrás (-X): codo 20 6V-0484 (sello 31), toma de presión 18 con tapa antipolvo 19 ----------
-  g=grp();var h20=hex(.5,.45);h20.position.y=.22;g.add(h20);var b20=cy(.3,.55,S,20);b20.position.y=.7;g.add(b20);var h20b=hex(.45,.4);h20b.position.y=1.15;g.add(h20b);
-  P(20,[-3.5,0,0],at(g,[XR,-.9,-3.05],[-1,0,0]));
-  P(31,[-2.5,0,0],at(oring(.42,.06),[XR-.02,-.9,-3.05],[-1,0,0]));
-  g=grp();var c18=hex(.42,.45,GR);c18.position.y=.22;g.add(c18);var b18=cy(.3,.9,GR,20);b18.position.y=.9;g.add(b18);P(18,[-5.5,0,0],at(g,[XR-1.35,-.9,-3.05],[-1,0,0]));
-  g=grp();g.add(cy(.4,.55,GR,24));var lp=M(new T.TorusGeometry(.45,.06,8,30,Math.PI*1.3),GR);lp.rotation.z=Math.PI/2;lp.position.set(0,-.55,0);g.add(lp);
-  P(19,[-7,0,0],at(g,[XR-2.95,-.9,-3.05],[-1,0,0]));
-  // ---------- atrás: tapa 23 6T-3724 con 2 pernos 24; adentro carrete 34, émbolo 33, resorte 26, calces 27/28/29, sello 36 ----------
-  var A=[-2.9,-1.6];
-  P(34,[2,-3,4],at(spool(3.4,.6,3),[1.8,A[0],A[1]],[1,0,0]));
-  P(33,[4,-3,4],at(cy(.42,1,SM,20),[4.3,A[0],A[1]],[1,0,0]));
-  P(26,[-2,-3,4],at(spring(.42,1.6,8,.065),[-.9,A[0],A[1]],[1,0,0]));
-  [['29',.06],['27',.12],['28',.08]].forEach(function(q,k){P(q[0],[-4-k*.7,-3,4],at(disc(.5,q[1]),[-1.9+k*.13,A[0],A[1]],[1,0,0]));});
-  P(36,[-5.8,-3,4],at(oring(.75,.08),[XR-.02,A[0],A[1]],[-1,0,0]));
-  g=grp();g.add(pos(HQ.rblock(T,2.5,.4,2.5,.35,Y),[0,.2,0]));var b23=cy(.65,.3,Y,32);b23.position.y=.55;g.add(b23);P(23,[-8,-3,4],at(g,[XR,A[0],A[1]],[-1,0,0]));
-  [[-1,-1],[1,1]].forEach(function(q){HW(24,[-10,-3,4],at(sbolt(1.0,.14),[XR-.4-.5,A[0]+q[0]*.85,A[1]+q[1]*.85],[-1,0,0]));});
-  // agujero B: carrete 32, resorte 53, émbolo 33; tapón 2 atrás con sello 3
-  var B=[.9,-5.3];
-  P(32,[2,4,-4],at(spool(3.4,.6,3),[2.3,B[0],B[1]],[1,0,0]));
-  P(53,[0,4,-4],at(spring(.42,1.2,6,.07),[-.2,B[0],B[1]],[1,0,0]));
-  P(33,[-2,4,-4],at(cy(.42,1,SM,20),[-1.2,B[0],B[1]],[1,0,0])).userData.nb=true;
-  P(2,[-5,4,-4],at(plug(.62),[XR,B[0],B[1]],[-1,0,0])).userData.nb=true;P(3,[-3.6,4,-4],at(oring(.58,.07),[XR-.02,B[0],B[1]],[-1,0,0])).userData.nb=true;
+  P(35,[-5,4,0],at(fplug(.36),[.5,2.9,-5.0],NX));P(17,[-3.8,4,0],at(oring(.33,.05),[.49,2.9,-5.0],NX)).userData.nb=true;
+  P(47,[-5,4,0],at(fplug(.3),[.5,2.9,-2.4],NX));P(5,[-3.8,4,0],at(oring(.27,.04),[.49,2.9,-2.4],NX));
+  // ---------- codo L1 148-8378 sobre el resalte (sello 14) + manguera L1h 8W-3708 hacia atrás ----------
+  P(14,[0,3,0],pos(oring(.5,.06),[4.55,YT+1.32,-4.75]));
+  var b1=[4.55,YT+1.3,-4.75],e1=elbow(.34,.55,.4,NX),o1=e1.userData.out.clone().add(new T.Vector3(b1[0],b1[1],b1[2]));P('L1',[0,6.5,0],pos(e1,b1));
+  P('L1h',[-3,8,0],HQ.hose(T,[[o1.x,o1.y,o1.z],[o1.x-1,o1.y,o1.z],[-1,o1.y+.4,-4.6],[-4.5,o1.y+1.0,-4.1],[-8.5,o1.y+1.8,-3.3]],.3,RB,SM));
+  // ---------- codo L2 148-8365 en la cara izquierda de la barra (sello 7) + manguera L2h 8W-3707 hacia atrás ----------
+  var e2=elbow(.34,.6,.4,NX);ori(e2,NZ);var o2=e2.userData.out.clone().applyQuaternion(e2.quaternion).add(new T.Vector3(4.55,3.7,ZL));P('L2',[0,0,-6],pos(e2,[4.55,3.7,ZL]));
+  P(7,[0,0,-3.5],at(oring(.45,.06),[4.55,3.7,ZL-.02],NZ));
+  P('L2h',[-3,0,-8],HQ.hose(T,[[o2.x,o2.y,o2.z],[o2.x-1,o2.y,o2.z],[.5,3.6,o2.z-.3],[-3.5,4.1,o2.z-.2],[-8,4.9,o2.z+.3]],.3,RB,SM));
+  // ---------- conector L3 148-8327 (sello 9) + manguera L3h 253-0909: sale a la izquierda y baja ----------
+  g=grp();var h3=hex(.78,.55);h3.position.y=.27;g.add(h3);var n3=cy(.55,.45,S,24);n3.position.y=.75;g.add(n3);P('L3',[0,0,-4.5],at(g,[-.85,-2.15,ZL],NZ));
+  P(9,[0,0,-3],at(oring(.6,.07),[-.85,-2.15,ZL-.02],NZ));
+  P('L3h',[0,-2,-7],HQ.hose(T,[[-.85,-2.15,ZL-.98],[-.85,-2.15,ZL-2],[-.4,-3.0,ZL-3.6],[1.0,-5.3,ZL-4.8],[2.6,-8.2,ZL-5.3]],.48,RB,SM));
+  // ---------- 4 tapones 2 9S-8008 al ras (3 en la cara izquierda, 1 abajo) con sello 3 ----------
+  [[3.4,-1.4,ZL,NZ],[1.55,-2.45,ZL,NZ],[3.1,-3.6,ZL,NZ],[-.3,YB,-4.15,NY]].forEach(function(q,k){var p=[q[0],q[1],q[2]];if(q[3]===NY)p=[q[0],q[1],q[2]];
+    P(2,[q[3][0]*4,q[3][1]*4,q[3][2]*4],at(fplug(.66),p,q[3])).userData.nb=k>0;P(3,[q[3][0]*2.6,q[3][1]*2.6,q[3][2]*2.6],at(oring(.6,.07),p,q[3])).userData.nb=k>0;});
+  // ---------- atrás: conector 8 1U-3176 con toma de presión 18 6V-3965 y tapa 19; abajo el codo 20 6V-0484 (sello 31) ----------
+  g=grp();var h8=hex(.5,.45);h8.position.y=.22;g.add(h8);var n8=cy(.34,.35,S,24);n8.position.y=.62;g.add(n8);P(8,[-3,0,0],at(g,[XR,-.95,-2.55],NX));
+  P(16,[-2,0,0],at(oring(.45,.05),[XR-.02,-.95,-2.55],NX));
+  g=grp();var c18=hex(.45,.45,GR);c18.position.y=.22;g.add(c18);var b18=cy(.32,.8,GR,24);b18.position.y=.85;g.add(b18);P(18,[-5,0,0],at(g,[XR-.8,-.95,-2.55],NX));
+  g=grp();g.add(cy(.42,.55,GR,24));var lp=M(new T.TorusGeometry(.5,.06,8,30,Math.PI*1.25),GR);lp.rotation.y=Math.PI/2;lp.rotation.x=Math.PI;lp.position.set(0,-.35,0);g.add(lp);
+  P(19,[-6.5,0,0],at(g,[XR-2.3,-.95,-2.55],NX));
+  g=grp();var h20=hex(.55,.5);h20.position.y=.25;g.add(h20);var b20=box(1.0,1.0,1.0,S,[0,1.0,0],.15);g.add(b20);var o20=cy(.42,.5,S,24);o20.rotation.z=Math.PI/2;o20.position.set(-.75,1.05,0);g.add(o20);
+  var h20b=hex(.5,.4);h20b.rotation.z=Math.PI/2;h20b.position.set(-1.15,1.05,0);g.add(h20b);
+  P(20,[-3.5,-2,0],at(g,[XR,-3.1,-3.5],NX));
+  P(31,[-2.3,-1,0],at(oring(.48,.06),[XR-.02,-3.1,-3.5],NX));
   // ---------- pernos largos de montaje L4 5F-4899 (cabeza atrás) y sellos L5 8M-4435 en la cara delantera de montaje ----------
-  [[-4.2,-4.55],[.05,-2.45]].forEach(function(q,k){P('L4',[-9,0,0],at(bolt(7.0,.24),[XR+3.5,q[0],q[1]],[-1,0,0])).userData.nb=k>0;});
-  [[-3.7,-4.65],[-1.75,-4.65],[-3.7,-2.25],[-1.75,-2.25]].forEach(function(q,k){P('L5',[4,0,0],at(oring(.5,.08),[XF+.06,q[0],q[1]],[1,0,0])).userData.nb=k>0;});
-  // ---------- abajo (-Y): orificio 49 + resorte 50 + sello 48; válvula de escape 54 con tapón 21; tapones 21 ----------
-  P(50,[0,-4,0],pos(spring(.26,1.1,6,.05),[-.5,YB+.9,-4.8]));
-  P(49,[0,-6,0],at(plug(.34),[-.5,YB,-4.8],[0,-1,0]));P(48,[0,-5,0],pos(oring(.32,.05),[-.5,YB-.02,-4.8]));
-  P(54,[0,-4,0],pos(spool(1.3,.38,2),[3.2,YB+.9,-2.0]));
-  [[3.2,-2.0],[1.2,-.9],[4.5,-5.4]].forEach(function(q,k){P(21,[0,-6,0],at(plug(.44),[q[0],YB,q[1]],[0,-1,0])).userData.nb=k>0;P(k?17:9,[0,-5,0],pos(oring(.4,.06),[q[0],YB-.02,q[1]])).userData.nb=true;});
-  P(21,[-5,0,0],at(plug(.44),[XR,1.3,-.9],[-1,0,0])).userData.nb=true;P(9,[-3.6,0,0],at(oring(.4,.06),[XR-.02,1.3,-.9],[-1,0,0])).userData.nb=true;
-  // 14 tapones 4 9S-8001 (5/16-24) con sello 5
-  [[XR,-4.6,-.9,[-1,0,0]],[XR,-4.6,-5.6,[-1,0,0]],[XR,1.4,-5.7,[-1,0,0]],[XR,-2.0,-5.8,[-1,0,0]],[XR,1.5,-3.1,[-1,0,0]],
-   [.2,YB,-1.0,[0,-1,0]],[-1.5,YB,-2.6,[0,-1,0]],[1.8,YB,-3.6,[0,-1,0]],[4.6,YB,-.8,[0,-1,0]],
-   [-.8,YM,-1.2,[0,1,0]],[-1.4,YM,-5.6,[0,1,0]],[4.6,YT,-3.2,[0,1,0]],[1.0,-4.2,ZL,[0,0,-1]],[-1.6,-4.4,ZL,[0,0,-1]]].forEach(function(q,k){var d=q[3];
-    P(4,[d[0]*3.5,d[1]*3.5,d[2]*3.5],at(plug(.22),[q[0],q[1],q[2]],d)).userData.nb=k>0;
-    P(5,[d[0]*2.6,d[1]*2.6,d[2]*2.6],at(oring(.2,.035),[q[0]+d[0]*.02,q[1]+d[1]*.02,q[2]+d[2]*.02],d)).userData.nb=true;});
-  // ---------- derecha (+Z): tapa 45 6Y-4538, domo 25 6Y-4539 con 4 pernos 22; adentro cuerpo 38 y el conjunto selector/carga ----------
-  g=grp();var m45=HQ.rblock(T,7.6,.15,7.6,.7,SD);g.add(m45);g.rotation.x=Math.PI/2;P(45,[0,0,5],pos(g,[cx,cy0,ZR+.075]));
-  P(46,[0,0,6.5],at(oring(3.0,.09),[cx,cy0,ZR+.16],[0,0,1]));
-  g=grp();var fl=HQ.rblock(T,7.6,.5,7.6,.8,Y);fl.rotation.x=Math.PI/2;fl.position.z=.25;g.add(fl);
-  var prof=[[0,0],[3.45,0],[3.45,.55],[3.3,.95],[3.05,4.9],[2.95,5.35],[2.75,5.75],[2.35,6.05],[1.6,6.3],[0,6.38]].map(function(p){return new T.Vector2(p[0],p[1]);});
-  var dg=new T.LatheGeometry(prof,72);dg.rotateX(Math.PI/2);var dome=M(dg,Y);dome.position.z=.5;g.add(dome);
-  var cv=document.createElement('canvas');cv.width=256;cv.height=256;var c2=cv.getContext('2d');c2.fillStyle='#d88a00';c2.fillRect(0,0,256,256);c2.fillStyle='#8a5a00';c2.font='bold 56px Arial';c2.textAlign='center';c2.fillText('CAT',128,112);c2.font='bold 42px Arial';c2.fillText('6Y-4539',128,170);
-  var tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;var lb=M(new T.CircleGeometry(1.5,40),new T.MeshStandardMaterial({map:tx,roughness:.6,metalness:.05}));lb.position.z=.5+6.39;g.add(lb);
-  P(25,[0,0,10],pos(g,[cx,cy0,ZR+.15]));
-  [[-3.0,-3.0],[3.0,-3.0],[-3.0,3.0],[3.0,3.0]].forEach(function(q){HW(22,[0,0,14],at(bolt(1.27,.2),[cx+q[0],cy0+q[1],ZR+.65-.63],[0,0,1]));HW(11,[0,0,12.8],at(cy(.38,.08,ZN,24),[cx+q[0],cy0+q[1],ZR+.69],[0,0,1]));});
-  // adentro del domo
-  P(38,[0,0,3],at((function(){var q=grp();q.add(cy(2.6,1.3,Y,40));var b=cy(1.3,.2,SM,32);b.position.y=.7;q.add(b);return q;})(),[cx,cy0,ZR+1.3],[0,0,1]));
-  P(16,[0,0,1.8],at(oring(2.4,.09),[cx,cy0,ZR+.62],[0,0,1]));
-  [-1,1].forEach(function(s){HW(24,[0,0,4.5],at(sbolt(1.6,.13),[cx+s*1.9,cy0+1.4,ZR+1.1],[0,0,1]));HW(44,[0,0,5.5],at(bolt(.9,.15),[cx+s*1.9,cy0-1.4,ZR+1.3],[0,0,1]));});
-  [-1.9,1.9].forEach(function(y){HW(22,[0,0,6.5],at(bolt(1.27,.17),[cx,cy0+y,ZR+1.2],[0,0,1]));});
-  P(42,[0,0,16],at(spool(1.6,.8,3),[cx,cy0,ZR+2.4],[0,0,1]));
-  P(52,[0,0,18],at(disc(1.0,.3),[cx,cy0,ZR+3.4],[0,0,1]));
-  P(51,[0,0,20],at(spring(1.2,2.6,9,.1),[cx,cy0,ZR+4.8],[0,0,1]));
-  P(37,[0,0,22],at(spring(.72,2.6,12,.07),[cx,cy0,ZR+4.8],[0,0,1]));
-  [['40',.05],['41',.04],['39',.08]].forEach(function(q,k){P(q[0],[0,0,24+k*.8],at(disc(.9,q[1]),[cx,cy0,ZR+6.0+k*.1],[0,0,1]));});
-  P(43,[0,0,27],at(spool(.9,1.1,2),[cx,cy0,ZR+6.4],[0,0,1]));
+  [[.3,-2.1],[-4.6,-4.95]].forEach(function(q,k){P('L4',[-9,0,0],at(bolt(7.55,.24),[XR+3.775,q[0],q[1]],NX)).userData.nb=k>0;});
+  [[-2.35,-3.2],[-3.8,-5.15],[-4.8,-2.55],[.1,-4.6]].forEach(function(q,k){P('L5',[4,0,0],at(oring(.48,.08),[XF+.06,q[0],q[1]],PX)).userData.nb=k>0;});
+  // ---------- adentro (agujero A): carrete 34, émbolo 33, resorte 26, calces 27/28/29, tapa 23 6T-3724 con pernos 24 y sello 36 ----------
+  var A=[-3.3,-2.3];
+  P(34,[2,-3,4],at(spool(3.4,.6,3),[2.0,A[0],A[1]],PX));
+  P(33,[4,-3,4],at(cy(.42,1,SM,20),[4.4,A[0],A[1]],PX));
+  P(26,[-2,-3,4],at(spring(.42,1.6,8,.065),[-.6,A[0],A[1]],PX));
+  [['29',.06],['27',.12],['28',.08]].forEach(function(q,k){P(q[0],[-4-k*.7,-3,4],at(disc(.5,q[1]),[-1.55+k*.13,A[0],A[1]],PX));});
+  g=grp();g.add(cy(.85,.25,SD,32));var b23=cy(.6,.35,SD,32);b23.position.y=-.3;g.add(b23);P(23,[-8,-3,4],at(g,[-1.8,A[0],A[1]],NX));
+  P(36,[-6,-3,4],at(oring(.7,.07),[-1.7,A[0],A[1]],NX));
+  [[-1,-1],[1,1]].forEach(function(q){HW(24,[-10,-3,4],at(sbolt(.9,.13),[-2.0,A[0]+q[0]*.6,A[1]+q[1]*.6],NX));});
+  // agujero B: carrete 32, resorte 53, émbolo 33
+  var B=[-.2,-5.3];
+  P(32,[2,4,-4],at(spool(3.4,.6,3),[2.3,B[0],B[1]],PX));
+  P(53,[0,4,-4],at(spring(.42,1.2,6,.07),[-.2,B[0],B[1]],PX));
+  P(33,[-2,4,-4],at(cy(.42,1,SM,20),[-1.2,B[0],B[1]],PX)).userData.nb=true;
+  // ---------- abajo: orificio 49 (resorte 50, sello 48), válvula de escape 54 con tapón 21; tapones 21 con sellos 9/17 ----------
+  P(50,[0,-4,0],pos(spring(.26,1.1,6,.05),[2.0,YB+.9,-5.3]));
+  P(49,[0,-6,0],at(fplug(.36),[2.0,YB,-5.3],NY));P(48,[0,-5,0],at(oring(.32,.05),[2.0,YB,-5.3],NY));
+  P(54,[0,-4,0],pos(spool(1.3,.38,2),[3.6,YB+.9,-2.2]));
+  [[3.6,-2.2,NY],[.9,-1.9,NY],[4.6,-5.2,NY],[-.6,-1.9,PY]].forEach(function(q,k){var p=[q[0],q[2]===NY?YB:YA,q[1]];P(21,[0,q[2][1]*6,0],at(fplug(.44),p,q[2])).userData.nb=k>0;P(k?17:9,[0,q[2][1]*5,0],at(oring(.4,.05),p,q[2])).userData.nb=true;});
+  // 14 tapones 4 9S-8001 (5/16-24) al ras con sello 5
+  [[XR,-1.9,-5.4,NX],[XR,-4.2,-3.4,NX],[XR,.9,-5.6,NX],[XR,-4.6,-1.8,NX],
+   [-1.2,YA,-5.0,PY],[-.4,YA,-2.4,PY],[-1.6,YA,-1.9,PY],[2.0,YT,-5.4,PY],[1.4,YT,-3.9,PY],
+   [2.5,YB,-3.4,NY],[4.4,YB,-1.7,NY],[.8,-4.4,ZL,NZ],[-1.5,-4.3,ZL,NZ],[2.1,3.4,ZA,PZ]].forEach(function(q,k){var d=q[3];
+    P(4,[d[0]*3.5,d[1]*3.5,d[2]*3.5],at(fplug(.24),[q[0],q[1],q[2]],d)).userData.nb=k>0;
+    P(5,[d[0]*2.6,d[1]*2.6,d[2]*2.6],at(oring(.21,.03),[q[0],q[1],q[2]],d)).userData.nb=true;});
+  // ---------- derecha (+Z): tapa 45 6Y-4538 (junta), domo 25 6Y-4539 con su brida y 4 pernos 22 ----------
+  g=grp();var m45=HQ.rblock(T,6.05,.12,5.9,.6,SD);g.add(m45);g.rotation.x=Math.PI/2;P(45,[0,0,4],pos(g,[DX,DY,ZA+.06]));
+  P(46,[0,0,5.5],at(oring(2.75,.08),[DX,DY,ZA+.13],PZ));
+  g=grp();var fl=HQ.rblock(T,6.05,.5,5.9,.55,Y);fl.rotation.x=Math.PI/2;fl.position.z=.25;g.add(fl);
+  var prof=[[0,0],[2.95,0],[2.95,.35],[2.85,.55],[2.62,6.0],[2.55,6.35],[2.35,6.7],[1.95,6.92],[0,6.98]].map(function(p){return new T.Vector2(p[0],p[1]);});
+  var dg=new T.LatheGeometry(prof,64);dg.rotateX(Math.PI/2);var dome=M(dg,Y);dome.position.z=.5;g.add(dome);
+  var cv=document.createElement('canvas');cv.width=256;cv.height=256;var c2=cv.getContext('2d');c2.fillStyle='#d88a00';c2.fillRect(0,0,256,256);c2.fillStyle='#7a4f00';c2.font='bold 54px Arial';c2.textAlign='center';c2.fillText('CAT',128,110);c2.font='bold 40px Arial';c2.fillText('6Y-4539',128,168);
+  var tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;var lb=M(new T.CircleGeometry(1.9,40),new T.MeshStandardMaterial({map:tx,roughness:.6,metalness:.05}));lb.position.z=.5+6.99;g.add(lb);
+  P(25,[0,0,10],pos(g,[DX,DY,ZA+.12]));
+  [[-2.4,-2.35],[2.4,-2.35],[-2.4,2.35],[2.4,2.35]].forEach(function(q){HW(22,[0,0,14],at(bolt(1.27,.19),[DX+q[0],DY+q[1],ZA+.62-.63],PZ));HW(11,[0,0,12.8],at(cy(.36,.07,ZN,24),[DX+q[0],DY+q[1],ZA+.66],PZ));});
+  // adentro del domo: cuerpo 38 6Y-4540 con pernos 22/24/44, sello 16, pistones 42/43, parada 52, resortes 51/37, calces 39/40/41
+  P(38,[0,0,3],at((function(){var q=grp();q.add(cy(2.3,1.2,GB,40));var b=cy(1.2,.2,SM,32);b.position.y=.65;q.add(b);return q;})(),[DX,DY,ZA+1.3],PZ));
+  P(16,[0,0,1.8],at(oring(2.1,.08),[DX,DY,ZA+.72],PZ));
+  [-1,1].forEach(function(s){HW(24,[0,0,4.5],at(sbolt(1.4,.12),[DX+s*1.6,DY+1.2,ZA+1.15],PZ));HW(44,[0,0,5.5],at(bolt(.9,.14),[DX+s*1.6,DY-1.2,ZA+1.3],PZ));});
+  [-1.6,1.6].forEach(function(y){HW(22,[0,0,6.5],at(bolt(1.27,.16),[DX,DY+y,ZA+1.25],PZ));});
+  P(42,[0,0,16],at(spool(1.6,.8,3),[DX,DY,ZA+2.5],PZ));
+  P(52,[0,0,18],at(disc(1.0,.3),[DX,DY,ZA+3.5],PZ));
+  P(51,[0,0,20],at(spring(1.15,2.6,9,.1),[DX,DY,ZA+4.9],PZ));
+  P(37,[0,0,22],at(spring(.7,2.6,12,.07),[DX,DY,ZA+4.9],PZ));
+  [['40',.05],['41',.04],['39',.08]].forEach(function(q,k){P(q[0],[0,0,24+k*.8],at(disc(.9,q[1]),[DX,DY,ZA+6.3+k*.1],PZ));});
+  P(43,[0,0,27],at(spool(.9,1.1,2),[DX,DY,ZA+6.8],PZ));
   // flecha FRONT sobre el bloque superior (largo = 14 % de la medida mayor del dibujo)
-  window.flechaFR(P,K,2.7,[2.6,YT+.05,-1.9],false,-Math.PI/2);
+  window.flechaFR(P,K,2.6,[2.1,YT+.05,-3.0],false,-Math.PI/2);
 });
-V3D.valvtr.real=true;V3D.valvtr.hq=true;V3D.valvtr.hDir=[.8,.6,1];V3D.valvtr.dDir=[.7,.5,1];V3D.valvtr.fitArmado=true;V3D.valvtr.fitK=1.1;
-(function(){var o={},st=0xc6cbd0,rb=0x111111,zn=0xcfc08a,y=0xe8b100;
- ['33','10','42','43','32','34','54','50','53','26','51','37','12','L1','L2','L3','8','2','4','13','21','35','47','49','20','52','40','27','29','28','41','39'].forEach(function(n){o[n]=st;});
+V3D.valvtr.real=true;V3D.valvtr.hq=true;V3D.valvtr.hDir=[.75,.55,1];V3D.valvtr.dDir=[.7,.5,1];V3D.valvtr.fitArmado=true;V3D.valvtr.fitK=1.1;
+(function(){var o={},st=0xc6cbd0,rb=0x111111,zn=0xcfc08a,y=0xe8b100,gy=0xa9adb1;
+ ['33','10','42','43','32','34','54','50','53','26','51','37','12','L1','L2','L3','8','2','4','13','21','35','47','49','20','52','40','27','29','28','41','39','23'].forEach(function(n){o[n]=st;});
  ['7','16','31','36','46','48','14','3','5','9','17','L5','L1h','L2h','L3h'].forEach(function(n){o[n]=rb;});
  ['22','15','44','24','L4','11'].forEach(function(n){o[n]=zn;});
- ['1','6','25','38','23'].forEach(function(n){o[n]=y;});o['45']=0x8f969d;o['18']=0x2f9a44;o['19']=0x2f9a44;V3D.valvtr.colors=o;})();
+ ['1','6','38'].forEach(function(n){o[n]=gy;});o['25']=y;o['45']=0x8f969d;o['18']=0x2fb04a;o['19']=0x2fb04a;V3D.valvtr.colors=o;})();
 // ===== Modelo: MANDO DE BOMBAS 2A-6516 (dirección, levante, transmisión) =====
 // ===== Modelo: PTO (MANDO DE BOMBAS) 2A-6546 — grupo 2A-6516 — según el modelo 3D y el despiece del SIS =====
 // Ejes: +X = FRENTE del camión (entrada desde el motor por el machón 9), Y = arriba, +Z = lado derecho (pad de montaje).
