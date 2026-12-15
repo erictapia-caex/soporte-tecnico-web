@@ -8985,11 +8985,13 @@ V3D.enfria=new Viewer(function(P,K){var T=K.T,ZN=HQ.zinc(T);
   var mb=grp();mb.add(box(14.4,27.9,14.7,1.5,RED,[79.7,34,11.1]));mb.add(yc(4.2,47.9,49.2,RED,79.7,11.1,32));mb.add(zc(3.6,18.4,19.6,RED,79.7,28,32));
   P('MB',[0,30,14],mb);
   // MC · tubo 1N-3333: del codo de bypass hacia adelante al codo 7N-5416
-  mb.add(xc(4.2,86.5,88.3,RED,41,5.2,40));mb.add(ring(4.2,.35,RED,[88.3,41,5.2],'x'));
+  // brida del 7C-9217 hacia adelante: queda apoyada contra la caja de agua 278-0539 (en el SIS van juntas, sin separación)
+  mb.add(box(2.8,23,15.6,.5,RED,[88.1,31.5,11.1]));  mb.add(xc(4.2,86.5,88.3,RED,41,5.2,40));mb.add(ring(4.2,.35,RED,[88.3,41,5.2],'x'));
   P('MC',[8,32,14],xc(3.0,88,97.6,GRN,41,5.2,32));
   // el codo rosado 7N-5416 tiene una boca (manguito) que recibe el tubo verde 1N-3333
   var mos=grp();mos.add(xc(4.5,96.2,100.2,MOS,41,5.2,40));mos.add(ring(4.5,.45,MOS,[96.2,41,5.2],'x'));
-  mos.add(tube([[99.8,41,5.2],[103,41.3,4.4],[107,40,1.2],[110.6,36,-2.8],[111.8,32.2,-4.4],[112,30.4,-4.6]],4.0,MOS,60));
+  mos.add(xc(4.5,96.2,96.5,MOS,41,5.2,40));mos.add(pos(M(new T.SphereGeometry(4.0,32,20),MOS),[112,31,-4.6]));
+  mos.add(tube([[97.5,41,5.2],[100.4,41,5.2],[103,41.3,4.4],[107,40,1.2],[110.6,36,-2.8],[111.8,32.2,-4.4],[112,30.4,-4.6]],4.0,MOS,60));
   mos.add(box(15,1.6,13,.5,MOS,[112,29.4,-4.6]));for(var i=0;i<4;i++)mos.add(yc(.6,29.4,30.6,ZN,112+(i<2?-5.8:5.8),-4.6+(i%2?-4.8:4.8),12));
   P('MOS',[20,26,0],mos);
   // MD · tubo 445-8826 (381-8703): sale por abajo del cabezal delantero y baja (solo su salida) · ME · abrazadera 264-0450
