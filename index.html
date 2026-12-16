@@ -9103,10 +9103,10 @@ V3D.bparq=new Viewer(function(P,K){var T=K.T,ZN=HQ.zinc(T);
   function nb(o){o.userData.nb=true;return o;}
 
   // un bloque por lado: s = −1 IZQUIERDO, +1 DERECHO. La manguera sale hacia AFUERA (hacia la rueda) y el tapón queda hacia ADENTRO.
-  function lado(s){var c=s*110,zo=c+s*32.5,zi=c-s*32.5,first=s<0;
+  function lado(s){var c=s*80,zo=c+s*32.5,zi=c-s*32.5,first=s<0;
     // B · bloque de empalme 5T-7484: 64 (largo) × 50 (alto) × 65 (ancho) mm, lumbrera grande arriba (en el 3D del SIS va libre)
     var b=grp();b.add(box(64,50,65,2.2,STL,[0,47,c]));
-    b.add(yc(19,71.2,72.06,STD,0,c,48));b.add(yc(12,58,72.1,DRK,0,c,40));
+    b.add(yc(19,71.0,72.15,STD,0,c,48));b.add(yc(12,58,72.45,DRK,0,c,40));
     // agujeros de los pernos (lado de atrás) y bocas de las lumbreras de los costados
     var o=P('B',[0,0,0],b);if(!first)nb(o);
     // P · 2 pernos 4L-6459 (3/8-16 × 2,5 pulg) de arriba hacia abajo, en la mitad de atrás del bloque, al soporte de la caja del eje
@@ -9124,7 +9124,7 @@ V3D.bparq=new Viewer(function(P,K){var T=K.T,ZN=HQ.zinc(T);
     // H · manguera 9R-3607: tuerca giratoria, cuello y férula; sale recta hacia afuera, hacia el freno de la rueda (solo su salida)
     var h=grp();h.add(zc(15,zo+s*8,zo+s*26,ZN,-2,41,6));h.add(zc(5.5,zo+s*26,zo+s*44,ZN,-2,41,28));h.add(zc(14.5,zo+s*44,zo+s*91,ZN,-2,41,40));
     h.add(ring(14.5,1,ZN,[-2,41,zo+s*67],null));
-    h.add(HQ.hose(T,[[-2,41,zo+s*90],[-2,41,zo+s*140],[-2,40.5,zo+s*190],[-2,40,zo+s*230]],12,BLK,ZN));
+    h.add(HQ.hose(T,[[-2,41,zo+s*90],[-2,41,zo+s*120],[-2,40.5,zo+s*150]],12,BLK,ZN));
     o=P('H',[0,0,s*80],h);if(!first)nb(o);
     // T · tapón 148-8411 en la cara de ADENTRO
     var t=grp();t.add(zc(12,zi,zi-s*7,ZN,0,44,6));t.add(zc(12.6,zi,zi-s*1.2,DRK,0,44,40));
