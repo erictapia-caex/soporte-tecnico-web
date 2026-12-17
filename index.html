@@ -9453,19 +9453,18 @@ V3D.valdir=new Viewer(function(P,K){var T=K.T,ZN=HQ.zinc(T),YEL=HQ.paint(T);
   // D2 · cilindro de dirección izquierdo 4T-6797 (barril) con sus 2 lumbreras
   var d2=grp();d2.add(seg(70,[-515,40,-380],[-625,40,-1180],GH));d2.add(seg(28,[-625,40,-1180],[-650,40,-1380],GH));
   d2.add(yc(16,100,152,GH,-492,-428,6));d2.add(box(60,60,60,4,GH,[-616,100,-1130]));d2.add(zc(15,-1100,-1093,GH,-616,138,6));
-  d2.add(lbl('Cilindro de dirección izq. 4T-6797',[-580,420,-900]));P('D2',[0,0,0],own(d2));
+  P('D2',[0,0,0],own(d2));
   // D3 · bomba de dirección 6E-5650 (atrás)
   var d3=grp();d3.add(box(220,300,240,8,GH,[-1985,330,560]));d3.add(xc(17,-1875,-1868,GH,345,603,6));
-  d3.add(lbl('Bomba de dirección 6E-5650',[-1985,780,560]));P('D3',[0,0,0],own(d3));
+  P('D3',[0,0,0],own(d3));
   // D4 · tanque de dirección 6E-6324 (lumbrera de la cara de adelante)
   var d4=grp();d4.add(box(420,1080,750,10,GH,[-555,2200,1325]));d4.add(xc(18,-345,-338,GH,2560,1060,6));
-  d4.add(lbl('Tanque de dirección 6E-6324',[-555,3420,1325]));P('D4',[0,0,0],own(d4));
+  P('D4',[0,0,0],own(d4));
   // D5 · empalme con la manguera 7I-5393 (sigue hacia atrás)
   var d5=grp();d5.add(xc(15,-985,-1012,ZN,345,655,6));d5.add(seg(11,[-1012,345,655],[-1200,345,655],GH,24));
-  d5.add(lbl('Sigue como manguera 7I-5393',[-1100,600,655],1100));P('D5',[0,0,0],own(d5));
+  P('D5',[0,0,0],own(d5));
   // etiqueta del adaptador 176-0391 (8W-3796)
-  a1.add(lbl('Adaptador 176-0391 · sigue al conector 148-8339',[195,420,1400],1400));
-});
+  });
 V3D.valdir.real=true;V3D.valdir.hq=true;V3D.valdir.frente=false;V3D.valdir.hDir=[.75,.6,.55];V3D.valdir.dDir=[.8,.7,.6];V3D.valdir.fitArmado=true;V3D.valdir.fitK=1.05;
 V3D.valdir.keep={'V1':1,'D1':1,'D2':1,'D3':1,'D4':1,'D5':1};
 V3D.valdir.colors={V1:0xd88a00,V2:0xd88a00,V3:0xb8bcc0,V4:0x8a9096,V5:0x8a9096,M1:0x55595e,E1:0xb8bcc0,E2:0xb8bcc0,T1:0xb8bcc0,C1:0x1c1c1c,A1:0xb8bcc0,H1:0x111111,H2:0x111111,H3:0x111111,H4:0x111111,H5:0x111111,H6:0x111111,H7:0x111111,H8:0x111111,H9:0x111111,H10:0x111111,H11:0x111111,D1:0x9aa3ab,D2:0x9aa3ab,D3:0x9aa3ab,D4:0x9aa3ab,D5:0x9aa3ab};
