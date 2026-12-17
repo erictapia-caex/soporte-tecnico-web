@@ -4829,8 +4829,8 @@ function mandoFinViewer(M,LARGO){return new Viewer(function(P0,K){
   var ky=K.rbox(3.0,.18,.5,.05,0x222222);ky.position.set(-9,0,4.06);g.add(ky);
   P('S1',[-16,0,0],g);
   // cañería de enfriamiento por DENTRO del portamaza (va por abajo del hueco, desde la brida de montaje hacia el freno)
-  g=grp();var cvi=new T.CatmullRomCurve3([[-33.6,-7.2,1.2],[-32.6,-6.6,1.2],[-31.0,-5.8,1.1],[-27,-5.2,1.0],[-23,-4.5,.9],[-21.4,-4.2,.8]].map(function(v){return new T.Vector3(v[0],v[1],v[2]);}));
-  g.add(K.M(new T.TubeGeometry(cvi,60,.26,12,false),0x8a4f3a,true));var bs=K.cyl(.6,.9,C.gry,20,'x');bs.position.set(-33.4,-7.3,1.2);g.add(bs);
+  g=grp();var cvi=new T.CatmullRomCurve3([[-33.3,-5.45,0],[-31,-5.45,0],[-27,-4.85,0],[-23.2,-3.85,0],[-21.4,-3.35,0]].map(function(v){return new T.Vector3(v[0],v[1],v[2]);}));
+  g.add(K.M(new T.TubeGeometry(cvi,60,.26,12,false),0x5f6468,true));var bs=K.cyl(.5,.8,C.gry,20,'x');bs.position.set(-33.0,-5.45,0);g.add(bs);
   P('C1',[-16,-4,0],g);
   // ---------- SM sello de montaje 5P-9519 (entre la brida del portamaza y la caja del eje) ----------
   P('SM',[-24,0,0],pos(tor(7.4,.22),[-33.5,0,0]));
@@ -4916,10 +4916,10 @@ function mandoFinViewer(M,LARGO){return new Viewer(function(P0,K){
 });}
 V3D.mandofin=mandoFinViewer(-1,false);V3D.mandoizq=mandoFinViewer(1,true);
 V3D.mandofin.real=true;V3D.mandofin.studio=true;V3D.mandofin.castN={'13':1,'38':1,'33':1,'16':0x5d5f62,'17':0x5d5f62};V3D.mandofin.dDir=[-.9,.35,1];V3D.mandofin.fitArmado=true;V3D.mandofin.fitK=1.15;
-V3D.mandofin.keep={'31':1,'S1':1,'F1':1,'T1':1,'T2':1,'H2':1,'C1':1,'SM':1};V3D.mandofin.colors={'C1':0x8a4f3a,'SM':0x111111,'S1':0xe8b100,'F1':0x8e9398,'T1':0x2a2d31,'T2':0x2a2d31,'H2':0x1a1a1a,'13':0x6e6b65,'31':0xe8b100,'38':0x7b7872,'33':0x7b7872,'16':0x8c9196,'17':0x8c9196,'1':0x2b2b2b,'23':0x161616,'27':0x161616,'30':0x161616,'11':0xc9a24a,'34':0xc9a24a,'40':0xc9a24a};
+V3D.mandofin.keep={'31':1,'S1':1,'F1':1,'T1':1,'T2':1,'H2':1,'C1':1,'SM':1};V3D.mandofin.colors={'C1':0x5f6468,'SM':0x111111,'S1':0xe8b100,'F1':0x8e9398,'T1':0x2a2d31,'T2':0x2a2d31,'H2':0x1a1a1a,'13':0x6e6b65,'31':0xe8b100,'38':0x7b7872,'33':0x7b7872,'16':0x8c9196,'17':0x8c9196,'1':0x2b2b2b,'23':0x161616,'27':0x161616,'30':0x161616,'11':0xc9a24a,'34':0xc9a24a,'40':0xc9a24a};
 V3D.mandofin.metal={'S1':.15,'F1':.35,'H1':0,'H2':0,'13':.3,'31':.15,'38':.35,'33':.35,'1':0,'23':0,'27':0,'30':0};V3D.mandofin.rough={'S1':.55,'F1':.5,'H1':.85,'H2':.85,'13':.75,'31':.55,'38':.65,'33':.65,'1':.85,'23':.85,'27':.85,'30':.85};
 V3D.mandoizq.real=true;V3D.mandoizq.studio=true;V3D.mandoizq.castN={'13':1,'38':1,'33':1,'16':0x5d5f62,'17':0x5d5f62};V3D.mandoizq.dDir=[.9,.35,1];V3D.mandoizq.fitArmado=true;V3D.mandoizq.fitK=1.15;
-V3D.mandoizq.keep={'31':1,'S1':1,'F1':1,'T1':1,'T2':1,'H2':1,'C1':1,'SM':1};V3D.mandoizq.colors={'C1':0x8a4f3a,'SM':0x111111,'S1':0xe8b100,'F1':0x8e9398,'T1':0x2a2d31,'T2':0x2a2d31,'H2':0x1a1a1a,'13':0x6e6b65,'31':0xe8b100,'38':0x7b7872,'33':0x7b7872,'16':0x8c9196,'17':0x8c9196,'1':0x2b2b2b,'23':0x161616,'27':0x161616,'30':0x161616,'11':0xc9a24a,'34':0xc9a24a,'40':0xc9a24a};
+V3D.mandoizq.keep={'31':1,'S1':1,'F1':1,'T1':1,'T2':1,'H2':1,'C1':1,'SM':1};V3D.mandoizq.colors={'C1':0x5f6468,'SM':0x111111,'S1':0xe8b100,'F1':0x8e9398,'T1':0x2a2d31,'T2':0x2a2d31,'H2':0x1a1a1a,'13':0x6e6b65,'31':0xe8b100,'38':0x7b7872,'33':0x7b7872,'16':0x8c9196,'17':0x8c9196,'1':0x2b2b2b,'23':0x161616,'27':0x161616,'30':0x161616,'11':0xc9a24a,'34':0xc9a24a,'40':0xc9a24a};
 V3D.mandoizq.metal={'S1':.15,'F1':.35,'H1':0,'H2':0,'13':.3,'31':.15,'38':.35,'33':.35,'1':0,'23':0,'27':0,'30':0};V3D.mandoizq.rough={'S1':.55,'F1':.5,'H1':.85,'H2':.85,'13':.75,'31':.55,'38':.65,'33':.65,'1':.85,'23':.85,'27':.85,'30':.85};
 V3D.mandofin.extra=function(P,K,bb){window.flechaFR(P,K,Math.max(bb.max.y-bb.min.y,bb.max.z-bb.min.z)*.14,[-13.5,-4.6,0],false,0,-Math.PI/2);};
 V3D.mandoizq.extra=function(P,K,bb){window.flechaFR(P,K,Math.max(bb.max.y-bb.min.y,bb.max.z-bb.min.z)*.14,[13.5,-4.6,0],true,0,Math.PI/2);};
