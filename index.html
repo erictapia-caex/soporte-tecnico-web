@@ -4847,7 +4847,7 @@ function mandoFinViewer(M,LARGO){return new Viewer(function(P0,K){
   P('F1',[-8,0,0],g);
   // ---------- T1/T2 tubos de enfriamiento del freno (grupo 162-2634): brida propia de 2 pernos 7X-0325 y sello 5P-1935 en las lumbreras del anclaje (solo la salida) ----------
   var TBC=0x2a2d31;
-  [[ 'T1',[[-.45,0,0],[-3.8,0,0],[-5.7,.1,.8],[-9,.2,1.6]],[-5,3,3] ],[ 'T2',[[-.45,0,0],[-1.9,0,0],[-4.8,.6,2.4],[-8,.8,4.2]],[-5,-3,-3] ]].forEach(function(d,k){var q=PRT[k],tg=grp();
+  [[ 'T1',[[-.45,0,0],[-1.6,0,0],[-2.6,1.0,.8],[-4,1.6,1.3],[-9,1.9,2.2]],[-5,3,3] ],[ 'T2',[[-.45,0,0],[-1.6,0,0],[-2.6,-1.0,-.9],[-4,-1.7,-1.4],[-9,-2.0,-1.0]],[-5,-3,-3] ]].forEach(function(d,k){var q=PRT[k],tg=grp();
     var fl=K.rbox(.4,3.3,1.5,.15,TBC);fl.position.set(X0-.42,q[0],q[1]);fl.rotation.x=PTH;tg.add(fl);
     var hub=K.cyl(.85,.6,TBC,24,'x');hub.position.set(X0-.75,q[0],q[1]);tg.add(hub);
     var cv=new T.CatmullRomCurve3(d[1].map(function(v){return new T.Vector3(X0+v[0],v[1]+q[0],v[2]+q[1]);}));
@@ -4856,7 +4856,7 @@ function mandoFinViewer(M,LARGO){return new Viewer(function(P0,K){
     [-1,1].forEach(function(s,m){var b=bolt(1.5,.15);var bb=P('P7',[-8,q[0]*.4,q[1]*.4],pos(b,[X0-1.6,q[0]+s*1.05,q[1]-s*.41]));bb.userData.nb=(k*2+m)>0;});});
   // ---------- H2 manguera de freno de servicio 245-4670 (viene del slack trasero): entra por la cara de adentro del anclaje, adelante a media altura ----------
   g=grp();var f2=K.cyl(.45,.8,0xb9bdc2,6,'x');f2.position.set(X0-.45,1.7,10.6);g.add(f2);
-  var cv2=new T.CatmullRomCurve3([[X0-.85,1.7,10.6],[X0-2,1.9,10.6],[X0-3.5,3.6,10.4],[X0-5,7,10.1],[X0-6,11,9.8]].map(function(v){return new T.Vector3(v[0],v[1],v[2]);}));
+  var cv2=new T.CatmullRomCurve3([[X0-.85,1.7,10.6],[X0-2,2.0,11.2],[X0-3.5,3.8,11.2],[X0-5,7,10.8],[X0-6,11,10.2]].map(function(v){return new T.Vector3(v[0],v[1],v[2]);}));
   g.add(K.M(new T.TubeGeometry(cv2,60,.42,16,false),0x1a1a1a,true));P('H2',[-4,3,4],g);
   // ---------- 13 MAZA + 6 cojinete + 7 retén + 5 anillo ----------
   g=grp();g.add(ring(1.6,7,1.2,C.gry));var tb=ring(1.6,3,3,C.gry);tb.position.x=-2;g.add(tb);
