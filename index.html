@@ -3002,7 +3002,7 @@ Viewer.prototype.show=function(el,onPick){
     dim(new T.Vector3(bA.min.x,bA.min.y,bA.max.z),new T.Vector3(bA.min.x,bA.max.y,bA.max.z),new T.Vector3(-m2,0,0));
     dim(new T.Vector3(bA.min.x,bA.max.y,bA.min.z),new T.Vector3(bA.max.x,bA.max.y,bA.min.z),new T.Vector3(0,m2*.8,0));
     sc.add(cot);}
-  var ctr=bA.getCenter(new T.Vector3()),sD=bD.getSize(new T.Vector3()),sA=bA.getSize(new T.Vector3()),D=Math.max(sD.x,sD.y,sD.z),DA=me.fitArmado?Math.max(sA.x,sA.y,sA.z)*(me.fitK||.8):D;
+  var ctr=bA.getCenter(new T.Vector3()),sD=bD.getSize(new T.Vector3()),sA=bA.getSize(new T.Vector3()),D=Math.max(sD.x,sD.y,sD.z),DA=me.fitArmado?Math.max(sA.x,sA.y,sA.z)*(me.fitK||.8):D;cam.far=Math.max(800,D*12);cam.near=Math.max(.5,D*.0005);cam.updateProjectionMatrix();
   if(me.real){var Dz=Math.max(sD.x,sD.y,sD.z);var gp=new T.Mesh(new T.PlaneGeometry(Dz*6,Dz*6),new T.ShadowMaterial({opacity:.28}));gp.rotation.x=-Math.PI/2;gp.position.y=grid.position.y+.02;gp.receiveShadow=true;sc.add(gp);me.gp=gp;me.gpy=gp.position.y;
     k1.position.copy(ctr).add(new T.Vector3(Dz*.5,Dz*1.3,Dz*.7));k1.target.position.copy(ctr);sc.add(k1.target);var shc=k1.shadow.camera;shc.left=shc.bottom=-Dz;shc.right=shc.top=Dz;shc.near=.1;shc.far=Dz*5;shc.updateProjectionMatrix();}
   var fit=function(d){var a=Math.min(1,Math.max(cam.aspect,.5));return (d?D*(me.fitD||1):DA)*.5/Math.tan(19*Math.PI/180)/a*1.05;};
