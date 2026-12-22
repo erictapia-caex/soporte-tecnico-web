@@ -12235,6 +12235,11 @@ document.getElementById('tx').onclick=function(){document.getElementById('tq').v
    var r=d.querySelector('.ti[data-c="'+k+'"]');if(r)r.classList.add('ton');if(desdeLista)el.scrollIntoView({behavior:'smooth',block:'center'});}
   V.onGo=function(n){sel(n);var k=String(n).slice(1),r=d.querySelector('.ti[data-c="'+k+'"]');if(r)r.scrollIntoView({behavior:'smooth',block:'center'});};
   bt.onclick=function(){on=!on;V.desp(on);bt.textContent=on?'ARMADO':'DESPIECE';};
+  // barra de aumento (igual que en REPUESTOS)
+  var z=document.createElement('div');z.className='v3d-zoom';z.innerHTML='<b>−</b><input type="range" min="30" max="300" value="100" aria-label="Tamaño del dibujo"><b>+</b>';el.appendChild(z);var zi=z.querySelector('input');
+  function zoom(){if(!V.cam||!V.home)return;V.camGo=null;var dd=V.home.fit(V.goal>.5)/(zi.value/100),o=V.cam.position.clone().sub(V.ctl.target);if(o.lengthSq()<1e-6)return;V.cam.position.copy(V.ctl.target).add(o.setLength(dd));}
+  zi.oninput=zoom;z.querySelectorAll('b').forEach(function(k,i){k.onclick=function(){zi.value=Math.max(30,Math.min(300,+zi.value+(i?20:-20)));zoom();};});
+  bt.addEventListener('click',function(){zi.value=100;});
   d.querySelectorAll('.ti[data-c]').forEach(function(t){t.classList.add('tsel');t.onclick=function(){sel('Q'+t.dataset.c,true);};});
   setTimeout(function(){V.show(el,function(n){sel(n);});},60);}
  var MARC={mf:{'img/t/mf_il2.jpg':{w:325,h:400,p:{'1':[[120,108]],'4':[[256,92]],'7':[[202,226]],'8':[[245,226]],'11':[[118,325]],'12':[[253,333]]}}}};
