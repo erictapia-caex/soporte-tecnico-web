@@ -560,6 +560,14 @@ body{background:radial-gradient(ellipse at top,#1b2a4a 0%,#0b1220 55%,#070b14 10
 #s-torques .tbtn span{display:block;color:#9fb0c6;font:13px Arial;margin-top:2px}
 #s-torques .tdc .tref{padding:8px 12px;color:#9fb0c6;font:13px Arial}
 #s-torques .tmain{display:block;width:calc(100% - 20px);margin:6px 10px;background:#fff;border-radius:6px}
+.tmw{position:relative;margin:6px 10px}.tmw .tmain{width:100%;margin:0}
+.tmsv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.tmsv .mk{display:none}.tmsv .mk.on{display:inline}
+.tmsv .mk1{fill:rgba(230,0,0,.18);stroke:#e00000;stroke-width:4;animation:mkp 1s ease-in-out infinite}
+.tmsv .mk2{fill:#e00000}.tmsv .mkr{fill:#e00000;stroke:#fff;stroke-width:2}.tmsv .mkt{fill:#fff;font:bold 15px Arial}
+@keyframes mkp{0%,100%{stroke-width:4;r:20}50%{stroke-width:6;r:26}}
+.ti.tsel{cursor:pointer}.ti.tsel .tc{box-shadow:0 0 0 3px rgba(255,208,0,.35)}
+.ti.ton{border:2px solid #e00000;background:#2a0f14}.ti.ton .tc{background:#e00000;color:#fff}
 #s-torques .thint{margin:4px 12px 10px;color:#ffd58a;font:13px Arial}
 #s-torques .ti{display:flex;gap:12px;margin:0 10px 10px;padding:10px;border-radius:8px;background:#0d1b33;border:1px solid #2e5a8a}
 #s-torques .tc{flex:none;width:40px;height:40px;border-radius:50%;background:#ffd000;color:#0b1220;font:bold 18px Arial;display:flex;align-items:center;justify-content:center}
@@ -12164,16 +12172,19 @@ document.getElementById('tx').onclick=function(){document.getElementById('tq').v
   document.getElementById('wcer').onclick=function(){W.hidden=true;W.innerHTML='';B.hidden=false;B.scrollIntoView({behavior:'smooth',block:'center'})};
  };
 })();
-function itemH(i){return '<div class="ti"><div class="tc">'+esc(i.c)+'</div><div class="tb"><div class="td">'+esc(i.d)+'</div><div class="tv">'+esc(i.nm)+' N·m</div><div class="tl">'+esc(i.lb)+(String(i.lb).indexOf('pulg')>0?'':' lb·pie')+'</div>'+(i.nota?'<div class="tn"><b>Importante:</b> '+esc(i.nota)+'</div>':'')+(i.pat?'<img class="tpat" src="'+i.pat+'" alt="Patrón de apriete del número '+esc(i.c)+'">':'')+'</div></div>'}
+var MARC={mf:{'img/t/mf_il1.gif':{w:487,h:600,p:{'1':[[152,160]],'4':[[358,494]],'6':[[350,143]],'8':[[322,340]],'16':[[155,476]],'19':[[272,322]]}}}};
+ function imgMarc(c,s){var M=MARC[c.id]&&MARC[c.id][s];var im='<img class="tmain" src="'+s+'" alt="Ilustración '+esc(c.n)+'">';if(!M)return im;var g='';Object.keys(M.p).forEach(function(k){var it=c.it.filter(function(x){return x.c==k})[0],lb=k+(it?' · '+it.nm+' N·m':''),tw=lb.length*8.6+16;M.p[k].forEach(function(q,n){var bx=Math.max(4,Math.min(M.w-tw-4,q[0]-tw/2)),by=q[1]>70?q[1]-62:q[1]+30;g+='<g class="mk" data-c="'+esc(k)+'"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="20" class="mk1"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="7" class="mk2"/>'+(n==0?'<rect x="'+bx+'" y="'+by+'" width="'+tw+'" height="28" rx="6" class="mkr"/><text x="'+(bx+tw/2)+'" y="'+(by+20)+'" text-anchor="middle" class="mkt">'+esc(lb)+'</text>':'')+'</g>'})});return '<div class="tmw">'+im+'<svg viewBox="0 0 '+M.w+' '+M.h+'" class="tmsv">'+g+'</svg></div>'}
+ function itemH(i){return '<div class="ti" data-c="'+esc(i.c)+'"><div class="tc">'+esc(i.c)+'</div><div class="tb"><div class="td">'+esc(i.d)+'</div><div class="tv">'+esc(i.nm)+' N·m</div><div class="tl">'+esc(i.lb)+(String(i.lb).indexOf('pulg')>0?'':' lb·pie')+'</div>'+(i.nota?'<div class="tn"><b>Importante:</b> '+esc(i.nota)+'</div>':'')+(i.pat?'<img class="tpat" src="'+i.pat+'" alt="Patrón de apriete del número '+esc(i.c)+'">':'')+'</div></div>'}
 function verComp(id){var c=COMP.filter(function(x){return x.id==id})[0],d=document.getElementById('tdet');if(!c){d.innerHTML='';return}
  d.innerHTML='<div class="caja tdc"><h3>'+esc(c.n.toUpperCase())+'</h3><div class="tref">'+esc(c.s)+(c.ref?' · SIS '+esc(c.ref):'')+'</div>'+(c.peso?'<div class="tpeso">⚖️ Peso: '+esc(c.peso)+'</div>':'')+
-  c.main.map(function(s){return '<img class="tmain" src="'+s+'" alt="Ilustración '+esc(c.n)+'">'}).join('')+
-  (c.aviso?'<div class="tavi">⚠ '+esc(c.aviso)+'</div>':'')+'<div class="thint">Busca en el dibujo el número del círculo y su torque abajo.</div>'+c.it.map(itemH).join('')+(c.proc||[]).map(function(p){return '<div class="tot"><b>'+esc(p.t)+'</b><ol>'+p.l.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>'}).join('')+
+  c.main.map(function(s){return imgMarc(c,s)}).join('')+
+  (c.aviso?'<div class="tavi">⚠ '+esc(c.aviso)+'</div>':'')+'<div class="thint">'+(MARC[c.id]?'👆 Toca un torque de la lista y se marca en rojo en el dibujo dónde van esos pernos.':'Busca en el dibujo el número del círculo y su torque abajo.')+'</div>'+c.it.map(itemH).join('')+(c.proc||[]).map(function(p){return '<div class="tot"><b>'+esc(p.t)+'</b><ol>'+p.l.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>'}).join('')+
   (c.ot.length?'<div class="tot"><b>Otros datos</b><ul>'+c.ot.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>':'')+
   '<button type="button" class="tcer" id="tpr" style="background:#1f4f9a;margin-bottom:8px">🖨 IMPRIMIR (PDF)</button><div id="tprm" style="text-align:center;color:#2a7a44;font-size:14px"></div><button type="button" class="tcer" id="tcer">CERRAR</button></div>';
  document.getElementById('tpr').onclick=function(){window.__PDF({titulo:'Torques · '+c.n,sub:'Torques · '+c.s+(c.ref?' · SIS '+c.ref:''),archivo:'torques-'+window.__slug(c.n),bloques:[{t:'Ilustración',l:(c.peso?['Peso: '+c.peso]:[]).concat(c.aviso?['ATENCIÓN: '+c.aviso]:[]),imgs:c.main}].concat(c.it.map(function(it){return {t:'N° '+it.c+' · '+it.nm+' N·m · '+it.lb+(String(it.lb).indexOf('pulg')>0?'':' lb·pie'),l:[it.d].concat(it.nota?['NOTA: '+it.nota]:[]),imgs:it.pat?[it.pat]:[]}})).concat((c.proc||[]).map(function(p){return {t:p.t,l:p.l.map(function(x,n){return (n+1)+'. '+x})}})).concat(c.ot.length?[{t:'Otros datos',l:c.ot}]:[])},function(m){document.getElementById('tprm').textContent=m});};
  document.getElementById('tcer').onclick=function(){d.innerHTML='';document.getElementById('tlist').scrollIntoView({behavior:'smooth',block:'center'})};
  d.querySelectorAll('img').forEach(function(im){im.onclick=function(){var z=document.getElementById('tzoom');z.querySelector('img').src=im.src;z.style.display='flex'}});
+  if(MARC[c.id])d.querySelectorAll('.ti[data-c]').forEach(function(t){var k=t.dataset.c;var g=d.querySelectorAll('.mk[data-c="'+k+'"]');if(!g.length)return;t.classList.add('tsel');t.onclick=function(){var on=t.classList.contains('ton');d.querySelectorAll('.ti.ton').forEach(function(x){x.classList.remove('ton')});d.querySelectorAll('.mk.on').forEach(function(x){x.classList.remove('on')});if(on)return;t.classList.add('ton');g.forEach(function(x){x.classList.add('on')});g[0].closest('.tmw').scrollIntoView({behavior:'smooth',block:'center'})}});
  d.scrollIntoView({behavior:'smooth',block:'start'});}
 document.getElementById('tlist').innerHTML=COMP.map(function(c){return '<button type="button" class="tbtn" data-c="'+c.id+'"><b>'+esc(c.n)+'</b><span>'+esc(c.s)+' · '+c.it.length+' torques</span></button>'}).join('');
 document.querySelectorAll('#tlist .tbtn').forEach(function(b){b.onclick=function(){verComp(b.dataset.c)}});
