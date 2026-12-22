@@ -5231,8 +5231,9 @@ function mandoFinViewer(M,LARGO,TQ){return new Viewer(function(P0,K){
   P('C1',[-16,-4,0],g);
   // ---------- SM sello de montaje 5P-9519 (entre la brida del portamaza y la caja del eje) ----------
   P('SM',[-24,0,0],pos(tor(7.4,.22),[-33.5,0,0]));
-  // ---------- PM pernos de montaje 7B-8791 (1-1/4-12 × 4,75 pulg) y arandelas, 38 por lado ----------
-  for(i=0;i<38;i++){var a8=i/38*Math.PI*2,bb2=bolt(3.2,.36);bb2.position.set(-33.4-1.6+.0,Math.cos(a8)*9.55,Math.sin(a8)*9.55);bb2.rotation.y=Math.PI;bb2.position.x=-31.5;var o8=P(TQ?'QM':'PM',[-8,0,0],bb2);o8.userData.nb=i>0;var w8=P('PW',[-6,0,0],pos(ring(.4,.78,.16,C.stl),[-32.0,Math.cos(a8)*9.55,Math.sin(a8)*9.55]));w8.userData.nb=i>0;}
+  // ---------- PM pernos de montaje 7B-8791 (1-1/4-12 × 4,75 pulg) y arandelas 4K-0684, 38 por lado ----------
+  // sin tuerca (lista 143-2173): cabeza y arandela por el lado de la rueda; la rosca entra en la caja del eje
+  for(i=0;i<38;i++){var a8=i/38*Math.PI*2,bb2=bolt(3.2,.36);bb2.position.set(-33.54,Math.cos(a8)*9.55,Math.sin(a8)*9.55);var o8=P(TQ?'QM':'PM',[-10,0,0],bb2);o8.userData.nb=i>0;var w8=P('PW',[-13,0,0],pos(ring(.4,.78,.16,C.stl),[-32.02,Math.cos(a8)*9.55,Math.sin(a8)*9.55]));w8.userData.nb=i>0;}
   // ---------- F1 GRUPO DE FRENO 5T-4489: caja (anillo 5T-6227 + anclaje 103-8506) con espárragos 5P-4088 y tuercas 2J-3505 contra la brida del freno, y maza del freno 197-0961 ----------
   g=grp();var bk=ring(6.6,9.6,4.6,0x8e9398,96);bk.position.x=-19.0;g.add(bk);var bf=ring(6.6,9.9,.7,0x8e9398,96);bf.position.x=-21.0;g.add(bf);var bo=ring(6.6,9.9,.7,0x8e9398,96);bo.position.x=-17.0;g.add(bo);
   for(i=0;i<16;i++){var a6=i/16*Math.PI*2+.1,nt=K.cyl(.36,.5,0xd7dadd,6,'x');nt.position.set(-23.1,Math.cos(a6)*7.8,Math.sin(a6)*7.8);g.add(nt);var st=K.cyl(.2,.6,C.stl,10,'x');st.position.set(-23.6,Math.cos(a6)*7.8,Math.sin(a6)*7.8);g.add(st);}
