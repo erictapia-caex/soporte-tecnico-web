@@ -737,7 +737,10 @@ window.addEventListener('online',function(){ revisar(); });
       <button type="button" class="eqO" data-eq="789"><img class="eqImg" src="img/eq789.jpg" alt="CAEX 789-C"><b>CAEX 789-C</b></button><button type="button" class="eqO" data-eq="773"><img class="eqImg" src="img/eq773.jpg" alt="CAEX 773-F"><b>CAEX 773-F</b></button>
     </div>
   </div>
-  <div class="menu" id="m773" style="display:none"><div class="prep">🚧 <b>CAEX 773-F</b><br>Información en preparación. Por ahora trabajamos en el CAEX 789-C.</div></div>
+  <div class="menu" id="m773" style="display:none">
+    <button class="op" type="button" data-ir="cod773"><div class="ic"><img src="img/ic_vims.jpg" alt="Pantalla VIMS"></div><div><b>CÓDIGOS VIMS</b><span>MID · CID · FMI y eventos del 773-F (serie EED)</span></div><div class="fl">›</div></button>
+    <div class="prep">🚧 Repuestos, pruebas, torques y calibración del 773-F: en preparación.</div>
+  </div>
   <div class="menu" id="m789">
     <button class="op" type="button" data-ir="codigos"><div class="ic"><img src="img/ic_vims.jpg" alt="Pantalla VIMS"></div><div><b>CÓDIGOS VIMS</b><span>MID · CID · FMI y eventos: qué significa y qué hacer</span></div><div class="fl">›</div></button>
     <button class="op" type="button" data-ir="repuestos"><div class="ic"><img src="img/ic_repuestos.jpg" alt="Repuestos"></div><div><b>REPUESTOS</b><span>Busca por nombre o número de parte, con despiece</span></div><div class="fl">›</div></button>
@@ -807,6 +810,236 @@ window.addEventListener('online',function(){ revisar(); });
 
 
 </section>
+<!-- C773 INI -->
+<style>
+#s-cod773,#s-repuestos{flex-direction:column;align-items:center}
+#s-cod773 .volver{background:linear-gradient(135deg,#ff8c1a,#ffb020);color:#0b1220}
+.vista .volver,#s-cod773 .volver{padding:10px 19px;font-size:17px;letter-spacing:1px;border-radius:22px;background:#ffd000;color:#1f2328;border:2px solid #1f2328;box-shadow:0 3px 0 #8a6510,0 4px 10px rgba(0,0,0,.3)}
+#s-cod773 *{box-sizing:border-box;margin:0;padding:0}
+#s-cod773{background:#eef0f2;font-family:Arial,sans-serif;color:#1f2328;padding:12px;display:flex;justify-content:center}
+#s-cod773 .app{width:100%;max-width:760px}
+#s-cod773 .cab{position:relative;background:#1f2328;border-radius:8px 8px 0 0;padding:16px 80px 14px 14px;border-bottom:5px solid #f2b51c}
+#s-cod773 .cab h1{font-family:'Oswald',Arial Narrow,sans-serif;color:#f2b51c;font-size:23px;letter-spacing:1px;line-height:1.1;white-space:nowrap}
+#s-cod773 .cab p{color:#ccc;font-size:13px;margin-top:4px}
+#s-cod773 .logo{position:absolute;right:10px;top:10px;width:62px;border-radius:50%;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#s-cod773 .caja{background:#fff;padding:14px;border-radius:0 0 8px 8px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+#s-cod773 .lbl{font-weight:bold;font-size:14px;margin-bottom:8px}
+#s-cod773 .campos{display:flex;gap:8px}
+#s-cod773 .campos div{flex:1}
+#s-cod773 .campos label{display:block;font-size:12px;font-weight:bold;color:#555;margin-bottom:3px}
+#s-cod773 .campos input{width:100%;padding:12px 6px;font-size:22px;font-weight:bold;text-align:center;border:2px solid #bbb;border-radius:6px}
+#s-cod773 .campos input:focus{border-color:#1f2328;outline:none}
+#s-cod773 #mid{background:#cfe8ff;border-color:#7fb8e8}
+#s-cod773 #cid{background:#dcdfe3;border-color:#a3a8ae}
+#s-cod773 #fmi{background:#ffe680;border-color:#e0b800}
+#s-cod773 .campos input::placeholder{color:rgba(0,0,0,.35)}
+#s-cod773 .btn{width:100%;margin-top:10px;padding:16px;font-size:24px;font-weight:bold;border:0;border-radius:6px;background:#d62828;color:#fff;cursor:pointer;letter-spacing:1px}
+#s-cod773 .ej{font-size:12px;color:#777;margin-top:8px;text-align:center}
+#s-cod773 .ej a{color:#1f2328;font-weight:bold;cursor:pointer;text-decoration:underline}
+#s-cod773 .res{margin-top:14px}
+#s-cod773 .card{background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);margin-bottom:12px;overflow:hidden}
+#s-cod773 .card h3{font-family:'Oswald',Arial Narrow,sans-serif;font-size:15px;letter-spacing:1px;padding:8px 12px;color:#fff}
+#s-cod773 .card .c{padding:12px;font-size:15px;line-height:1.45}
+#s-cod773 .mid h3{background:#c0392b}
+#s-cod773 .cid h3{background:#2c3e8f}
+#s-cod773 .fmi h3{background:#1e7e34}
+#s-cod773 .hacer h3{background:#1f2328;color:#f2b51c}
+#s-cod773 .circ h3{background:#555}
+#s-cod773 .cod{font-size:22px;font-weight:bold}
+#s-cod773 .sub{color:#666;font-size:13px}
+#s-cod773 ol{padding-left:22px}
+#s-cod773 ol li{margin:6px 0}
+#s-cod773 .aviso{background:#fff7e0;border-left:4px solid #f2b51c;padding:10px 12px;font-size:13px;color:#555;border-radius:4px;margin-bottom:12px}
+#s-cod773 .nd{color:#999;font-style:italic}
+#s-cod773 .card .c .sisd{margin-top:10px;background:#16233f;color:#ffffff;border-left:4px solid #3d8bff;padding:10px 12px;border-radius:4px;font-size:16px;line-height:1.4}
+#s-cod773 .card .c .sisd b{color:#7fb8ff}
+#s-cod773 .card .c .sisd.warn{background:#3a2410;border-left-color:#ff8c1a}
+#s-cod773 .card .c .sisd.warn b{color:#ffb020}
+#s-cod773 svg{width:100%;height:auto;display:block}
+#s-cod773 .tabs{display:flex;gap:8px;margin:12px 0}
+#s-cod773 .tabs button{flex:1;padding:12px;font-size:16px;font-weight:bold;border:2px solid #1f2328;border-radius:6px;background:#fff;color:#1f2328;cursor:pointer}
+#s-cod773 .tabs button.on{background:#1f2328;color:#f2b51c}
+#s-cod773 .guardar h3{background:#1e7e34}
+#s-cod773 .fila{display:flex;gap:8px;margin-bottom:8px}
+#s-cod773 .fila div{flex:1}
+#s-cod773 .fl label{display:block;font-size:12px;font-weight:bold;color:#555;margin-bottom:3px}
+#s-cod773 .fl input,#s-cod773 .fl textarea,#s-cod773 .fl select{width:100%;padding:10px;font-size:16px;border:1px solid #bbb;border-radius:6px;font-family:Arial}
+#s-cod773 .fl textarea{min-height:70px}
+#s-cod773 .btn-g{width:100%;padding:13px;font-size:18px;font-weight:bold;border:0;border-radius:6px;background:#1e7e34;color:#fff;cursor:pointer}
+#s-cod773 .msg{font-size:14px;margin-top:8px;font-weight:bold}
+#s-cod773 .rep{background:#ffe9e9;border-left:4px solid #d62828;padding:8px 10px;border-radius:4px;font-size:14px;margin-bottom:10px}
+#s-cod773 .item{background:#fff;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.1);padding:12px;margin-bottom:10px;position:relative}
+#s-cod773 .item .cd{font-size:18px;font-weight:bold}
+#s-cod773 .item .cp{font-size:14px;color:#2c3e8f;font-weight:bold;margin:2px 0 6px}
+#s-cod773 .item .dt{font-size:13px;color:#555}
+#s-cod773 .item .so{font-size:14px;margin-top:6px;background:#f4f5f6;padding:8px;border-radius:4px}
+#s-cod773 .item .del{position:absolute;top:8px;right:8px;border:0;background:none;color:#999;font-size:13px;cursor:pointer;text-decoration:underline}
+#s-cod773 .tag{display:inline-block;background:#f2b51c;color:#1f2328;font-weight:bold;font-size:13px;padding:2px 8px;border-radius:10px;margin-right:6px}
+#s-cod773 .top{background:#fff;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.1);padding:12px;margin-bottom:12px}
+#s-cod773 .top h4{font-family:'Oswald',Arial Narrow,sans-serif;font-size:15px;margin-bottom:6px;letter-spacing:1px}
+#s-cod773 .top div{font-size:14px;padding:4px 0;border-bottom:1px solid #eee}
+#s-cod773 .vacio{text-align:center;color:#888;padding:20px;font-size:15px}
+#s-cod773 .nota-h{font-size:12px;color:#777;text-align:center;margin-bottom:10px}
+#s-cod773 .modo{display:flex;gap:8px;margin-bottom:12px}
+#s-cod773 .modo button{flex:1;padding:11px 4px;font-size:16px;font-weight:bold;border:2px solid #1f2328;border-radius:6px;background:#fff;color:#1f2328;cursor:pointer}
+#s-cod773 .modo button.on{background:#1f2328;color:#f2b51c}
+#s-cod773 .niv1 h3{background:#1e7e34}
+#s-cod773 .niv2 h3{background:#e67e22}
+#s-cod773 .niv3 h3{background:#d62828}
+#s-cod773 .tipo-ev{display:inline-block;background:#e67e22;color:#fff;font-weight:bold;font-size:11px;padding:2px 7px;border-radius:10px;margin-left:6px;vertical-align:middle}
+#s-cod773 .portada{display:block;width:100%;height:auto;border-bottom:4px solid #f2b51c}
+#s-cod773 .b-del{background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff;box-shadow:0 3px 10px rgba(239,68,68,.4)}
+#s-cod773 #dlg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);align-items:center;justify-content:center;z-index:11;padding:20px}
+#s-cod773 #dlg .box{background:#13284a;border:1px solid #ef4444;border-radius:10px;padding:18px;width:100%;max-width:340px;color:#e8eef7;text-align:center}
+#s-cod773 #dlg h4{font-family:'Oswald',Arial Narrow,sans-serif;color:#ff6b6b;font-size:20px;margin-bottom:8px;letter-spacing:1px}
+#s-cod773 #dlg p{font-size:15px;margin-bottom:12px}
+#s-cod773 #dlg input{width:100%;padding:12px;font-size:22px;text-align:center;letter-spacing:6px;border:2px solid #2e5a8a;border-radius:6px;background:#0f1d36;color:#fff}
+#s-cod773 #dlg .bts{display:flex;gap:8px;margin-top:12px}
+#s-cod773 #dlg .bts button{flex:1;padding:12px;font-size:16px;font-weight:bold;border:0;border-radius:6px;cursor:pointer}
+#s-cod773 #dlgNo{background:#3b4a63;color:#fff}
+#s-cod773 #dlgSi{background:#d62828;color:#fff}
+#s-cod773 #dlgErr{color:#ff6b6b;font-weight:bold;font-size:14px;min-height:18px;margin-top:8px}
+#s-cod773 .campos2 input{font-size:18px!important;background:#fff}
+#s-cod773 .sep{height:10px}
+#s-cod773 .err{color:#d62828;font-weight:bold;font-size:15px;margin-top:8px;text-align:center}
+#s-cod773 .btn-h{width:100%;margin:12px 0;padding:13px;font-size:17px;font-weight:bold;border:2px solid #1f2328;border-radius:6px;background:#1f2328;color:#f2b51c;cursor:pointer}
+#s-cod773 .ok{background:#e6f4ea;border-left:4px solid #1e7e34;padding:10px 12px;border-radius:4px;font-size:14px;margin-bottom:12px}
+#s-cod773 .acc{display:flex;gap:8px;margin-bottom:10px}
+#s-cod773 .acc button,#s-cod773 .acc a{flex:1;padding:12px 6px;font-size:15px;font-weight:bold;border:0;border-radius:6px;cursor:pointer;text-align:center;text-decoration:none}
+#s-cod773 .b-imp{background:#2c3e8f;color:#fff}
+#s-cod773 .b-wsp{background:#25d366;color:#fff}
+#s-cod773 .selall{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:bold;margin-bottom:8px}
+#s-cod773 .selall input,#s-cod773 .item .chk{width:22px;height:22px}
+#s-cod773 .item{display:flex;gap:10px}
+#s-cod773 .item .chk{flex:none;margin-top:3px}
+#s-cod773 .item .cuerpo{flex:1}
+#s-cod773 .item .ids{font-size:12px;color:#666;margin-bottom:2px}
+#s-cod773 .veces{display:inline-block;background:#d62828;color:#fff;font-weight:bold;font-size:12px;padding:2px 8px;border-radius:10px;margin-left:6px}
+#s-cod773{background:radial-gradient(ellipse at top,#1b2a4a 0%,#0b1220 55%,#070b14 100%) fixed;color:#e8eef7}
+#s-cod773 .cab{background:linear-gradient(135deg,#0d1b33 0%,#13284a 60%,#1c3b66 100%);border-bottom:3px solid #ff8c1a;box-shadow:0 0 18px rgba(56,189,248,.25)}
+#s-cod773 .cab h1{color:#ffb020;text-shadow:0 0 10px rgba(255,140,26,.45)}
+#s-cod773 .cab p{color:#9cc9f5}
+#s-cod773 .logo{box-shadow:0 0 14px rgba(56,189,248,.7)}
+#s-cod773 .portada{border-bottom:3px solid #38bdf8;box-shadow:0 6px 18px rgba(56,189,248,.25)}
+#s-cod773 .caja{background:rgba(16,28,52,.92);border:1px solid rgba(56,189,248,.35);border-top:0;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#s-cod773 .campos label,#s-cod773 .fl label{color:#9cc9f5}
+#s-cod773 .campos2 input{background:#0f1d36!important;color:#fff;border-color:#2e5a8a!important}
+#s-cod773 .campos2 input::placeholder{color:#5f7fa5}
+#s-cod773 .campos2 input:focus{border-color:#38bdf8!important;box-shadow:0 0 8px rgba(56,189,248,.6)}
+#s-cod773 #hD,#s-cod773 #hT{color-scheme:dark;font-size:17px!important;padding:12px 4px}
+#s-cod773 .campos input{box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#s-cod773 .modo button{background:transparent;color:#9cc9f5;border-color:#2e5a8a}
+#s-cod773 .modo button.on{background:linear-gradient(135deg,#ff8c1a,#ffb020);color:#0b1220;border-color:#ffb020;box-shadow:0 0 12px rgba(255,140,26,.5)}
+#s-cod773 .btn{box-shadow:0 4px 14px rgba(214,40,40,.5)}
+#s-cod773 .err{color:#ff6b6b}
+#s-cod773 .btn-h{background:linear-gradient(135deg,#0d1b33,#1c3b66);color:#38bdf8;border:1px solid #38bdf8;box-shadow:0 0 12px rgba(56,189,248,.3)}
+#s-cod773 .card{background:rgba(16,28,52,.95);border:1px solid rgba(56,189,248,.2);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#s-cod773 .card .c{color:#e8eef7}
+#s-cod773 .cod{color:#fff}
+#s-cod773 .sub{color:#9fb3cc}
+#s-cod773 .nd{color:#7f93ad}
+#s-cod773 .mid h3{background:linear-gradient(90deg,#c0392b,#e74c3c)}
+#s-cod773 .cid h3{background:linear-gradient(90deg,#1d4ed8,#3b82f6)}
+#s-cod773 .fmi h3{background:linear-gradient(90deg,#15803d,#22c55e)}
+#s-cod773 .hacer h3{background:linear-gradient(90deg,#ff8c1a,#ffb020);color:#0b1220}
+#s-cod773 .circ h3{background:linear-gradient(90deg,#0e7490,#06b6d4)}
+#s-cod773 .niv1 h3{background:linear-gradient(90deg,#15803d,#22c55e)}
+#s-cod773 .niv2 h3{background:linear-gradient(90deg,#c2410c,#f97316)}
+#s-cod773 .niv3 h3{background:linear-gradient(90deg,#b91c1c,#ef4444)}
+#s-cod773 .circ svg{background:#fff;border-radius:6px;padding:4px}
+#s-cod773 .aviso{background:rgba(255,176,32,.12);border-left-color:#ffb020;color:#ffd58a}
+#s-cod773 .aviso b{color:#ffcf6a}
+#s-cod773 .ok{background:rgba(34,197,94,.14);border-left-color:#22c55e;color:#b7f5cc}
+#s-cod773 .nota-h{color:#9cc9f5}
+#s-cod773 .fl select{background:#0f1d36;color:#fff;border:1px solid #2e5a8a}
+#s-cod773 .top{background:rgba(16,28,52,.95);border:1px solid rgba(255,176,32,.4)}
+#s-cod773 .top h4{color:#ffb020}
+#s-cod773 .top div{color:#e8eef7;border-bottom-color:rgba(255,255,255,.08)}
+#s-cod773 .selall{color:#e8eef7}
+#s-cod773 .item{background:rgba(16,28,52,.95);border:1px solid rgba(56,189,248,.25)}
+#s-cod773 .item .cd{color:#fff}
+#s-cod773 #pD .campos label{text-align:center!important}
+#s-cod773 #pD .campos input#mid,#s-cod773 #pD .campos input#cid,#s-cod773 #pD .campos input#fmi,#s-cod773 #pE input#evt{background:#c8f7d0!important;border:2px solid #3fae5a!important;color:#0b1220!important;text-align:center!important}
+#s-cod773 #pE .fl label{text-align:center!important}
+#s-cod773 .tecB{border-width:4px!important;border-color:#ffd000!important}
+#s-cod773 .tecB{margin-top:14px;padding:14px 30px;font:bold 20px Arial;border:2px solid #ffd000;border-radius:22px;background:#132033;color:#ffd000;cursor:pointer}
+#s-cod773 .titB{text-align:center;font-family:'Oswald',Arial Narrow,sans-serif;font-size:22px;letter-spacing:3px;color:#0b1220;background:linear-gradient(135deg,#ff8c1a,#ffb020);border-radius:8px;padding:8px;margin:6px 0 12px}
+#s-cod773 .titB.ev{background:linear-gradient(135deg,#ffd000,#f2b51c)}
+#s-cod773 .evtIn{width:100%;padding:14px 10px;font-size:20px;font-weight:bold;text-align:center;text-transform:uppercase;border:2px solid #e0b800;border-radius:6px;background:#fff6c8;color:#1f2328}
+#s-cod773 .btnEv{background:#d62828}
+#s-cod773 .titC{text-align:center;margin:8px 0 10px}
+#s-cod773 .titC span{display:inline-block;min-width:60%;padding:7px 26px;font:bold 20px 'Oswald',Arial Narrow,sans-serif;letter-spacing:3px;color:#0b1220;background:#ffd000;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#s-cod773 .titC.ev span{background:#ffd000}
+#s-cod773 .titC.ev{margin-top:22px}
+#s-cod773 .bcC{display:flex;justify-content:center;margin-top:12px}
+#s-cod773 .btn.btnC{width:auto;min-width:60%;height:auto;padding:9px 26px;border-radius:8px;font:bold 20px 'Oswald',Arial Narrow,sans-serif;letter-spacing:3px;line-height:1.2;border:0;background:#d62828;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#s-cod773 .btn.btnC.btnEv{background:#d62828}
+#s-cod773 .btn.btnC:active{transform:scale(.97)}
+#s-cod773 #pD .bcC{margin-bottom:34px}
+#s-cod773 .selC{display:flex;justify-content:center;gap:28px;margin:6px 0 16px}
+#s-cod773 .selC button{width:104px;height:104px;border-radius:50%;border:3px solid #2e5a8a;background:#132033;color:#9cc9f5;font:bold 15px 'Oswald',Arial Narrow,sans-serif;letter-spacing:1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:.15s}
+#s-cod773 .selC button span{font-size:30px;line-height:1}
+#s-cod773 .selC button.on{background:linear-gradient(135deg,#ff8c1a,#ffb020);color:#0b1220;border-color:#fff;box-shadow:0 0 16px rgba(255,140,26,.6);transform:scale(1.06)}
+#s-cod773 .selC button:active{transform:scale(.95)}
+#s-cod773 .volH{width:100%;margin:0 0 12px;padding:14px;font:bold 18px Arial;letter-spacing:1px;border:2px solid #fff;border-radius:10px;background:#1e9e3e;color:#fff;cursor:pointer;box-shadow:0 3px 0 #0f5c22}
+#s-cod773 .item .veces{cursor:pointer;text-decoration:underline}
+#s-cod773 .item{padding-right:76px}
+#s-cod773 .item .verb{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#1e9e3e;color:#fff;font:bold 15px Arial;letter-spacing:1px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:2}
+#s-cod773 .item .verb:active{transform:translateY(-50%) scale(.94)}
+#s-cod773 .item .ids{color:#8aa4c4}
+#s-cod773 .item .cp{color:#7cc4ff}
+#s-cod773 .item .dt{color:#b8c7da}
+#s-cod773 .item .del{color:#8aa4c4}
+#s-cod773 .tag{background:linear-gradient(135deg,#ff8c1a,#ffb020);color:#0b1220}
+#s-cod773 .vacio{color:#7f93ad}
+#s-cod773 .b-imp{background:linear-gradient(135deg,#1d4ed8,#3b82f6);box-shadow:0 3px 10px rgba(59,130,246,.4)}
+#s-cod773 .b-wsp{box-shadow:0 3px 10px rgba(37,211,102,.4)}
+#s-cod773 #mD{background:linear-gradient(135deg,#ff7a00,#ff9a2e);color:#0b1220;border-color:#ff7a00}
+#s-cod773 #mE{background:linear-gradient(135deg,#ffd000,#ffe45c);color:#0b1220;border-color:#ffd000}
+#s-cod773 .modo button{opacity:1;box-shadow:none;border-width:3px}
+#s-cod773 #mD.on,#s-cod773 #mE.on{border-color:#fff;box-shadow:0 0 16px rgba(255,255,255,.55)}
+#s-cod773 .modo button.on::before{content:"✓ "}
+#s-cod773 .btn-h{background:linear-gradient(135deg,#ffd000,#ffe45c);color:#0b1220;border:0;box-shadow:0 0 14px rgba(255,208,0,.45)}
+#s-cod773 .card.sis h3{background:#0e7490;color:#fff}
+#s-cod773 #lst7{margin-top:8px;max-height:420px;overflow:auto;font-size:14px}
+</style>
+<section class="vista" id="s-cod773"><button class="volver" type="button">◀ MENÚ</button>
+<div class="app">
+  <div class="cab">
+    <h1>CÓDIGOS VIMS 773-F</h1>
+    <p>Serie EED01319 · 728 códigos y eventos sacados del SIS</p>
+    <img class="logo" alt="Logo Eric Tapia Valenzuela">
+  </div>
+  <div class="caja">
+    <form id="f7" novalidate>
+      <div class="titC"><span>CÓDIGO</span></div>
+      <div class="campos">
+        <div><label>MID</label><input id="mid7" inputmode="numeric" maxlength="3" placeholder="087"></div>
+        <div><label>CID</label><input id="cid7" inputmode="numeric" maxlength="4" placeholder="1674"></div>
+        <div><label>FMI</label><input id="fmi7" inputmode="numeric" maxlength="2" placeholder="05"></div>
+      </div>
+      <div class="bcC"><button class="btn btnC">BUSCAR CÓDIGO</button></div>
+    </form>
+    <div class="sep"></div>
+    <form id="f7e" novalidate>
+      <div class="titC ev"><span>EVENTO</span></div>
+      <div class="campos">
+        <div><label>MID</label><input id="em7" inputmode="numeric" maxlength="3" placeholder="087"></div>
+        <div><label>EVENTO E</label><input id="ee7" inputmode="numeric" maxlength="4" placeholder="119"></div>
+        <div><label>NIVEL</label><input id="en7" inputmode="numeric" maxlength="1" placeholder="2"></div>
+      </div>
+      <div class="bcC"><button class="btn btnC btnEv">BUSCAR EVENTO</button></div>
+    </form>
+    <div class="sep"></div>
+    <div class="fl"><label style="text-align:center">O busca por nombre</label><input id="q7" class="evtIn" autocomplete="off" placeholder="Ej: dirección, combustible, solenoide"></div>
+    <div id="lst7"></div>
+    <div class="err" id="err7"></div>
+  </div>
+  <div class="res" id="res7"></div>
+</div>
+</section>
+<!-- C773 FIN -->
+
 <section class="vista" id="s-repuestos"><button class="volver" type="button">◀ MENÚ</button>
 
 <div class="portada">
@@ -2460,6 +2693,7 @@ function svgCirc(t){
   s+='<text x="252" y="'+(y-4)+'" text-anchor="end">'+l[1]+'</text>';});
  return s+'</svg>';
 }
+window.FMI789=FMI;window.PASOS789=PASOS;
 function card(cls,tit,html){return '<div class="card '+cls+'"><h3>'+tit+'</h3><div class="c">'+html+'</div></div>';}
 function v(id){return document.getElementById(id).value.replace(/\D/g,'')}
 function pad(s,n){return s?('0000'+s).slice(-n):''}
@@ -11920,7 +12154,7 @@ document.getElementById('cv').oninput=conv;document.getElementById('cu').onchang
 (function(){
 document.querySelectorAll('img.logo,img.logoimg').forEach(function(i){i.src=IMG.logo});
 document.querySelectorAll('img[data-img]').forEach(function(i){i.src=IMG[i.dataset.img]});
-var V=['inicio','codigos','repuestos','pruebas','torques','tareas'];
+var V=['inicio','codigos','cod773','repuestos','pruebas','torques','tareas'];
 function ajustarH(){var h=document.querySelector('#s-inicio .placa h1');h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth&&s>12){s-=1;h.style.fontSize=s+'px';}}
 function mostrar(){var h=(location.hash||'').slice(1);if(V.indexOf(h)<0)h='inicio';
  V.forEach(function(v){document.getElementById('s-'+v).classList.toggle('ver',v==h)});
@@ -11949,6 +12183,80 @@ window.addEventListener('popstate',function(){z.style.display='none'});
 })();
 
 </script>
+<!-- C773JS INI -->
+<script>
+var C773N=["Sensor de la palanca de levante","Módulo principal del VIMS","Sensor de temperatura del aceite del convertidor de par","Aplicación de la máquina (código de arnés)","Sistema de la transmisión","Solenoide de levante de la tolva","Solenoide de bajada de la tolva","Solenoide de cambio ascendente","Solenoide de cambio descendente","Solenoide del embrague de traba","Sensor de marcha de la transmisión","Baja presión de entrada a la bomba de refrigerante","Sensor de velocidad de salida de la transmisión","Alta presión de entrada a la bomba de refrigerante","Sensor (interruptor) de la palanca de cambios","Baja presión diferencial de la bomba de refrigerante","Interruptor de presión del freno de servicio","Sensor de presión del múltiple de admisión","Interruptor de presión del freno de estacionamiento","Sensor de presión de aceite del motor","Sensor de velocidad de salida del convertidor de par","Sensor de velocidad de salida de la transmisión N° 2","Solenoide del freno de estacionamiento","Solenoide de lubricación automática","Relé del motor de arranque","Sensor de velocidad de salida de la transmisión N° 1","Módulo de control del motor (ECM)","Solenoide 2 de la transmisión","Sensor de temperatura del aceite de la transmisión","Sensor de velocidad del motor","Enlace de datos CAT","Suministro de corriente a sensores","Voltaje del sistema eléctrico","Enlace de datos SAE J1939","Enlace de datos SAE J1939 N° 2","Sistema de detección de proximidad","Interruptor de anulación del sistema anticolisión","Solenoide desviador de escape","Freno de estacionamiento aplicado con la máquina en movimiento","Relé de dirección secundaria","Sistema monitor Caterpillar","Sensor de tolva arriba","Advertencia de abuso de la transmisión","Advertencia: rodando en neutro","Sensor de posición de la tolva","Luz de tolva arriba","Luz de bloqueo de la máquina","Suministro de 8 V CC","Sensor de posición del acelerador","Sensor de presión de entrega de combustible","Sensor de temperatura del refrigerante del motor","Inyector del cilindro 1","Sensor de nivel de combustible","Inyector del cilindro 3","Señal del terminal R del alternador","Inyector del cilindro 4","Módulo de comunicación remota","Inyector del cilindro 5","Tarjeta SIM","Módulo de control electrónico (ECM)","Inyector del cilindro 2","Antena GPS local","Inyector del cilindro 7","Inyector del cilindro 8","Inyector del cilindro 9","Inyector del cilindro 6","Inyector del cilindro 11","Inyector del cilindro 12","Inyector del cilindro 10","Baja presión de aire del sistema","Sensor de temperatura del aire ambiente","Sensor de temperatura del aire del múltiple de admisión","Sensor de temperatura del combustible","Módulo de personalidad (software)","Suministro de 5 V CC a sensores","Calibración de sincronización del motor","Sensor de presión atmosférica","Solenoide del ventilador del motor","Entrada de parada remota (interruptor de parada)","Falla de parámetro programado","Sensor de posición del pedal del freno secundario","Sensor de presión de lubricación automática","Relé principal de energía","Sensor de velocidad de rueda N° 4","Sensor secundario de velocidad del motor","Sensor de temperatura del aceite de frenos","Suministro de 10 V CC a sensores","Sensor de posición del pedal del freno de servicio","Control de freno","Sensor de velocidad del ventilador del motor","Relé de lubricación automática","Solenoide de inyección de aceite","Memoria de calibración","Sensor de presión de entrada del refrigerante","Temperatura de entrada al compresor del turbo N° 1","Sensor de presión de aire de frenos","Alarma de retroceso","Sensor de velocidad de entrada de la transmisión","Sensor de presión de salida del refrigerante","Sensor de velocidad de rueda N° 3","Solenoide del freno izquierdo","Solenoide del freno derecho","Solenoide de suministro del ARC (retardador automático)","Solenoide de control del ARC (retardador automático)","Solenoide proporcional del TCS (control de tracción)","Interruptor del retardador automático","Grupo de indicadores N° 1","Luz N° 1 del monitor de neumáticos (verde)","Luz N° 2 del monitor de neumáticos (roja)","Sensor de temperatura del escape izquierdo","Sensor de presión de la suspensión delantera izquierda","Sensor de temperatura del escape derecho","Sensor de presión de la suspensión delantera derecha","Sensor de presión de la suspensión trasera izquierda","Sensor de presión de la suspensión trasera derecha","Sensor de temperatura del aceite de freno (delantero derecho)","Sensor de temperatura del aceite de freno (delantero izquierdo)","Sensor de temperatura del aceite de freno (trasero izquierdo)","Enlace de datos de telemetría","Sensor de temperatura del aceite de freno (trasero derecho)","Solenoide proporcional del freno delantero","Relé de descarga de acumuladores","Palanca del retardador","Módulo de control del chasis","Código de ubicación del ECM","Solenoide 1 de la transmisión","Solenoide 4 de la transmisión","Solenoide 3 de la transmisión","Solenoide 6 de la transmisión","Solenoide 5 de la transmisión","Sensor de presión de aire de entrada al turbo","Solenoide 7 de la transmisión","Sensor de presión de salida del turbo N° 2","Retorno de solenoide N° 1","Retorno de solenoide N° 2","Solenoide de desactivación de la dirección primaria","Sistema de monitoreo de carga útil","Solenoide del sistema de renovación de aceite del motor","Sensor de temperatura del aire del múltiple de admisión N° 2","Lector de llave de encendido","Temperatura del escape derecho N° 2","Solenoide de inyección de éter","Temperatura del escape izquierdo N° 2","Solenoide bajo/alto del freno de compresión N° 1","Solenoide bajo/alto del freno de compresión N° 2","Solenoide medio/alto del freno de compresión N° 1","Módulo de pantalla gráfica","Sensor de temperatura del módulo de fase B","Solenoide medio/alto del freno de compresión N° 2","Alta presión de combustible","Alta temperatura del aceite del convertidor de par","Bajo nivel de aceite del motor","Bajo nivel de combustible","Alta restricción del filtro de aire","El alternador no carga","Máquina sobrecargada","Baja presión de los acumuladores de freno","Alta temperatura del escape","Alta temperatura del escape derecho","Alta temperatura del escape izquierdo","Discrepancia de velocidad de salida de la transmisión","Baja presión de lubricación automática","Alta temperatura del refrigerante del motor","Sobrevelocidad del motor","Baja presión de aceite del motor","Alta temperatura del combustible de suministro","Restricción del filtro de combustible","La presión de lubricación automática no baja después del ciclo","Se hizo evacuación de aceite del motor","Alta temperatura del aire del múltiple de admisión","Bajo nivel del estanque de relleno de aceite del motor","Bajo nivel de aceite de la transmisión","Memoria de lista de sucesos baja","Bloqueo de la máquina activo","Baja presión de la bomba de dirección","Bloqueo del arranque activo","Tolva arriba","Sensor conmutado N° 1 activado","Sensor conmutado N° 2 activado","Sensor conmutado N° 4 activado","Tolva arriba con la máquina en movimiento","Sensor conmutado N° 3 activado","Sobrevelocidad de la máquina","Alta temperatura de neumáticos delanteros","Velocidad limitada por alta temperatura de neumáticos","Filtro de carga de la transmisión tapado","Alta temperatura de neumáticos traseros","Parada del motor por pérdida del bloqueo de la máquina","Alta temperatura del escape izquierdo N° 2","Filtro del embrague de traba tapado","Alta temperatura del escape derecho N° 2","Pico alto de torsión diagonal del bastidor (bias)","Pico alto de cabeceo del bastidor (pitch)","Hay que ajustar el reloj a mano","Pico alto de torsión del bastidor (rack)","Bajo voltaje del sistema","Alto voltaje del sistema","Alta temperatura del aire del múltiple de admisión izquierdo","Alta temperatura del aceite de frenos","Filtro de aceite de frenos tapado","Límite de sobrecarga excedido","Salida de la zona geográfica permitida","Memoria de carga útil baja","Entrada a zona geográfica prohibida","Operación fuera del horario permitido","Bajo nivel de refrigerante del motor","Memoria de instantáneas llena","Suministro de 12 V CC","Suministro de 12 V CC N° 1","Suministro de 12 V CC N° 2","Alarma de acción","Antena satelital","Velocidad de salida de la transmisión","Batería interna de respaldo del ECM","Enlace de datos del teclado","Sistema TMAC","Antena celular","Interruptor del cinturón de seguridad","Sensor de presión de entrada al compresor del turbo N° 1","Válvula de accionamiento del inyector"];
+var C773T=["Modalidad de código de mazo de cables","Sistema de enfriamiento - Probar","Conectores eléctricos - Inspeccionar","Enfriador de escape (NRS) - Probar","La temperatura del refrigerante es alta","Diagrama de conexiones del sistema","La herramienta de servicio electrónico no se comunica","Conectores eléctricos - Inspeccionar","El motor falla, funciona irregular o inestable","Sincronización - Calibrar","Método mejorado para instalar el sensor de marcha actual","Calibración","Circuito de suministro del sensor digital - Probar","Circuito del sensor de posición del acelerador - Probar","Circuito de suministro de 5 voltios al sensor de presión del motor - Probar","Circuito abierto o cortocircuito de sensor de presión del motor - Probar","Circuito abierto o cortocircuito de sensor de temperatura del motor - Probar","Circuito del solenoide del inyector - Probar","El motor ratea, funciona de forma irregular o es inestable","Archivo de ajustes de inyector","Circuito de suministro de corriente eléctrica - Probar","Solución de problemas en el sistema de carga y alternador","Sensor de velocidad - Ajustar","Circuito del sensor de velocidad/sincronización del motor - Probar","Conector eléctrico - Inspeccionar","Sensor de velocidad/sincronización del motor - Calibrar","Circuito del solenoide de control del ventilador del motor - Probar","Circuito del interruptor de parada del motor - Probar","Parámetros de configuración del sistema","Mazo de cables (Cortocircuito) - Probar","Mazo de cables (Circuito abierto) - Probar","Circuito del Enlace de Datos Cat - Probar","Circuito del sensor de velocidad del ventilador del motor - Probar","Circuito del solenoide de renovación de aceite del motor - Probar","Sensor de velocidad (transmisión) - Quitar","Archivo de ajuste del inyector - Instalar","La herramienta electrónica de servicio no se comunica","Herramientas electrónicas de servicio","Parámetros de configuración","Señal del sensor (analógica, activa) - Probar","Señal del sensor (analógica, pasiva) - Probar","Códigos de diagnóstico de fallas","Llenado de la transmisión - Calibrar con Cat ET","Embrague de la transmisión - Calibrar","Señal del sensor (PWM) - Probar","Sensor de presión del cilindro de suspensión","Sistema de carga útil","Sensores","Uso del Messenger para determinar los códigos de diagnóstico","Carga útil del camión - Calibrar","Uso de Advisor para determinar códigos de diagnóstico","Sistema de inyección de éter - Probar","Circuito del solenoide del freno de compresión - Probar","E096 Alta presión de combustible","Lista de códigos de suceso","E171 Nivel bajo de aceite del motor","Circuito del interruptor de nivel de aceite del motor - Probar","E172 Alta restricción del filtro de aire","E194 Alta temperatura del escape","E321 Temperatura alta del escape derecho","E322 Temperatura alta del escape izquierdo","E361 Alta temperatura del refrigerante del motor","E360 Baja presión de aceite del motor","Códigos de suceso","E363 Alta temperatura del suministro de combustible","Circuito del interruptor de presión diferencial del filtro de combustible - Probar","E390 Restricción del filtro de combustible","E362 Exceso de velocidad del motor","E539 Alta temperatura del aire del múltiple de admisión","E540 Bajo nivel del tanque de llenado de aceite del motor","Sistema de admisión y escape de aire - Inspeccionar","E775 Temperatura alta del escape izquierdo #2","E776 Temperatura alta del escape derecho #2","E1000 Temperatura alta del aire del múltiple de admisión izquierdo","Códigos de suceso","Suministro de sensores - Probar - Cámara y pantalla","Enlace de datos CAN - Probar","Módulo de Control Electrónico (ECM) - Configurar","La alarma de acción queda encendida","Sensor de detección de objetos - Calibrar","Software del ECM - Instalar","Sistema monitor","Sensores y conectores eléctricos","Enlace de datos CAN - Probar","Circuitos de interruptores - Probar","Sistema de combustible","Solenoide del inyector - Probar","Turbocompresor - Inspeccionar","Conectores eléctricos","Sincronización - Calibrar"];
+var C773R=[[27,"c",773,3,0,1545573],[27,"c",773,4,0,1545593],[27,"c",800,9,1,1542777],[27,"c",800,12,1,1545644],[27,"c",826,3,2,1545669],[27,"c",826,4,2,1545694],[27,"c",967,2,3,1545714,[0]],[27,"c",967,9,3,1483233],[27,"c",718,11,4,1545250],[27,"c",718,14,4,2408310],[27,"c",724,3,5,1545277],[27,"c",724,5,5,1545433],[27,"c",724,6,5,1545448],[27,"c",725,3,6,1545454],[27,"c",725,5,6,1545519],[27,"c",725,6,6,1545564],[27,"c",707,5,7,1545157],[27,"c",707,6,7,1545194],[27,"c",708,3,8,1545200],[27,"c",708,5,8,1545204],[27,"c",708,6,8,1545206],[27,"c",709,3,9,1545207],[27,"c",709,5,9,1545225],[27,"c",709,6,9,1545235],[27,"c",700,2,10,1543765],[36,"e",1600,1,11,0,[1,2,3]],[27,"c",701,2,12,1544129],[27,"c",701,8,12,1544458],[27,"c",701,11,12,1544463],[36,"e",1601,1,13,0,[1,2,3]],[27,"c",702,2,14,1544475],[36,"e",1599,1,15,0,[1,2,3]],[27,"c",704,3,16,1544836],[36,"e",1599,3,15,0,[1,2,3]],[27,"c",704,4,16,1544843],[36,"e",1599,2,15,0,[1,2,3]],[27,"c",707,3,7,1545147],[36,"c",1785,10,17,2287956],[27,"c",627,3,18,1543475],[36,"c",100,10,19,1913552],[27,"c",627,4,18,1543540],[27,"c",672,2,20,1543566,[5]],[27,"c",673,2,21,2407213],[27,"c",673,8,21,2407219],[27,"c",681,3,22,2407795],[27,"c",681,5,22,2407796],[27,"c",681,6,22,2407797],[27,"c",378,6,23,1546587],[27,"c",444,3,24,1543152],[27,"c",444,5,24,1543165],[27,"c",444,6,24,1543272],[27,"c",585,2,25,2407181],[27,"c",585,8,25,2407184],[27,"c",590,9,26,1542777],[53,"c",642,1,27,0],[27,"c",590,12,26,1543322],[27,"c",177,3,28,1542625],[27,"c",177,4,28,1542664],[27,"c",190,2,29,1542700],[27,"c",248,9,30,1542777,[6]],[27,"c",269,0,31,1543014],[27,"c",269,1,31,1543025],[27,"c",378,3,23,1546517],[27,"c",378,5,23,1546566],[27,"c",168,1,32,1542564],[81,"c",247,9,33,0,[6,7,8]],[81,"c",248,9,30,0,[6,7,8]],[81,"c",2348,9,34,0,[6,7,8]],[81,"c",6189,19,35,0,[6,7,8]],[81,"c",6182,3,36,0,[6,7,8]],[81,"c",6182,4,36,0,[6,7,8]],[27,"c",1394,3,37,1566133],[27,"c",1394,6,37,1567386],[27,"c",2348,9,34,0,[6,7,8]],[27,"c",6182,3,36,0,[6,7,8]],[27,"c",6182,4,36,0,[6,7,8]],[27,"c",6182,7,36,0],[27,"c",6189,19,35,0,[6,7,8]],[27,"c",247,9,33,0,[6,7,8]],[27,"e",627,1,38,0],[27,"c",420,3,39,1563193],[27,"c",420,5,39,1563217],[27,"c",420,6,39,1563229],[27,"c",562,9,40,1563648],[81,"c",700,2,10,0,[10]],[27,"c",706,3,41,1564476],[27,"c",706,4,41,1564992],[27,"e",47,1,42,0],[27,"e",47,2,42,0],[27,"e",47,3,42,0],[27,"e",49,3,43,0],[27,"e",49,2,43,0],[27,"e",49,1,43,0],[27,"e",627,2,38,0],[27,"e",627,3,38,0],[27,"c",1175,3,44,1546157,[11,5]],[27,"c",1175,4,44,1546228,[11,5]],[27,"c",1175,8,44,3829029],[27,"c",1236,6,45,1546409],[27,"c",1427,3,46,1899497],[27,"c",1427,5,46,1899500],[27,"c",1427,6,46,1899501],[36,"c",41,3,47,1452426,[12]],[116,"c",41,4,47,2525847],[36,"c",91,8,48,2440965,[13]],[36,"c",94,3,49,1398168,[2,14,15]],[36,"c",94,4,49,1398174,[15]],[36,"c",41,4,47,1375617,[12]],[87,"c",41,3,47,2521217],[87,"c",41,4,47,2521219],[116,"c",41,3,47,2525825],[36,"c",100,4,19,1349214,[15]],[36,"c",110,3,50,1398195,[16]],[36,"c",110,4,50,1398584,[16]],[36,"c",1,5,51,1242515,[17]],[87,"c",96,3,52,2511707],[87,"c",96,4,52,6150957],[36,"c",100,1,19,1913552,[14]],[36,"c",100,3,19,1619695,[15]],[161,"c",168,1,32,3994899],[36,"c",3,6,53,1242534,[17]],[161,"c",1251,3,54,3994959],[36,"c",4,5,55,1242521,[18,19,2]],[161,"c",1250,9,56,3994942],[36,"c",4,6,55,1242535,[17]],[36,"c",5,5,57,1242522,[17]],[161,"c",3766,14,58,4490695],[36,"c",1,6,51,1242516,[17]],[161,"c",254,4,59,3994916],[36,"c",2,5,60,1242519,[17]],[161,"c",254,12,59,3994922],[36,"c",2,6,60,1242533,[17]],[161,"c",1888,14,61,4466509],[36,"c",3,5,53,1242520,[17]],[36,"c",7,6,62,2420867,[17]],[36,"c",8,5,63,2420728,[17]],[36,"c",8,6,63,2420872,[17]],[36,"c",9,5,64,2420746,[17]],[36,"c",5,6,57,1242536,[17]],[36,"c",6,5,65,1242523,[17]],[36,"c",6,6,65,1242537,[17]],[36,"c",7,5,62,2420716,[18,19,2]],[36,"c",11,6,66,2420922,[17]],[36,"c",12,5,67,2420764,[18,19,2]],[36,"c",12,6,67,2420927,[17]],[36,"c",168,0,32,2034261,[20]],[36,"c",9,6,64,2420876,[17]],[36,"c",10,5,68,2420750,[17]],[36,"c",10,6,68,2420920,[17]],[36,"c",11,5,66,2420757,[17]],[87,"e",289,1,69,0],[87,"c",168,3,32,6150970],[87,"e",289,2,69,0],[87,"c",168,4,32,6150971],[116,"c",168,2,32,4561326],[116,"c",168,3,32,10183999],[36,"c",168,1,32,2034269,[20]],[36,"c",168,2,32,1969194,[20]],[87,"c",168,1,32,2523821],[87,"c",168,2,32,6150958],[87,"c",171,4,70,6150976],[87,"c",171,8,70,3745239],[36,"c",172,3,71,1959784,[2,16]],[36,"c",172,4,71,2288033,[16]],[116,"c",168,4,32,4561299],[122,"c",168,0,32,5662656,[21]],[122,"c",168,1,32,5663106,[21]],[87,"c",171,3,70,3745237],[87,"c",177,8,28,2541134],[87,"c",190,2,29,2511899],[87,"c",190,8,29,2511900,[22]],[36,"c",190,8,29,2421359,[23]],[36,"c",174,3,72,2390120,[16]],[36,"c",174,4,72,1349327,[16]],[87,"c",177,3,28,2514637],[87,"c",177,4,28,2514638],[87,"c",247,14,33,6151946],[87,"c",248,9,30,6153262],[116,"c",248,9,30,6196407],[36,"c",253,2,73,2219030],[116,"c",190,2,29,2502540,[22]],[116,"c",190,8,29,2502172],[116,"c",247,9,33,6196400,[24]],[87,"c",247,9,33,6151876,[24]],[36,"c",262,3,74,2281086,[14]],[36,"c",262,4,74,1349359,[14]],[116,"c",262,3,74,4561249],[116,"c",262,4,74,4561272],[122,"c",254,4,59,5663113,[21]],[122,"c",254,12,59,5663117],[36,"c",261,11,75,2433146,[23,25]],[36,"c",261,13,75,1959799,[25]],[122,"c",269,4,31,5663140],[36,"c",274,3,76,1969164,[2,15]],[36,"c",274,4,76,1969165,[2,15]],[36,"c",291,5,77,2430616,[26]],[49,"c",267,1,78,2594076],[36,"c",267,2,78,2281090,[2,27]],[36,"c",268,2,79,1972620,[19,28]],[122,"c",269,3,31,5663136],[87,"c",378,6,23,6154913],[39,"c",2683,4,80,0],[87,"c",379,3,81,2541340],[87,"c",3467,6,82,6219259,[29]],[87,"c",379,4,81,2541345],[87,"c",379,8,81,2541357],[116,"c",608,7,83,0],[36,"c",291,6,77,2430624,[26]],[87,"c",3467,5,82,6219161,[30]],[116,"c",608,6,83,0],[36,"c",342,8,84,2288177,[23]],[116,"c",608,9,83,0],[87,"c",378,3,23,6154890],[116,"c",608,8,83,0],[87,"c",378,5,23,6154912],[116,"c",608,3,83,0],[87,"c",444,5,24,2524480],[116,"c",608,14,83,0],[87,"c",444,6,24,2524481],[116,"c",608,5,83,0],[87,"c",457,3,85,6154914],[116,"c",608,4,83,0],[87,"c",457,4,85,6154915],[116,"c",1482,3,86,4561306],[87,"c",420,3,39,2524466],[87,"c",420,5,39,2524478],[116,"c",608,12,83,0],[87,"c",420,6,39,2524468],[116,"c",1482,4,86,4561318],[87,"c",444,3,24,2524479],[116,"c",468,3,87,10184054],[116,"c",468,4,87,2502523],[116,"c",468,8,87,10184071],[74,"c",533,2,88,2594081],[87,"c",457,8,85,6154918],[116,"c",457,3,85,2502061],[116,"c",457,4,85,2502122],[116,"c",457,8,85,10184042],[49,"c",533,14,88,2594101],[87,"c",533,9,88,2525153],[87,"c",533,14,88,2554817],[36,"c",533,9,88,2522321,[31]],[74,"c",533,9,88,2594092],[74,"c",533,14,88,2594101],[49,"c",533,2,88,2594081],[49,"c",533,9,88,2594092],[36,"c",544,8,89,2453671,[32]],[87,"c",558,3,90,2554893],[87,"c",558,5,90,2554894],[87,"c",558,6,90,2554895],[36,"c",533,14,88,2522324],[53,"c",533,9,88,2732449],[53,"c",533,14,88,2732480],[36,"c",544,2,89,2453768,[32]],[87,"c",585,8,25,2512119,[22]],[87,"c",590,9,26,2525747],[87,"c",590,14,26,2554429],[49,"c",590,2,26,2594127],[36,"c",569,5,91,2521218,[33]],[36,"c",569,6,91,2521220,[33]],[87,"c",585,2,25,2512106,[24,2,34]],[87,"c",585,7,25,6154919],[263,"s",630,2,92,0,[35,36,37]],[116,"c",590,14,26,4560169],[53,"c",590,9,26,2585597],[36,"c",4626,3,93,0,[2,39]],[53,"c",590,14,26,2732505],[263,"s",1172,3,94,0,[2,40,41]],[87,"c",601,3,95,6219067],[49,"c",590,9,26,2594135],[49,"c",590,12,26,2594139],[49,"c",590,14,26,2594152],[116,"c",590,9,26,2528713],[87,"c",637,3,96,2541388],[87,"c",637,5,96,2541394],[87,"c",637,6,96,2541401],[87,"c",669,2,97,2541404],[87,"c",601,4,95,6219086],[36,"c",109,3,98,0,[2,39]],[87,"c",601,8,95,6154922,[29,24]],[116,"c",607,2,99,2502711],[116,"c",608,2,83,2502726],[87,"c",681,3,22,6154925],[87,"c",681,5,22,6154926],[87,"c",681,6,22,6154927],[116,"c",681,3,22,2502745],[87,"c",669,8,97,2541412,[22]],[87,"c",673,2,21,2512180,[24,2,34]],[87,"c",673,7,21,6154928],[87,"c",673,8,21,2512181,[22]],[116,"c",689,6,100,2528611],[116,"c",690,3,101,2529301],[116,"c",690,5,101,2529302],[116,"c",690,6,101,2529303],[116,"c",681,5,22,2502746],[116,"c",681,6,22,2502748],[116,"c",689,3,100,2525894],[116,"c",689,5,100,2525898],[87,"c",709,5,9,2511065],[87,"c",709,6,9,2511067],[87,"c",709,11,9,6154929],[116,"c",710,3,102,6196414],[87,"c",702,3,14,2515148],[87,"c",702,4,14,2515150],[87,"c",702,8,14,2515151],[87,"c",709,3,9,2511063],[116,"c",711,5,103,2502777],[116,"c",711,6,103,2527796],[116,"c",711,7,103,6196448],[116,"c",711,12,103,6196534],[116,"c",710,5,102,6196431],[116,"c",710,6,102,6196436],[116,"c",710,12,102,6196440],[116,"c",711,3,103,2527774],[87,"c",718,13,4,2543996,[42,43]],[116,"c",719,3,104,2527809],[116,"c",719,5,104,2502792],[116,"c",719,6,104,2502796],[116,"c",713,3,105,9684288],[116,"c",713,4,105,2550006],[87,"c",725,5,6,2511034],[87,"c",725,6,6,2511036],[87,"c",773,3,0,2515177],[87,"c",773,4,0,2515178],[87,"c",724,3,5,2511026],[87,"c",724,5,5,2511027],[87,"c",724,6,5,2511029],[87,"c",725,3,6,2511030],[53,"c",800,14,1,2732558],[53,"c",811,9,106,2594119],[49,"c",824,3,107,2594183],[49,"c",824,5,107,2594192],[87,"c",773,8,0,2515179],[87,"c",800,9,1,6154930],[87,"c",800,14,1,6154933],[53,"c",800,9,1,2732535],[74,"c",825,3,108,2594200],[74,"c",825,5,108,2594211],[74,"c",825,6,108,2594212],[49,"c",825,3,108,2594200],[49,"c",824,6,107,2594198],[74,"c",824,3,107,2594183],[74,"c",824,5,107,2594192],[74,"c",824,6,107,2594198],[87,"c",826,8,2,2514634],[36,"c",827,3,109,6859534,[39]],[36,"c",827,4,109,6859544,[39]],[36,"c",827,8,109,2817824,[44]],[49,"c",825,5,108,2594211],[49,"c",825,6,108,2594212],[87,"c",826,3,2,2514630],[87,"c",826,4,2,2514633],[49,"c",838,4,110,2594214,[45,46]],[49,"c",838,8,110,2594215,[45,46]],[74,"c",838,3,110,2594213,[45,46]],[74,"c",838,4,110,2594214,[45,46]],[36,"c",828,3,111,6859571,[39]],[36,"c",828,4,111,6859581,[39]],[36,"c",828,8,111,2817830,[44]],[49,"c",838,3,110,2594213,[45,46]],[49,"c",839,3,112,2594216,[45,46]],[49,"c",839,4,112,2594217,[45,46]],[49,"c",839,8,112,2594218,[45,46]],[49,"c",840,3,113,2594219,[45,46]],[74,"c",838,8,110,2594215,[45,46]],[74,"c",839,3,112,2594216,[45,46]],[74,"c",839,4,112,2594217,[45,46]],[74,"c",839,8,112,2594218,[45,46]],[74,"c",840,8,113,2594221,[45,46]],[74,"c",841,3,114,2594222,[45,46]],[74,"c",841,4,114,2594223,[45,46]],[74,"c",841,8,114,2594224,[45,46]],[49,"c",840,4,113,2594220,[45,46]],[49,"c",840,8,113,2594221,[45,46]],[74,"c",840,3,113,2594219,[45,46]],[74,"c",840,4,113,2594220,[45,46]],[116,"c",852,4,115,4549613],[116,"c",852,8,115,4549617,[47]],[116,"c",853,3,116,4004910,[47]],[116,"c",853,4,116,4004957],[49,"c",841,3,114,2594222,[45,46]],[49,"c",841,4,114,2594223,[45,46]],[49,"c",841,8,114,2594224,[45,46]],[116,"c",852,3,115,4549595,[47]],[116,"c",855,3,117,4005129,[47]],[116,"c",855,4,117,4005190],[116,"c",855,8,117,4005249,[47]],[49,"c",890,9,118,2594225],[116,"c",853,8,116,4004969,[47]],[116,"c",854,3,119,4005029,[47]],[116,"c",854,4,119,4005075],[116,"c",854,8,119,4005109,[47]],[87,"c",967,9,3,2554404],[116,"c",1013,3,120,2502902],[116,"c",1013,5,120,2502903],[116,"c",1013,6,120,2527656],[74,"c",890,9,118,2594225],[116,"c",967,2,3,2504176],[116,"c",967,9,3,2527979],[87,"c",967,2,3,2541451],[87,"c",1245,5,121,2511083],[87,"c",1245,6,121,2511084],[122,"c",1250,9,56,5663141],[122,"c",1251,3,54,5663146],[116,"c",1227,3,122,2502904,[47]],[116,"c",1227,4,122,2502912],[116,"c",1227,8,122,2502914],[87,"c",1245,3,121,2511082],[49,"c",1273,2,123,2594226],[49,"c",1273,9,123,2594227],[49,"c",1273,12,123,2594228],[49,"c",1273,14,123,2594229],[74,"c",1273,2,123,2594226],[74,"c",1273,9,123,2594227],[74,"c",1273,12,123,2594228],[74,"c",1273,14,123,2594229],[53,"c",1273,9,123,2585615],[53,"c",1273,14,123,2732641],[87,"c",1326,2,124,2544423],[116,"c",1326,2,124,2550027],[116,"c",1273,9,123,2525560],[116,"c",1273,14,123,2551923],[36,"c",1273,9,123,2524260,[31]],[36,"c",1273,14,123,2524160],[87,"c",1402,3,27,2510518],[87,"c",1402,5,27,2510521],[87,"c",1402,6,27,2510524],[87,"c",1402,11,27,6154936],[87,"c",1401,3,125,2510329],[87,"c",1401,5,125,2510331],[87,"c",1401,6,125,2510333],[87,"c",1401,11,125,6154935],[87,"c",1404,3,126,2510810],[87,"c",1404,5,126,2510813],[87,"c",1404,6,126,2510814],[87,"c",1404,11,126,6154940],[87,"c",1403,3,127,2510565],[87,"c",1403,5,127,2510569],[87,"c",1403,6,127,2510570],[87,"c",1403,11,127,6154939],[87,"c",1406,3,128,2510890],[87,"c",1406,5,128,2510891],[87,"c",1406,6,128,2510895],[87,"c",1406,11,128,6154942],[87,"c",1405,3,129,2510883],[87,"c",1405,5,129,2510886],[87,"c",1405,6,129,2510887],[87,"c",1405,11,129,6154941],[87,"c",1482,3,86,6154946],[87,"c",1482,4,86,6154948],[36,"c",1589,3,130,1604189,[2,14,15]],[36,"c",1589,4,130,2282341,[2,14,15]],[87,"c",1407,3,131,2510899],[87,"c",1407,5,131,2510901],[87,"c",1407,6,131,2510902],[87,"c",1407,11,131,6154944],[36,"c",1785,4,17,2407894,[2,15]],[36,"c",1795,3,132,2509423,[2,15]],[36,"c",1795,4,132,2509453,[2,15]],[36,"c",1795,10,132,2509473],[87,"c",1674,5,133,2541478],[87,"c",1675,5,134,2541480],[36,"c",1785,1,17,2287956],[36,"c",1785,3,17,2407892,[2,15]],[87,"c",2177,5,135,2543951],[87,"c",2177,6,135,2543959],[49,"c",2183,13,136,2596462,[48,49,50]],[36,"c",2271,5,137,2527831,[33]],[36,"c",1796,3,138,2509512,[16]],[36,"c",1796,4,138,2509512,[16]],[87,"c",1960,9,139,6154949],[87,"c",2177,3,135,2541496],[36,"c",2351,3,140,6859616,[39]],[36,"c",2351,4,140,6859628,[39]],[36,"c",2351,8,140,2817833,[44]],[36,"c",2417,5,141,2178158,[51]],[36,"c",2271,6,137,2527841,[33]],[36,"c",2350,3,142,6859594,[39]],[36,"c",2350,4,142,6859608,[39]],[36,"c",2350,8,142,2817831,[44]],[36,"c",2533,6,143,2510965,[52]],[36,"c",2534,5,144,2511335,[52]],[36,"c",2534,6,144,2511529,[52]],[36,"c",2535,5,145,2511361,[52]],[36,"c",2417,6,141,2178276,[51]],[87,"c",2448,9,146,2543970],[87,"c",2448,14,146,2543972],[36,"c",2533,5,143,2511159,[52]],[116,"c",2683,4,80,2550018],[116,"c",2683,8,80,2550019],[87,"c",3647,5,147,6219161],[87,"c",3647,6,147,6219259],[36,"c",2535,6,145,2511535,[52]],[36,"c",2536,5,148,2511372,[52]],[36,"c",2536,6,148,2511545,[52]],[116,"c",2683,3,80,2550017,[47]],[87,"e",49,2,43,0],[87,"e",49,1,43,0],[36,"e",96,2,149,0,[53]],[36,"e",96,3,149,0,[53]],[87,"e",47,1,42,0],[87,"e",47,2,42,0,[54]],[87,"e",47,3,42,0],[87,"e",49,3,43,0],[87,"e",155,3,150,0],[87,"e",155,1,150,0],[87,"e",155,2,150,0,[54]],[36,"e",171,3,151,0,[55,56]],[36,"e",96,1,149,0,[53]],[87,"e",119,2,152,0,[54]],[87,"e",119,1,152,0],[87,"e",119,3,152,0],[36,"e",172,3,153,0,[57,15]],[87,"e",179,2,154,0],[87,"e",179,1,154,0,[54]],[87,"e",179,3,154,0],[36,"e",171,2,151,0,[55,56]],[36,"e",171,1,151,0,[55,56]],[36,"e",172,1,153,0,[57,15]],[36,"e",172,2,153,0,[57,15]],[49,"e",237,2,155,0],[49,"e",237,1,155,0],[87,"e",284,1,156,0],[116,"e",284,1,156,0,[54]],[36,"e",194,2,157,0,[58]],[36,"e",194,3,157,0,[58]],[36,"e",194,1,157,0,[58]],[49,"e",237,3,155,0],[36,"e",321,3,158,0,[17,59,44]],[36,"e",321,2,158,0,[17,59,44]],[36,"e",321,1,158,0,[17,59,44]],[36,"e",322,1,159,0,[17,60,44]],[116,"e",284,2,156,0],[87,"e",284,2,156,0],[87,"e",284,3,156,0],[116,"e",284,3,156,0,[54]],[87,"e",330,3,160,0,[54]],[87,"e",334,3,161,0],[87,"e",334,1,161,0],[87,"e",334,2,161,0,[54]],[36,"e",322,2,159,0,[17,60,44]],[36,"e",322,3,159,0,[17,60,44]],[87,"e",330,2,160,0],[87,"e",330,1,160,0],[36,"e",361,2,162,0,[61]],[36,"e",361,3,162,0,[61]],[87,"e",362,2,163,0],[36,"e",360,3,164,0,[62,63]],[36,"e",360,2,164,0,[62,63]],[36,"e",360,1,164,0,[62,63]],[36,"e",361,1,162,0,[61]],[36,"e",363,1,165,0,[64]],[36,"e",363,2,165,0,[64]],[36,"e",363,3,165,0,[64]],[36,"e",390,3,166,0,[65,66]],[36,"e",362,2,163,0,[67]],[87,"e",362,1,163,0],[87,"e",362,3,163,0],[36,"e",362,1,163,0,[67]],[87,"e",521,3,167,0],[87,"e",530,3,168,0],[87,"e",530,2,168,0],[87,"e",530,1,168,0,[54]],[36,"e",390,2,166,0,[2,66,65]],[36,"e",390,1,166,0,[66,65]],[87,"e",521,1,167,0],[87,"e",521,2,167,0,[54]],[36,"e",539,2,169,0,[68]],[36,"e",539,1,169,0,[68]],[36,"e",540,1,170,0,[69]],[36,"e",540,2,170,0,[69]],[87,"e",531,1,171,0],[87,"e",531,2,171,0,[54]],[87,"e",531,3,171,0],[36,"e",539,3,169,0,[68]],[49,"e",559,1,172,0],[49,"e",559,2,172,0],[49,"e",559,3,172,0],[87,"e",617,2,173,0],[36,"e",540,3,170,0,[69]],[87,"e",542,2,174,0],[87,"e",542,1,174,0],[87,"e",542,3,174,0,[54]],[87,"e",620,2,175,0],[87,"e",621,2,176,0],[87,"e",621,1,176,0],[87,"e",621,3,176,0],[87,"e",617,1,173,0,[54]],[87,"e",617,3,173,0],[87,"e",620,3,175,0],[87,"e",620,1,175,0,[54]],[122,"e",630,1,177,0,[54]],[122,"e",630,3,177,0,[54]],[122,"e",631,3,178,0,[54]],[122,"e",631,1,178,0,[54]],[87,"e",627,3,38,0],[87,"e",627,1,38,0],[87,"e",627,2,38,0,[54]],[122,"e",630,2,177,0,[35]],[122,"e",633,3,179,0,[54]],[122,"e",633,1,179,0,[54]],[122,"e",633,2,179,0,[54]],[87,"e",663,2,180,0],[122,"e",631,2,178,0,[54]],[122,"e",632,2,181,0,[54]],[122,"e",632,1,181,0,[54]],[122,"e",632,3,181,0,[54]],[87,"e",667,2,182,0],[49,"e",689,2,183,0],[49,"e",689,3,183,0],[49,"e",689,1,183,0],[87,"e",663,1,180,0],[87,"e",663,3,180,0],[87,"e",667,3,182,0],[87,"e",667,1,182,0],[49,"e",691,3,184,0],[49,"e",691,1,184,0],[87,"e",765,1,185,0,[54]],[87,"e",765,2,185,0],[49,"e",690,1,186,0],[49,"e",690,3,186,0],[49,"e",690,2,186,0],[49,"e",691,2,184,0],[87,"e",768,1,187,0],[87,"e",768,2,187,0,[54]],[87,"e",768,3,187,0],[36,"e",775,3,188,0,[17,70,71]],[87,"e",765,3,185,0],[87,"e",767,3,189,0],[87,"e",767,2,189,0],[87,"e",767,1,189,0,[54]],[36,"e",776,3,190,0,[17,70,72]],[49,"e",777,3,191,0],[49,"e",777,2,191,0],[49,"e",777,1,191,0],[36,"e",775,2,188,0,[17,71,44]],[36,"e",775,1,188,0,[17,71,44]],[36,"e",776,1,190,0,[17,70,72]],[36,"e",776,2,190,0,[17,72,44]],[49,"e",779,2,192,0],[49,"e",779,1,192,0],[122,"e",861,1,193,0,[54]],[122,"e",861,2,193,0,[54]],[49,"e",778,1,194,0],[49,"e",778,2,194,0],[49,"e",778,3,194,0],[49,"e",779,3,192,0],[87,"e",875,3,195,0,[54]],[87,"e",875,2,195,0,[54]],[87,"e",875,1,195,0,[54]],[87,"e",876,1,196,0,[54]],[122,"e",861,3,193,0,[54]],[81,"e",861,1,193,0,[54]],[81,"e",861,2,193,0,[54]],[81,"e",861,3,193,0,[54]],[36,"e",1000,1,197,0,[73]],[116,"e",1003,1,198,0],[87,"e",1003,1,198,0],[87,"e",1003,2,198,0],[87,"e",876,2,196,0],[87,"e",876,3,196,0,[54]],[36,"e",1000,3,197,0,[73]],[36,"e",1000,2,197,0,[73]],[87,"e",1004,3,199,0],[116,"e",1004,2,199,0],[87,"e",1004,2,199,0],[87,"e",1004,1,199,0],[116,"e",1003,2,198,0,[54]],[87,"e",1003,3,198,0],[116,"e",1003,3,198,0],[116,"e",1004,3,199,0],[49,"e",2126,3,200,0],[49,"e",2126,2,200,0],[49,"e",2126,1,200,0],[122,"e",2131,1,201,0,[54]],[116,"e",1004,1,199,0,[54]],[49,"e",2083,1,202,0],[49,"e",2083,2,202,0],[49,"e",2083,3,202,0],[122,"e",2132,1,203,0,[54]],[122,"e",2133,1,204,0,[54]],[122,"e",2133,2,204,0,[54]],[122,"e",2133,3,204,0,[54]],[122,"e",2131,2,201,0,[54]],[122,"e",2131,3,201,0,[54]],[122,"e",2132,3,203,0,[54]],[122,"e",2132,2,203,0,[74]],[87,"e",2143,2,205,0],[87,"e",2143,3,205,0],[49,"e",2139,3,206,0],[49,"e",2139,2,206,0],[49,"e",2139,1,206,0],[87,"e",2143,1,205,0],[53,"c",145,11,207,0,[75]],[53,"c",145,3,207,0,[75]],[53,"c",145,4,207,0,[75]],[53,"c",145,6,207,0,[75]],[53,"c",247,14,33,0,[76]],[53,"c",247,9,33,0,[76]],[53,"c",5993,11,208,0,[75]],[53,"c",5993,3,208,0,[75]],[53,"c",5993,4,208,0,[75]],[53,"c",5993,6,208,0,[75]],[53,"c",5994,11,209,0,[75]],[53,"c",5994,3,209,0,[75]],[53,"c",5994,4,209,0,[75]],[53,"c",5994,6,209,0,[75]],[53,"c",271,4,210,0,[77]],[53,"c",271,3,210,0,[78]],[400,"c",2524,4,211,0,[2]],[400,"c",2524,3,211,0,[79]],[87,"a",191,2,212,0,[2]],[124,"c",817,4,213,0,[80]],[53,"c",820,2,214,0],[53,"c",271,5,210,0,[81]],[161,"c",1888,4,61,0],[161,"c",1888,3,61,0],[400,"c",5242,9,215,0,[82]],[400,"c",2183,9,136,0,[80,41,83]],[161,"c",4682,4,216,0],[161,"c",4682,3,216,0],[87,"c",3797,2,217,0,[84]],[263,"c",3,5,53,0,[85,86]],[263,"c",2738,3,218,0,[87]],[81,"c",191,8,12,0,[88]],[263,"c",91,3,48,0,[24]],[263,"c",8,5,63,0,[80,2,8]],[263,"c",42,5,219,0,[2]]];
+
+(function(){
+var MIDN7={27:['ECM de transmisión / chasis','Módulo del tren de fuerza (transmisión y tolva).'],36:['ECM del motor C27','Controla la inyección, los sensores y las protecciones del motor.'],39:['Módulo de control de la máquina',''],49:['Módulo principal del VIMS','Registra los eventos, la carga útil y los datos de la máquina.'],53:['Módulo de pantalla gráfica',''],74:['Control de carga útil','Calcula la carga con los sensores de presión de la suspensión.'],81:['Control de la transmisión',''],87:['ECM del chasis','Transmisión, levante de tolva, frenos de estacionamiento, lubricación, dirección y combustible.'],116:['Control integrado de frenos','Retardador automático (ARC) y control de tracción (TCS).'],122:['Product Link','Comunicación satelital/celular y GPS.'],124:['Módulo antirrobo',''],161:['Pasarela de comunicación N° 1',''],263:['Control del motor (enlace J1939)',''],400:['Pasarela de comunicación N° 1 (J1939)','']};
+var TIP={c:'CID',s:'SPN',a:'ATA',e:'E'};
+var SEV={1:'Nivel 1 · menos grave',2:'Nivel 2 · gravedad moderada',3:'Nivel 3 · más grave'};
+var IX={},EV={};
+C773R.forEach(function(r){var m=r[0],t=r[1],c=r[2],f=r[3],k=m+'|'+(t=='e'?'e':'c')+'|'+c;var o=IX[k]||(IX[k]={m:m,t:t,c:c,n:C773N[r[4]],f:{}});o.f[f]={s:r[5],o:r[6]||[]};});
+function p3(n,l){n=String(n);while(n.length<l)n='0'+n;return n}
+function esc(s){return String(s).replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})}
+function card(cls,tit,html){return '<div class="card '+cls+'"><h3>'+tit+'</h3><div class="c">'+html+'</div></div>';}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function num(v){v=String(v||'').replace(/\D/g,'');return v===''?null:parseInt(v,10)}
+var $=function(i){return document.getElementById(i)};
+function midCard(m){var d=MIDN7[m];return card('mid','MID '+p3(m,3)+' · QUIÉN DETECTA LA FALLA',d?'<div class="cod">'+d[0]+'</div>'+(d[1]?'<div class="sub">'+d[1]+'</div>':''):'<span class="nd">MID sin descripción.</span>')}
+function docs(x,titulo){var h='';if(x.s)h+='<div class="sisd"><b>Procedimiento en SIS:</b> '+esc(titulo)+' <span style="opacity:.7">(documento i'+p3(x.s,8)+')</span></div>';
+ if(x.o.length)h+='<div class="sub" style="margin-top:6px"><b>Otros documentos del SIS:</b><br>'+x.o.map(function(i){return '· '+esc(C773T[i])}).join('<br>')+'</div>';
+ if(!h)h='<span class="nd">El SIS no trae un procedimiento propio para este código. Revisa la Lista de códigos del manual del módulo.</span>';return h}
+function pinta(h){$('res7').innerHTML=h;$('res7').scrollIntoView({behavior:'smooth',block:'start'})}
+function codigo(m,c,f){
+ var er=$('err7');er.textContent='';
+ if(c==null||f==null){er.textContent='Falta llenar: '+[c==null?'CID':'',f==null?'FMI':''].filter(Boolean).join(', ');pinta('');return}
+ var L=Object.keys(IX).map(function(k){return IX[k]}).filter(function(o){return o.t!='e'&&o.c==c&&(m==null||o.m==m)});
+ if(!L.length){var otros=m!=null?Object.keys(IX).map(function(k){return IX[k]}).filter(function(o){return o.t!='e'&&o.c==c}):[];
+  pinta('<div class="aviso">El código '+(m!=null?'MID '+p3(m,3)+' · ':'')+'CID '+p3(c,4)+' no está en el SIS para el 773-F serie EED01319.'+(otros.length?' Ese CID sí existe en: <b>'+otros.map(function(o){return 'MID '+p3(o.m,3)}).join(', ')+'</b>.':' Revisa que el número esté bien anotado.')+'</div>');return}
+ var h='';
+ if(L.length>1)h+='<div class="aviso">Este CID aparece en '+L.length+' módulos. Se muestran todos; el MID de la pantalla dice cuál es el tuyo.</div>';
+ L.forEach(function(o){var x=o.f[f],cod=p3(o.m,3)+'-'+p3(o.c,4)+'-'+p3(f,2),F=window.FMI789||{},P=window.PASOS789||{},fk=p3(f,2);
+  h+='<div class="aviso">Código <b>'+cod+'</b> · CAEX 773-F. Confirma siempre el procedimiento en SIS antes de cambiar piezas.</div>';
+  h+=midCard(o.m);
+  var fm=Object.keys(o.f).map(Number).sort(function(a,b){return a-b}).map(function(n){return p3(n,2)}).join(', ');
+  h+=card('cid',TIP[o.t]+' '+p3(o.c,4)+' · QUÉ COMPONENTE','<div class="cod">'+esc(o.n)+'</div>'+(x?'':'<div class="sisd warn">En SIS este componente no tiene FMI '+fk+' para el MID '+p3(o.m,3)+'. FMI que sí tiene: <b>'+fm+'</b>. Revisa que el código esté bien anotado.</div>'));
+  h+=card('fmi','FMI '+fk+' · TIPO DE FALLA',F[fk]?'<div class="cod">'+F[fk][0]+'</div><div class="sub">'+F[fk][1]+'</div>':'<span class="nd">FMI no cargado.</span>');
+  if(x){var pa=P[fk]||[];if(pa.length)h+=card('hacer','QUÉ HACER','<ol>'+pa.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ol>');
+   h+=card('sis','📘 SIS · DÓNDE ESTÁ EL PROCEDIMIENTO',docs(x,'MID '+p3(o.m,3)+' - '+TIP[o.t]+' '+p3(o.c,4)+' - FMI '+fk));}
+ });
+ pinta(h);
+}
+function evento(m,e,n){
+ var er=$('err7');er.textContent='';
+ if(e==null){er.textContent='Falta llenar: N° de evento';pinta('');return}
+ var L=Object.keys(IX).map(function(k){return IX[k]}).filter(function(o){return o.t=='e'&&o.c==e&&(m==null||o.m==m)});
+ if(!L.length){pinta('<div class="aviso">El evento E'+e+(m!=null?' del MID '+p3(m,3):'')+' no está en el SIS para el 773-F serie EED01319. Revisa que el número esté bien anotado.</div>');return}
+ var h='';
+ L.forEach(function(o){var x=n!=null?o.f[n]:null,nv=Object.keys(o.f).sort().join(', ');
+  h+='<div class="aviso">Evento <b>E'+o.c+(n!=null?' ('+n+')':'')+'</b> · MID '+p3(o.m,3)+' · CAEX 773-F.</div>';
+  h+=midCard(o.m);
+  h+=card('cid','EVENTO E'+o.c+' · QUÉ PASÓ','<div class="cod">'+esc(o.n)+'</div><div class="sub">Un evento avisa que la máquina está funcionando fuera de lo normal. No es una falla eléctrica: se revisa la condición real.</div>');
+  h+=card('fmi','NIVEL'+(n!=null?' '+n:'')+' · QUÉ TAN GRAVE',n!=null&&SEV[n]?'<div class="cod">'+SEV[n]+'</div>'+(n==3?'<div class="sub">Detén el equipo en un lugar seguro y revisa antes de seguir.</div>':''):'<div class="sub">Niveles que tiene este evento en SIS: <b>'+nv+'</b>.</div>');
+  if(n!=null&&!o.f[n])h+='<div class="sisd warn">En SIS este evento no tiene nivel '+n+'. Niveles que sí tiene: <b>'+nv+'</b>.</div>';
+  var d=x||o.f[Object.keys(o.f)[0]];var all=[];Object.keys(o.f).forEach(function(k){o.f[k].o.forEach(function(i){if(all.indexOf(i)<0)all.push(i)})});
+  h+=card('sis','📘 SIS · DÓNDE ESTÁ EL PROCEDIMIENTO',docs({s:0,o:all},''));
+ });
+ pinta(h);
+}
+function buscar(q){q=norm(q).trim();var out=$('lst7');if(q.length<3){out.innerHTML='';return}
+ var w=q.split(/\s+/);var L=Object.keys(IX).map(function(k){return IX[k]}).filter(function(o){var n=norm(o.n);return w.every(function(x){return n.indexOf(x)>=0})});
+ L.sort(function(a,b){return a.m-b.m||a.c-b.c});
+ out.innerHTML=L.length?L.slice(0,60).map(function(o){var fs=Object.keys(o.f).map(Number).sort(function(a,b){return a-b});
+  return '<div class="r7" style="padding:8px 4px;border-bottom:1px solid rgba(127,127,127,.25)"><b>MID '+p3(o.m,3)+' · '+(o.t=='e'?'E'+o.c:TIP[o.t]+' '+p3(o.c,4))+'</b> · '+esc(o.n)+'<br>'+fs.map(function(f){return '<button type="button" class="tecB" style="margin:4px 4px 0 0;padding:4px 10px" data-k="'+o.m+'|'+o.t+'|'+o.c+'|'+f+'">'+(o.t=='e'?'Nivel '+f:'FMI '+p3(f,2))+'</button>'}).join('')+'</div>'}).join('')+(L.length>60?'<div class="sub">… y '+(L.length-60)+' más. Escribe más palabras.</div>':''):'<div class="sub">No se encontró nada con esas palabras.</div>';
+ out.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){var k=b.dataset.k.split('|'),m=+k[0],c=+k[2],f=+k[3];
+  if(k[1]=='e'){$('em7').value=p3(m,3);$('ee7').value=c;$('en7').value=f;evento(m,c,f)}else{$('mid7').value=p3(m,3);$('cid7').value=p3(c,4);$('fmi7').value=p3(f,2);codigo(m,c,f)}}});
+}
+$('f7').onsubmit=function(ev){ev.preventDefault();codigo(num($('mid7').value),num($('cid7').value),num($('fmi7').value))};
+$('f7e').onsubmit=function(ev){ev.preventDefault();evento(num($('em7').value),num($('ee7').value),num($('en7').value))};
+$('q7').oninput=function(){buscar(this.value)};
+})();
+
+</script>
+<!-- C773JS FIN -->
 <!-- AVISO DE VERSION NUEVA (27-11-2026, igual que la app de mantenimiento) -->
 <div id="avisoVersionNueva" style="display:none;position:fixed;left:0;right:0;top:0;z-index:99999;background:#f5c400;color:#111;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;padding:12px 10px;box-shadow:0 3px 10px rgba(0,0,0,.4);text-align:center;line-height:1.35">
   🔄 Hay una versión nueva de la app<br>
