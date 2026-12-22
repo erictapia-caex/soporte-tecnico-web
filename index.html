@@ -10913,6 +10913,139 @@ function flechaFR(P,K,L,p,left,rx,ry,rz){var T=K.T,w=L*.16,hw=L*.32,hl=L*.34,s=l
   var tx=new T.CanvasTexture(cv),lb=new T.Mesh(new T.PlaneGeometry(L*.62,L*.155),new T.MeshStandardMaterial({map:tx,emissiveMap:tx,emissive:0xffffff,transparent:true,depthWrite:false,roughness:1,metalness:0}));lb.userData.own=true;lb.position.set(-s*L*.1,0,.06);g.add(lb);
   g.position.set(p[0],p[1],p[2]);if(rx)g.rotation.x=rx;if(ry)g.rotation.y=ry;if(rz)g.rotation.z=rz;g.userData.own=true;var o=P('FR',[0,0,0],g);o.userData.nb=true;return g;}
 window.flechaFR=flechaFR;
+// ===== Modelo: SOPORTE TRASERO DEL MOTOR, grupo 2W-3699 (bajo la caja del volante) — dibujo para TORQUES =====
+// Ejes: +X = frente del camión, +Y = arriba, +Z = lado derecho. Unidades: cm.
+// Fuente: lámina SIS g01238193 (vista de frente del grupo 2W-3699), ilustración de torques SENR1521 y fotos 2 y 3 de SENR1520 "Engine and Torque Converter - Install".
+// 7 travesaño 8W-0620 apoyado en sus puntas sobre los montajes de goma 5 (7W-3498 con 7W-3497) con el perno 3 6V-1733 y la tuerca 12 3K-9770;
+// a cada lado de la caja del volante: plancha 8 7W-0659 (pernos 1 2N-5006), montaje 4 7W-2425 (pernos 2 5P-8086) y tapa 6 8W-0587 (4 pernos 9 1B-7709 con tuercas 13 4K-0367);
+// al centro, 4 pernos 11 3B-2968 con arandela 16 y tuerca 10 2J-3506.
+V3D.sopmot=new Viewer(function(P,K){var T=K.T,Y=HQ.paint(T),S=HQ.steel(T,0xb9bec3,.4),ZN=HQ.zinc(T),BK=HQ.black(T);
+  function M(g,m){return HQ.mesh(g,m);}function grp(){return new T.Group();}
+  function box(w,h,d,m,p){var o=HQ.rblock(T,w,h,d,Math.min(w,h,d)*.12,m);o.position.set(p[0],p[1],p[2]);return o;}
+  function cyl(r,h,m,p,ax,seg){var o=M(new T.CylinderGeometry(r,r,h,seg||40),m);if(ax==='x')o.rotation.z=Math.PI/2;if(ax==='z')o.rotation.x=Math.PI/2;o.position.set(p[0],p[1],p[2]);return o;}
+  // perno: 'p' = cara de apoyo bajo la cabeza, 'd' = hacia dónde apunta la punta
+  function bolt(L,r,p,d){var b=HQ.hexBolt(T,L,r,ZN),v=new T.Vector3(d[0],d[1],d[2]).normalize();b.quaternion.setFromUnitVectors(new T.Vector3(0,-1,0),v);b.position.set(p[0],p[1],p[2]).addScaledVector(v,L/2);return b;}
+  function nut(r,h,p,ax){return cyl(r*1.75,h,ZN,p,ax,6);}
+  function wash(ro,t,p,ax){return cyl(ro,t,ZN,p,ax,28);}
+  var cnt={};function Q(n,off,o){var r=P(n,off,o);r.userData.nb=!!cnt[n];cnt[n]=1;return r;}
+
+  // ---- 7 travesaño 8W-0620 (cajón: arriba plano, abajo en V, puntas delgadas que montan sobre los montajes de goma) ----
+  var sh=new T.Shape();sh.moveTo(-92,0);sh.lineTo(92,0);sh.lineTo(92,-5);sh.lineTo(74,-5);sh.lineTo(40,-25);sh.lineTo(-40,-25);sh.lineTo(-74,-5);sh.lineTo(-92,-5);sh.closePath();
+  var g7=new T.ExtrudeGeometry(sh,{depth:28.8,bevelEnabled:true,bevelThickness:.6,bevelSize:.6,bevelSegments:2});g7.translate(0,0,-14.4);g7.rotateY(Math.PI/2);g7.computeVertexNormals();
+  var cm=grp();cm.add(M(g7,Y));
+  // resaltes de apoyo donde van los 4 pernos del centro
+  [-22,22].forEach(function(z){cm.add(box(26,3.6,9,Y,[0,1.8,z]));});
+  Q('7 · 8W-0620 travesaño',[0,-20,0],cm);
+
+  // ---- 5 montajes de goma de las puntas (7W-3498, cada uno con 7W-3497), 19 placa 6I-4596, 20 manguito 7W-3495, perno 3 6V-1733 + arandela 14 4K-0684 abajo de la cabeza, arandela 21 8K-4303 y tuerca 12 3K-9770 abajo ----
+  [-1,1].forEach(function(s){var z=s*82;
+    var up=grp();up.add(cyl(9,8.2,BK,[0,4.3,z]));up.add(cyl(9.3,.6,S,[0,.5,z]));Q('5 · 7W-3498 montaje de goma (arriba)',[0,14,s*12],up);
+    var lo=grp();lo.add(cyl(8,8.4,BK,[0,-9.4,z]));lo.add(cyl(8.3,.6,S,[0,-5.4,z]));Q('5 · 7W-3497 montaje de goma (abajo)',[0,-16,s*12],lo);
+    Q('19 · 6I-4596 placa',[0,22,s*12],cyl(9.5,1,S,[0,9,z]));
+    Q('20 · 7W-3495 manguito',[0,-4,s*30],cyl(2.3,23,S,[0,-3,z],null,24));
+    var b3=grp();b3.add(bolt(31.75,1.59,[0,10.1,z],[0,-1,0]));b3.add(wash(2.75,.6,[0,9.8,z]));
+    var n12=grp();n12.add(wash(4.45,1.2,[0,-14.4,z]));n12.add(nut(1.59,3.2,[0,-16.6,z]));
+    Q('Q3-14 / 12',[0,32,s*12],b3);Q('Q3-14 / 12',[0,-30,s*12],n12);});
+
+  // ---- a cada lado de la caja del volante ----
+  [-1,1].forEach(function(s){var zc=s*39.6;
+    // 8 plancha 7W-0659 contra la caja del volante, con 3 pernos 1 (2N-5006, 1-14 × 2,5) y arandela 17 5P-8250
+    Q('8 · 7W-0659 plancha de montaje',[0,6,s*14],box(26,28,1.5,S,[0,16,s*31.5]));
+    [-8,0,8].forEach(function(x){Q('Q1',[0,6,s*22],bolt(6.35,1.27,[x,25,s*32.25],[0,0,-s]));});
+    // 4 montaje 7W-2425 (placa de abajo, goma, placa de arriba) apoyado sobre el travesaño
+    var m4=grp();m4.add(box(30,2.5,16,Y,[0,1.25,zc]));m4.add(box(18,1.5,14.7,Y,[0,3.25,zc]));m4.add(box(16,8,14,BK,[0,8,zc]));m4.add(box(18,2,14.7,Y,[0,13,zc]));
+    Q('4 · 7W-2425 montaje',[0,4,s*28],m4);
+    // 3 pernos 2 (5P-8086, 1-14 × 6,5) con arandela 18 5P-8839: atraviesan el montaje y la plancha 8
+    [-5,0,5].forEach(function(x){Q('Q3',[0,4,s*40],bolt(16.5,1.27,[x,8,s*47.3],[0,0,-s]));});
+    // 6 tapa 8W-0587 con 4 pernos 9 (1B-7709, 5/8-11 × 8) y arandelas 15 5P-8247; tuercas 13 4K-0367 abajo de la plancha de arriba del travesaño
+    Q('6 · 8W-0587 tapa',[0,14,s*28],box(30,3,16,Y,[0,15.5,zc]));
+    [-12,12].forEach(function(x){[-5.5,5.5].forEach(function(dz){var z=zc+dz;
+      Q('Q2',[0,26,s*28],bolt(21,.8,[x,17,z],[0,-1,0]));
+      var nn=grp();nn.add(wash(1.6,.35,[x,-2.2,z]));nn.add(nut(.8,1.1,[x,-2.95,z]));Q('Q2',[0,-18,s*28],nn);});});});
+
+  // ---- 4 pernos 11 (3B-2968, 3/4-10 × 3,5) con arandela 16 5P-8248 y tuerca 10 2J-3506, al centro del travesaño ----
+  [-22,22].forEach(function(z){[-9,9].forEach(function(x){
+    Q('Q4',[0,-22,0],bolt(8.9,.95,[x,-2,z],[0,1,0]));
+    var nn=grp();nn.add(wash(1.85,.35,[x,3.78,z]));nn.add(nut(.95,1.6,[x,4.75,z]));Q('Q4',[0,14,0],nn);});});
+});
+V3D.sopmot.real=true;V3D.sopmot.hq=true;V3D.sopmot.hDir=[.5,.6,1];V3D.sopmot.dDir=[.35,.7,1];V3D.sopmot.fitArmado=true;V3D.sopmot.fitK=1.05;
+V3D.sopmot.keep={'7 · 8W-0620 travesaño':1,'4 · 7W-2425 montaje':1,'6 · 8W-0587 tapa':1,'5 · 7W-3498 montaje de goma (arriba)':1,'5 · 7W-3497 montaje de goma (abajo)':1};
+V3D.sopmot.extra=function(P,K,bb){var L=Math.max(bb.max.x-bb.min.x,bb.max.y-bb.min.y,bb.max.z-bb.min.z)*.14;window.flechaFR(P,K,L,[0,.9,0],false,-Math.PI/2);};
+// ===== Modelo: ENGRANAJES DE TRANSFERENCIA DE ENTRADA, grupo 6Y-5643 (adelante de la transmisión) — dibujo para TORQUES =====
+// Ejes: +X = frente del camión (entrada del cardán por la horquilla 14), +Y = arriba, +Z = lado derecho. Unidades: cm.
+// Fuente: lámina SIS g03758923 (6Y-5643, flecha FWD), lámina de torques SENR1521 y fotos de "Transfer Gears - Assemble" (SENR1524).
+// Eje de arriba: horquilla 14, jaula 18 con sus pernos (torque 4) y engranaje 12 de 68 dientes. Eje de abajo: caja 21 adelante con 8 pernos 28 (torque 10),
+// engranaje 10 de 56 dientes y jaula 17 atrás con 16 pernos 47 (torque 7), dentro de la brida grande que va apernada a la transmisión.
+V3D.transf3=new Viewer(function(P,K){var T=K.T,Y=HQ.paint(T),S=HQ.steel(T,0xb9bec3,.4),SM=HQ.steel(T,0xc6cbd0,.3),ZN=HQ.zinc(T),BK=HQ.black(T);
+  function M(g,m){return HQ.mesh(g,m);}function grp(){return new T.Group();}
+  function cx(r,h,m,p,seg,r2){var o=M(new T.CylinderGeometry(r2!=null?r2:r,r,h,seg||64),m);o.rotation.z=-Math.PI/2;o.position.set(p[0],p[1],p[2]);return o;}
+  function box(w,h,d,m,p){var o=HQ.rblock(T,w,h,d,Math.min(w,h,d)*.12,m);o.position.set(p[0],p[1],p[2]);return o;}
+  function boltX(L,r,p,dir){var b=HQ.hexBolt(T,L,r,ZN);b.rotation.z=dir>0?-Math.PI/2:Math.PI/2;b.position.set(p[0]-dir*L/2,p[1],p[2]);return b;}
+  function gear(R,L,n,p){var s=new T.Shape(),Rr=R-1.1;for(var k=0;k<n;k++){var a0=k/n*Math.PI*2,da=Math.PI*2/n;[[0,Rr],[.2,Rr],[.32,R],[.68,R],[.8,Rr]].forEach(function(q,j){var a=a0+q[0]*da,x=Math.cos(a)*q[1],y=Math.sin(a)*q[1];if(!k&&!j)s.moveTo(x,y);else s.lineTo(x,y);});}s.closePath();
+    var g=new T.ExtrudeGeometry(s,{depth:L,bevelEnabled:false,curveSegments:4});g.rotateY(Math.PI/2);g.translate(-L/2,0,0);g.computeVertexNormals();var o=M(g,SM);o.position.set(p[0],p[1],p[2]);return o;}
+  var YU=18,YL=-18.5;
+  var cnt={};function Q(n,off,o){var r=P(n,off,o);r.userData.nb=!!cnt[n];cnt[n]=1;return r;}
+  // ---- 19 caja de transferencia 9N-4136: tambor de arriba, tambor de abajo y brida grande de atrás a la transmisión ----
+  var cs=grp();cs.add(cx(24,26,Y,[1,YU,0]));cs.add(cx(22,34,Y,[-1,YL,0]));cs.add(box(30,30,40,Y,[0,0,0]));
+  cs.add(cx(38,4,Y,[-18,-6,0],96));for(var k=0;k<24;k++){var a=k/24*Math.PI*2;cs.add(cx(1.1,.3,BK,[-20.1,-6+Math.sin(a)*35,Math.cos(a)*35],12));}
+  cs.add(cx(18.5,.4,S,[14.2,YU,0]));cs.add(cx(14.5,.4,S,[16.2,YL,0]));
+  Q('19 · 9N-4136 caja de transferencia',[0,0,0],cs);
+  // ---- engranajes adentro (se ven en el despiece) ----
+  Q('12 · 6Y-8033 engranaje de transferencia (68 dientes)',[0,0,-62],gear(20,12,68,[2,YU,0]));
+  Q('10 · 6I-8165 engranaje de transferencia (56 dientes)',[0,0,-62],gear(16.5,12,56,[-2,YL,0]));
+  // ---- eje de arriba, adelante: jaula 18 9N-4132, horquilla 14 312-6539, sello 20 223-9743, perno 22 0S-1602 con retén 3 3P-1669 ----
+  var c18=grp();c18.add(cx(17.5,3,S,[16,YU,0]));c18.add(cx(10,5,S,[19.5,YU,0]));Q('18 · 9N-4132 jaula de cojinete',[12,0,0],c18);
+  Q('20 · 223-9743 sello de labio',[20,0,0],cx(7.2,1,BK,[22.4,YU,0],40));
+  var y14=grp();y14.add(cx(7,9,SM,[27,YU,0]));[-1,1].forEach(function(s){y14.add(box(8,5,3.2,SM,[35,YU+s*6,0]));});y14.add(cx(2.6,13,SM,[36,YU,0],24));y14.children[y14.children.length-1].rotation.set(Math.PI/2,0,0);
+  Q('14 · 312-6539 horquilla',[26,0,0],y14);
+  Q('3 · 3P-1669 retén',[34,0,0],cx(3.8,.8,ZN,[31.9,YU,0],32));
+  Q('22 · 0S-1602 perno',[40,0,0],boltX(6,.8,[32.3,YU,0],1));
+  // pernos de la jaula 18 con arandela 39 5P-8245 (torque 4)
+  for(var k=0;k<16;k++){var a=k/16*Math.PI*2+Math.PI/16;Q('Q4',[18,0,0],boltX(5.1,.64,[17.5,YU+Math.sin(a)*15.3,Math.cos(a)*15.3],1));}
+  // ---- eje de abajo, adelante: caja 21 244-0466 con 8 pernos 28 2A-1538 y arandela 40 5P-8248 (torque 10) ----
+  var c21=grp();c21.add(cx(14.2,3,S,[18,YL,0]));c21.add(cx(9,7,S,[23,YL,0]));c21.add(cx(5,.5,BK,[26.6,YL,0],32));Q('21 · 244-0466 caja',[12,0,0],c21);
+  for(var k=0;k<8;k++){var a=k/8*Math.PI*2+Math.PI/8;Q('Q10',[18,0,0],boltX(5.7,.95,[19.5,YL+Math.sin(a)*12,Math.cos(a)*12],1));}
+  // ---- eje de abajo, atrás (lado transmisión): jaula 17 9N-4131 con 16 pernos 47 9S-1366 y arandela 39 (torque 7), 6 pernos 27 1T-0720 y portador 23 8E-9296 ----
+  var c17=grp();c17.add(cx(16,3,S,[-21.5,YL,0]));c17.add(cx(9.5,5,S,[-25,YL,0]));Q('17 · 9N-4131 jaula de cojinete',[-14,0,0],c17);
+  Q('23 · 8E-9296 portador',[-24,0,0],cx(6,4,SM,[-29,YL,0],40));
+  for(var k=0;k<16;k++){var a=k/16*Math.PI*2;Q('Q7',[-18,0,0],boltX(6.35,.64,[-23,YL+Math.sin(a)*13.5,Math.cos(a)*13.5],-1));}
+  for(var k=0;k<6;k++){var a=k/6*Math.PI*2+Math.PI/6;Q('27 · 1T-0720 perno de 12 puntas',[-30,0,0],boltX(3.2,.48,[-27.5,YL+Math.sin(a)*7.6,Math.cos(a)*7.6],-1));}
+});
+V3D.transf3.real=true;V3D.transf3.hq=true;V3D.transf3.hDir=[.8,.45,.75];V3D.transf3.dDir=[.6,.45,1];V3D.transf3.fitArmado=true;V3D.transf3.fitK=1.05;
+V3D.transf3.keep={'19 · 9N-4136 caja de transferencia':1,'18 · 9N-4132 jaula de cojinete':1,'21 · 244-0466 caja':1,'17 · 9N-4131 jaula de cojinete':1,'14 · 312-6539 horquilla':1};
+V3D.transf3.extra=function(P,K,bb){var L=Math.max(bb.max.x-bb.min.x,bb.max.y-bb.min.y,bb.max.z-bb.min.z)*.14;window.flechaFR(P,K,L,[0,43,0],false,-Math.PI/2);};
+// ===== Modelo: UNIÓN DE LA HORQUILLA EN A (A-frame 8X-8919) A LA CAJA DEL EJE TRASERO — grupo 5T-4474, 20 pernos 33 136-4188 con espaciador 3 5T-1352 — dibujo para TORQUES =====
+// Ejes: +X = frente del camión, +Y = arriba, +Z = lado derecho. Unidades: cm. Fuente: lámina SIS g07752640 (vista lateral izquierda, ítems 19, 24, 33 y 3) e ilustración de M0097515.
+// Lámina de torques M0097515: en cada brida 4 pernos arriba en línea y 3 por cada costado (10 por lado, 20 en total).
+V3D.sopeje3=new Viewer(function(P,K){var T=K.T,Y=HQ.paint(T),S=HQ.steel(T,0xb9bec3,.4),ZN=HQ.zinc(T),DK=new T.MeshStandardMaterial({color:0x111111,roughness:.9});
+  function M(g,m){return HQ.mesh(g,m);}function grp(){return new T.Group();}
+  function box(w,h,d,m,p){var o=HQ.rblock(T,w,h,d,Math.min(w,h,d)*.1,m);o.position.set(p[0],p[1],p[2]);return o;}
+  function cyl(r,h,m,p,ax,seg){var o=M(new T.CylinderGeometry(r,r,h,seg||48),m);if(ax==='x')o.rotation.z=Math.PI/2;if(ax==='z')o.rotation.x=Math.PI/2;o.position.set(p[0],p[1],p[2]);return o;}
+  function beam(a,b,w,h,m){var A=new T.Vector3(a[0],a[1],a[2]),B=new T.Vector3(b[0],b[1],b[2]),L=A.distanceTo(B),o=HQ.rblock(T,L,h,w,Math.min(w,h)*.08,m);o.position.copy(A).add(B).multiplyScalar(.5);
+    var d=B.clone().sub(A).normalize();o.quaternion.setFromUnitVectors(new T.Vector3(1,0,0),d);return o;}
+  function bolt(L,r,p,d){var b=HQ.hexBolt(T,L,r,ZN),v=new T.Vector3(d[0],d[1],d[2]).normalize();b.quaternion.setFromUnitVectors(new T.Vector3(0,-1,0),v);b.position.set(p[0],p[1],p[2]).addScaledVector(v,L/2);return b;}
+  var cnt={};function Q(n,off,o){var r=P(n,off,o);r.userData.nb=!!cnt[n];cnt[n]=1;return r;}
+  // ---- 24 caja del eje trasero 129-0481 (parte central y los dos extremos donde van los mandos finales) ----
+  var hs=grp();hs.add(box(70,120,160,Y,[-35,0,0]));
+  [-1,1].forEach(function(s){hs.add(cyl(52,36,Y,[-35,0,s*98],'z',72));var fl=cyl(62,4,Y,[-35,0,s*118],'z',96);hs.add(fl);
+    for(var i=0;i<40;i++){var a=i/40*Math.PI*2;hs.add(cyl(1.3,.3,DK,[-35+Math.cos(a)*58,Math.sin(a)*58,s*120.1],'z',12));}
+    hs.add(box(3,96,54,Y,[1.5,8,s*48]));});   // resaltes mecanizados donde apoya la brida de cada pata
+  Q('24 · 129-0481 caja del eje trasero',[-40,0,0],hs);
+  // ---- 19 horquilla en A (A-frame) 8X-8919: dos patas con brida atrás que se juntan adelante en la nariz del pasador central ----
+  var af=grp();
+  [-1,1].forEach(function(s){af.add(box(4,88,50,Y,[5,8,s*48]));af.add(beam([7,10,s*48],[150,18,s*12],30,52,Y));
+    [[-1],[1]].forEach(function(q){var g=box(40,30,2,Y,[24,10,s*48+q[0]*14]);af.add(g);});});   // cartelas de la brida
+  af.add(beam([145,18,0],[255,24,0],34,46,Y));af.add(cyl(16,34,Y,[262,24,0],'z',48));af.add(cyl(9,35,S,[262,24,0],'z',36));
+  Q('19 · 8X-8919 horquilla en A (A-frame)',[60,0,0],af);
+  // ---- 33 pernos 136-4188 (1-1/4-7 × 5) con espaciador 3 5T-1352: 10 por brida, cabeza adelante y rosca en la caja del eje ----
+  var pos=[[36,-15],[36,-5],[36,5],[36,15],[18,-21],[0,-21],[-18,-21],[18,21],[0,21],[-18,21]];   // como en la lámina: 4 arriba en línea y 3 por cada costado
+  [-1,1].forEach(function(s){[0].forEach(function(){pos.forEach(function(q){var dy=q[0],y=8+dy,z=s*48+q[1];
+    Q('Q1',[34,0,0],bolt(12.7,1.59,[8.2,y,z],[-1,0,0]));
+    Q('3 · 5T-1352 espaciador',[24,0,0],cyl(2.75,1.2,ZN,[7.6,y,z],'x',28));});});});
+});
+V3D.sopeje3.real=true;V3D.sopeje3.hq=true;V3D.sopeje3.hDir=[.5,.6,1];V3D.sopeje3.dDir=[.35,.7,1];V3D.sopeje3.fitArmado=true;V3D.sopeje3.fitK=1.05;
+V3D.sopeje3.keep={'24 · 129-0481 caja del eje trasero':1,'19 · 8X-8919 horquilla en A (A-frame)':1};
+V3D.sopeje3.extra=function(P,K,bb){var L=Math.max(bb.max.x-bb.min.x,bb.max.y-bb.min.y,bb.max.z-bb.min.z)*.14;window.flechaFR(P,K,L,[200,47.5,0],false,-Math.PI/2);};
 function sensorFiltro(P,K,x,y,z,s){var T=K.T,g=new T.Group(),c=K.cyl(.55,1.2,0x2b2e33,20,'x');c.position.set(x-s*.5,y,z);g.add(c);
   var cn=K.rbox(.9,.8,.8,.15,0x9aa0a6);cn.position.set(x-s*1.4,y,z);g.add(cn);g.add(K.tube([[x-s*1.8,y,z],[x-s*2.6,y-1,z+.4],[x-s*2.8,y-4,z+.8]],.12,0x111111));
   var o=P('S1',[-s*4,0,0],g);o.userData.col=0x2b2e33;}
@@ -12285,8 +12418,18 @@ document.getElementById('tx').onclick=function(){document.getElementById('tq').v
   ruedadel:function(){return tq3From('masadel',{'2':'3','22':'4','3':'5','13':'7',F28:'F'});},
   sd:function(){return tq3From('suspdel',{M16:'2',M34:'3',M36:'4',E4:'6'});},
   st:function(){return tq3From('susptras',{S13:'3'});},
-  trans:function(){return tq3From('transmision',{I21:'10'});}
+  trans:function(){return tq3From('transmision',{I21:'10'});},
+  sop:function(){return tq3From('sopmot',{});},
+  transf:function(){return tq3From('transf3',{});},
+  sopeje:function(){return tq3From('sopeje3',{});},
+  bomba:function(){return tq3From('mandobom',{},function(P,K){var T=K.T,ZN=HQ.zinc(T);
+    // 4 pernos (9) del eje de la rueda loca, en los 4 agujeros de la tapa central (lámina SENR1521 del mando de bombas). Misma inclinación del modelo (14,5°).
+    for(var k=0;k<4;k++){var a=k/4*Math.PI*2+Math.PI/4,b=HQ.hexBolt(T,1.0,.15,ZN);b.rotation.z=-Math.PI/2;var g=new T.Group();g.add(b);g.position.set(1.8+.39-.5,.25+Math.sin(a)*1.38,Math.cos(a)*1.38);
+      var w=new T.Group();w.rotation.x=-0.255;w.add(g);var o=P('Q9',[4,0,0],w);o.userData.nb=k>0;}});},
  });
+ TQN.transf={'4':'Jaula de adelante del eje de arriba (18, 9N-4132), donde va la horquilla. La lámina de piezas 6Y-5643 trae 12 pernos 1A-1460 (1/2-13 × 2) con arandela 5P-8245; la lámina de torques dice 16: se dibujaron 16.','7':'Jaula de atrás del eje de abajo (17, 9N-4131), lado de la transmisión: 16 pernos 9S-1366 (1/2-13 × 2,5) con arandela 5P-8245.','10':'Caja de adelante del eje de abajo (21, 244-0466): 8 pernos 2A-1538 (3/4-10 × 2,25) con arandela 5P-8248.'};
+ TQN.bomba={'9':'El SIS no da el número de parte de estos 4 pernos en el grupo 2A-6516.'};
+ TQN.sop={'54 / 56':'El tubo transversal delantero (51) va adelante del motor y no está en este 3D: guíate por las fotos 65 y 66 de SENR1520 (Engine and Torque Converter - Install).'};
  // TQA: torque que se marca sobre las mismas piezas de otro número
  var TQA={mvalv:{'5':'1'}};
  TQN.conv={};
@@ -12304,7 +12447,7 @@ document.getElementById('tx').onclick=function(){document.getElementById('tq').v
   var V=window.__tqV=TQ3[c.id](),on=false,inf0=inf.innerHTML;
   function it(k){return c.it.filter(function(x){return x.c==k})[0];}
   function sel(n,desdeLista){n=String(n||'');d.querySelectorAll('.ti.ton').forEach(function(x){x.classList.remove('ton')});
-   if(!esQ(n)){V.marcar(null);inf.innerHTML='Esa pieza no lleva un torque especial en el SIS. Toca un perno.';inf.className='tq3i';return;}
+   if(!esQ(n)){V.marcar(null);inf.innerHTML=(/ · /.test(n)?'<b>'+esc(n)+'</b><br>':'')+'Esa pieza no lleva un torque especial en el SIS. Toca un perno.';inf.className='tq3i';return;}
    var k=n.slice(1),x=it(k),xs=its(k),al=(TQA[c.id]||{})[k],hay=(V.parts||[]).some(function(p){return String(p.userData.n)===n;}),hayA=!hay&&al&&(V.parts||[]).some(function(p){return String(p.userData.n)==='Q'+al;}),fx=(TQN[c.id]||{})[k];V.marcar(hay?n:hayA?'Q'+al:null);if(V.pinEl)V.pinEl.textContent=lab(n);
    inf.className='tq3i on';inf.innerHTML=x?xs.map(function(x){return '<b>'+esc(k)+'</b> '+esc(x.d)+'<div class="tq3v">'+esc(x.nm)+' N·m <small>('+esc(x.lb)+' lb·pie)</small></div>'+(x.nota?'<div class="tq3n">'+esc(x.nota)+'</div>':'');}).join('')+(fx||!(hay||hayA)?'<div class="tq3n">'+esc(fx||'Este torque no está dibujado en el 3D: guíate por la lámina del SIS de más abajo.')+'</div>':''):'Perno '+esc(k);
    d.querySelectorAll('.ti[data-c="'+k+'"]').forEach(function(r){r.classList.add('ton');});if(desdeLista)el.scrollIntoView({behavior:'smooth',block:'center'});}
