@@ -702,7 +702,7 @@ body{background:radial-gradient(ellipse at top,#1b2a4a 0%,#0b1220 55%,#070b14 10
 #s-torques .v3d-tip{pointer-events:auto!important;cursor:pointer}
 #s-torques .v3d-tip::after{content:' ↓';font-size:13px}
 #s-torques .v3d-pin{z-index:5;background:#ef4444;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 3px 8px rgba(0,0,0,.4)}
-#s-torques .tq3{position:relative;margin:6px 10px;border-radius:6px;overflow:hidden}#s-torques .tq3 .v3d-tip{white-space:nowrap}#s-torques .tq3 .btn-rx,#s-torques .tq3 .btn-nor{position:absolute;top:8px;z-index:6;padding:10px 0;font:bold 14px Arial;border:0;border-radius:8px;background:#1f2328;color:#ffb020;box-shadow:0 2px 4px rgba(0,0,0,.3);cursor:pointer;text-align:center}#s-torques .tq3 .btn-nor{right:126px;width:84px}#s-torques .tq3 .btn-rx{right:218px;width:78px}#s-torques .tq3 .btn-rx.on{background:#ffb020;color:#1f2328}#s-torques .tq3 .btn-desp{position:absolute;top:8px;right:8px;left:auto;z-index:6;width:110px;padding:10px 0;font:bold 14px Arial;border:0;border-radius:8px;background:#f2b51c;color:#1f2328;box-shadow:0 2px 4px rgba(0,0,0,.3);cursor:pointer}#s-torques .tq3 .v3d{display:block;height:58vh;max-height:560px;min-height:340px}
+#s-torques .tq3{position:relative;margin:6px 10px;border-radius:6px;overflow:hidden}#s-torques .tq3 .v3d-tip{white-space:nowrap}#s-torques .tlam{margin:14px 0 6px;font-weight:700;color:#ffcd11;font-size:15px}#s-torques .tq3 .btn-rx,#s-torques .tq3 .btn-nor{position:absolute;top:8px;z-index:6;padding:10px 0;font:bold 14px Arial;border:0;border-radius:8px;background:#1f2328;color:#ffb020;box-shadow:0 2px 4px rgba(0,0,0,.3);cursor:pointer;text-align:center}#s-torques .tq3 .btn-nor{right:126px;width:84px}#s-torques .tq3 .btn-rx{right:218px;width:78px}#s-torques .tq3 .btn-rx.on{background:#ffb020;color:#1f2328}#s-torques .tq3 .btn-desp{position:absolute;top:8px;right:8px;left:auto;z-index:6;width:110px;padding:10px 0;font:bold 14px Arial;border:0;border-radius:8px;background:#f2b51c;color:#1f2328;box-shadow:0 2px 4px rgba(0,0,0,.3);cursor:pointer}#s-torques .tq3 .v3d{display:block;height:58vh;max-height:560px;min-height:340px}
 #s-torques .tq3i{margin:8px 10px;padding:10px 12px;border-radius:8px;background:#0d1b33;border:1px solid #2e5a8a;color:#cfd8e3;font-size:14px}#s-torques .tq3i.on{background:#2a0f14;border:2px solid #e00000;color:#fff}#s-torques .tq3i b{display:inline-block;min-width:26px;padding:2px 6px;margin-right:6px;border-radius:12px;background:#e00000;color:#fff;text-align:center}#s-torques .tq3v{font:bold 24px Arial;color:#7CFC9A;margin-top:4px}#s-torques .tq3v small{font-size:13px;color:#cfd8e3}#s-torques .tq3n{margin-top:6px;font-size:13px;color:#ffd27a}
 </style>
 </head><body><script>/*acceso-soporte*/(function(){
@@ -12258,16 +12258,58 @@ document.getElementById('tx').onclick=function(){document.getElementById('tq').v
   if(modo==='rueda'){v.colors=Object.assign({},o.colors,{'R11':0xe8b100,'R1':0x6e6b65,'R2':0x6e6b65,'R32':0xb9bdc2,'R9':0x7b7872,'R19':0x111111,'R12':0xc9a24a});v.keep=Object.assign({},o.keep,{'R11':1});v.metal=Object.assign({},o.metal,{'R11':.15});v.rough=Object.assign({},o.rough,{'R11':.55});v.fitArmado=false;v.fitProj=true;}
   return v;}
  var TQ3={mf:function(){return tq3MF('mf');},rueda:function(){return tq3MF('rueda');}};
+ // tq3From: usa el dibujo 3D de REPUESTOS (V3D[key]) y renombra los pernos de cada torque como Q+número; map[nombre] = número o función(pieza, contador) que lo devuelve
+ function tq3From(key,map,add){var o=V3D[key],v,cnt;
+  v=new o.constructor(function(P,K){cnt={};var r=o.build.call(this,function(n,off,obj){var s=String(n),m=map[s],c=typeof m==='function'?m(obj,cnt[s]=(cnt[s]||0)+1):m;if(c==null)return P(n,off,obj);var q='Q'+c;['colors','keep','metal','rough'].forEach(function(t){if(o[t]&&o[t][s]!=null&&v[t][q]==null)v[t][q]=o[t][s];});return P(q,off,obj);},K);if(add)add(P,K);return r;});
+  ['real','studio','castN','dDir','fitArmado','fitK','fitD','fitProj','extra','hq','hDir','frente','rotZ','rotX','mirZ','paintBig'].forEach(function(k){if(o[k]!=null)v[k]=o[k];});['colors','keep','metal','rough'].forEach(function(t){v[t]=o[t]?Object.assign({},o[t]):{};});return v;}
+ // texto cuando un torque de la lista no está dibujado en ese 3D
+ var TQN={};
+ Object.assign(TQ3,{
+  pitman:function(){return tq3From('masadel',{PB:'16'});},
+  eje:function(){return tq3From('pascen',{'48':'1','36':'4','32':'5'});},
+  cardbomb:function(){return tq3From('cardcorto',{C3:'1',E4:'2'});},
+  cardan:function(){return tq3From('cardan',{'4':function(b){return Math.abs(b.position.z)>.9?'1':'2';}});},
+  vardir:function(){return tq3From('cildir',{M3:'1',B12:'2'});},
+  conv:function(){return tq3From('conv',{Y21:'8'});},
+  dif:function(){return tq3From('difer',{'23':'1'});},
+  corona:function(){return tq3From('difer',{'55':'1','1':'2','35':'4','56':'11','2B':'25','23':'22'});},
+  frenodel:function(){return tq3From('masadel',{F28:'T'});},
+  inyec:function(){return tq3From('culata',{N5:'1'});},
+  mvent:function(){return tq3From('frac368',{F13:'1',P5:'3'});},
+  mvalv:function(){return tq3From('culata',{M8:'1'});},
+  minyec:function(){return tq3From('culata',{M10:'1'});},
+  mtrans:function(){return tq3From('transmision',{C1:'6'});},
+  culata:function(){return tq3From('culata',{G3:'1 a 8',G4:'1 a 8',G6:'9 y 10'});},
+  ruedadel:function(){return tq3From('masadel',{'2':'3','22':'4','3':'5','13':'7',F28:'F'});},
+  sd:function(){return tq3From('suspdel',{M16:'2',M34:'3',M36:'4',E4:'6'});},
+  st:function(){return tq3From('susptras',{S13:'3'});},
+  trans:function(){return tq3From('transmision',{I21:'10'});}
+ });
+ // TQA: torque que se marca sobre las mismas piezas de otro número
+ var TQA={mvalv:{'5':'1'},mtrans:{'39 / 44':'6'}};
+ TQN.conv={};
+ TQN.dif={'1':'Los 8 pernos van dentro del grupo del diferencial (pieza marcada en rojo); en el 3D no se dibujan uno por uno.','6':'La tuerca de los piñones va dentro del diferencial: no se dibuja en el 3D.'};
+ TQN.corona={'3':'Las 26 tuercas de la transmisión a la caja: ver «Montaje de la transmisión (tuercas)».','22':'Los 8 pernos van dentro del grupo del diferencial (marcado en rojo); en el 3D no se dibujan uno por uno.'};
+ TQN.frenodel={'T':'Tuercas del anclaje del freno a la brida de la punta de eje: el SIS indica 33; en el 3D de REPUESTOS se dibujan 16.'};
+ TQN.mvalv={'5':'En el Tipo 2 es la misma contratuerca del tornillo de ajuste del balancín (marcada en rojo).'};
+ TQN.mtrans={'39 / 44':'Las tuercas van en los prisioneros marcados en rojo. En el 3D se dibujan los 24 prisioneros 5P-6603, sin las tuercas.'};
+ TQN.ruedadel={'3':'El SIS indica 50 tuercas en el círculo de la rueda (más las 3 del número 4); en el 3D de REPUESTOS se dibujan 34 posiciones.','4':'Van en el círculo de adentro (más chico) de la masa. El SIS indica 3; el 3D de REPUESTOS dibuja 6 prisioneros con tuerca de brida en ese círculo.','7':'El SIS indica 14 pernos; en el 3D de REPUESTOS se dibujan 6.','F':'El SIS indica 33 tuercas; en el 3D de REPUESTOS se dibujan 16.'};
+ TQN.culata={'9 y 10':'En el 3D se marcan los 2 pernos del resalte del costado (5B-0213).'};
+ TQN.eje={'6':'Los 26 prisioneros de la caja del eje trasero (donde se apernan la transmisión) se ven en el 3D de «Montaje de la transmisión (tuercas)».'};
+ TQN.cardbomb={'3':'Estos 8 pernos no están en el dibujo 3D de REPUESTOS del cardán corto: guíate por la lámina del SIS.'};
+ TQN.vardir={'7':'Los 16 pernos de los brazos de dirección al eje se ven en el 3D de «Brazo de dirección (Pitman)» (8 por lado).'};
  function tq3Init(c,d){var el=d.querySelector('.tq3 .v3d'),bt=d.querySelector('.tq3 .btn-desp'),inf=d.querySelector('.tq3i');if(window.__tqV&&window.__tqV.r){try{window.__tqV.r.dispose();window.__tqV.r.forceContextLoss();}catch(e){}}
   var V=window.__tqV=TQ3[c.id](),on=false,inf0=inf.innerHTML;
   function it(k){return c.it.filter(function(x){return x.c==k})[0];}
   function sel(n,desdeLista){n=String(n||'');d.querySelectorAll('.ti.ton').forEach(function(x){x.classList.remove('ton')});
-   if(n.charAt(0)!=='Q'){V.marcar(null);inf.innerHTML='Esa pieza no lleva un torque especial en el SIS. Toca un perno.';inf.className='tq3i';return;}
-   var k=n.slice(1),x=it(k);V.marcar(n);if(V.pinEl)V.pinEl.textContent=lab(n);
-   inf.className='tq3i on';inf.innerHTML=x?'<b>'+esc(k)+'</b> '+esc(x.d)+'<div class="tq3v">'+esc(x.nm)+' N·m <small>('+esc(x.lb)+' lb·pie)</small></div>'+(x.nota?'<div class="tq3n">'+esc(x.nota)+'</div>':''):'Perno '+esc(k);
-   var r=d.querySelector('.ti[data-c="'+k+'"]');if(r)r.classList.add('ton');if(desdeLista)el.scrollIntoView({behavior:'smooth',block:'center'});}
-  function lab(n){n=String(n);if(n.charAt(0)!=='Q')return n;var k=n.slice(1),x=it(k);return k+(x?' · '+x.nm+' N·m':'');}
-  V.onGo=function(n){n=String(n);var m=n.match(/^(\w+) · /);if(m)n='Q'+m[1];if(n.charAt(0)!=='Q')return;sel(n);var k=n.slice(1),r=d.querySelector('.ti[data-c="'+k+'"]');if(r)r.scrollIntoView({behavior:'smooth',block:'center'});};
+   if(!esQ(n)){V.marcar(null);inf.innerHTML='Esa pieza no lleva un torque especial en el SIS. Toca un perno.';inf.className='tq3i';return;}
+   var k=n.slice(1),x=it(k),xs=its(k),al=(TQA[c.id]||{})[k],hay=(V.parts||[]).some(function(p){return String(p.userData.n)===n;}),hayA=!hay&&al&&(V.parts||[]).some(function(p){return String(p.userData.n)==='Q'+al;}),fx=(TQN[c.id]||{})[k];V.marcar(hay?n:hayA?'Q'+al:null);if(V.pinEl)V.pinEl.textContent=lab(n);
+   inf.className='tq3i on';inf.innerHTML=x?xs.map(function(x){return '<b>'+esc(k)+'</b> '+esc(x.d)+'<div class="tq3v">'+esc(x.nm)+' N·m <small>('+esc(x.lb)+' lb·pie)</small></div>'+(x.nota?'<div class="tq3n">'+esc(x.nota)+'</div>':'');}).join('')+(fx||!(hay||hayA)?'<div class="tq3n">'+esc(fx||'Este torque no está dibujado en el 3D: guíate por la lámina del SIS de más abajo.')+'</div>':''):'Perno '+esc(k);
+   d.querySelectorAll('.ti[data-c="'+k+'"]').forEach(function(r){r.classList.add('ton');});if(desdeLista)el.scrollIntoView({behavior:'smooth',block:'center'});}
+  function its(k){return c.it.filter(function(x){return x.c==k});}
+  function esQ(n){n=String(n);return n.charAt(0)==='Q'&&its(n.slice(1)).length>0;}
+  function lab(n){n=String(n);if(!esQ(n))return n;var k=n.slice(1),xs=its(k),al=[];Object.keys(TQA[c.id]||{}).forEach(function(a){if('Q'+TQA[c.id][a]===n)al.push(a);});return k+(xs.length?' · '+xs.map(function(x){return x.nm}).join(' / ')+' N·m':'')+(al.length?' (y '+al.join(', ')+')':'');}
+  V.onGo=function(n){n=String(n);var m=n.match(/^(.+?) · /);if(m)n='Q'+m[1];if(!esQ(n))return;sel(n);var k=n.slice(1),r=d.querySelector('.ti[data-c="'+k+'"]');if(r)r.scrollIntoView({behavior:'smooth',block:'center'});};
   bt.onclick=function(){on=!on;V.desp(on);bt.textContent=on?'ARMADO':'DESPIECE';};
   // barra de aumento (igual que en REPUESTOS)
   var z=document.createElement('div');z.className='v3d-zoom';z.innerHTML='<b>−</b><input type="range" min="30" max="300" value="100" aria-label="Tamaño del dibujo"><b>+</b>';el.appendChild(z);var zi=z.querySelector('input');
@@ -12288,7 +12330,7 @@ document.getElementById('tx').onclick=function(){document.getElementById('tq').v
  function itemH(i){return '<div class="ti" data-c="'+esc(i.c)+'"><div class="tc">'+esc(i.c)+'</div><div class="tb"><div class="td">'+esc(i.d)+'</div><div class="tv">'+esc(i.nm)+' N·m</div><div class="tl">'+esc(i.lb)+(String(i.lb).indexOf('pulg')>0?'':' lb·pie')+'</div>'+(i.nota?'<div class="tn"><b>Importante:</b> '+esc(i.nota)+'</div>':'')+(i.pat?'<img class="tpat" src="'+i.pat+'" alt="Patrón de apriete del número '+esc(i.c)+'">':'')+'</div></div>'}
 function verComp(id){var c=COMP.filter(function(x){return x.id==id})[0],d=document.getElementById('tdet');if(!c){d.innerHTML='';return}
  d.innerHTML='<div class="caja tdc"><h3>'+esc(c.n.toUpperCase())+'</h3><div class="tref">'+esc(c.s)+(c.ref?' · SIS '+esc(c.ref):'')+'</div>'+(c.peso?'<div class="tpeso">⚖️ Peso: '+esc(c.peso)+'</div>':'')+
-  (TQ3[c.id]?'<div class="tq3"><button class="btn-desp" type="button">DESPIECE</button><div class="v3d"></div></div><div class="tq3i">👆 Toca un perno en el dibujo 3D y te sale su torque. Gira el dibujo con el dedo y aprieta DESPIECE para ver las piezas separadas.</div>':c.main.map(function(s){return imgMarc(c,s)}).join(''))+
+  (TQ3[c.id]?'<div class="tq3"><button class="btn-desp" type="button">DESPIECE</button><div class="v3d"></div></div><div class="tq3i">👆 Toca un perno en el dibujo 3D y te sale su torque. Gira el dibujo con el dedo y aprieta DESPIECE para ver las piezas separadas.</div>'+(c.id!=='mf'&&c.id!=='rueda'&&c.main.length?'<div class="tlam">Lámina del SIS</div>'+c.main.map(function(s){return imgMarc(c,s)}).join(''):''):c.main.map(function(s){return imgMarc(c,s)}).join(''))+
   (c.aviso?'<div class="tavi">⚠ '+esc(c.aviso)+'</div>':'')+'<div class="thint">'+(TQ3[c.id]?'👆 También puedes tocar un torque de la lista y se pintan de rojo sus pernos en el dibujo 3D.':MARC[c.id]?'👆 Toca un torque de la lista y se marca en rojo en el dibujo dónde van esos pernos.':'Busca en el dibujo el número del círculo y su torque abajo.')+'</div>'+c.it.map(itemH).join('')+(c.proc||[]).map(function(p){return '<div class="tot"><b>'+esc(p.t)+'</b><ol>'+p.l.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>'}).join('')+
   (c.ot.length?'<div class="tot"><b>Otros datos</b><ul>'+c.ot.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>':'')+
   '<button type="button" class="tcer" id="tpr" style="background:#1f4f9a;margin-bottom:8px">🖨 IMPRIMIR (PDF)</button><div id="tprm" style="text-align:center;color:#2a7a44;font-size:14px"></div><button type="button" class="tcer" id="tcer">CERRAR</button></div>';
