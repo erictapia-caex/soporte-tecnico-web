@@ -13676,6 +13676,17 @@ $('bTec7').onclick=function(){var o=$('tecDlg7');
   setTimeout(function(){a.style.display='none';},5000);
 })();
 </script>
+<script>/*aviso-actualizacion*/(function(){
+var AV={v:'2026-12-23 b',f:'23-12-2026',n:['Pruebas de motor y transmisión con dibujos','Culata del 789C corregida según el SIS','Ahora la app avisa cuando se actualiza']};
+var k='stAvisoVer',ya=null;try{ya=localStorage.getItem(k);}catch(e){return;}
+if(ya===AV.v)return;
+function pon(){var d=document.createElement('div');d.id='avisoAct';d.setAttribute('role','status');
+d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;z-index:2147483000;background:#0f1d33;color:#fff;border:2px solid #ffb020;border-radius:14px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.55);font:15px/1.4 Arial,sans-serif';
+var h=document.createElement('div');h.style.cssText='font-weight:bold;font-size:18px;color:#ffb020;margin-bottom:6px';h.textContent='✔ APP ACTUALIZADA · '+AV.f;d.appendChild(h);
+var u=document.createElement('ul');u.style.cssText='margin:0 0 12px;padding-left:20px';AV.n.forEach(function(x){var l=document.createElement('li');l.textContent=x;u.appendChild(l);});d.appendChild(u);
+var b=document.createElement('button');b.type='button';b.textContent='ENTENDIDO';b.style.cssText='width:100%;min-height:44px;border:0;border-radius:10px;background:#ffb020;color:#1f2328;font-weight:bold;font-size:16px;cursor:pointer';
+b.onclick=function(){try{localStorage.setItem(k,AV.v);}catch(e){}d.remove();};d.appendChild(b);document.body.appendChild(d);}
+if(document.body)pon();else document.addEventListener('DOMContentLoaded',pon);})();</script>
 <script>/*sw-registro*/(function(){if(!('serviceWorker' in navigator))return;navigator.serviceWorker.register('sw.js').then(function(r){r.update();setInterval(function(){r.update();},30*60*1000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')r.update().catch(function(){});});window.addEventListener('focus',function(){r.update().catch(function(){});});
 r.addEventListener('updatefound',function(){var n=r.installing;n&&n.addEventListener('statechange',function(){if(n.state==='installed'&&navigator.serviceWorker.controller){n.postMessage('skip');}});});}).catch(function(){});
