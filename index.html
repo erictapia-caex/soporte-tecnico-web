@@ -2482,6 +2482,182 @@ var TK=[
  ['Levanta y carga','Levanta por el <b>tubo de levante</b> hasta que los 2 cilindros queden <b>extendidos</b> y las ruedas en el aire. Carga hasta la presión.',{ok:'Referencia: 1.500 kPa (217 psi), IGUAL en los 2 lados.',imgs:[['img/su_nitro_tra.jpg','Las 2 extendidas y a la misma presión']]}],
  ['Cierra y baja','Cierra las válvulas, las T y el cilindro. Saca el equipo, pon las tapas y revisa fugas con jabón. Baja el camión.',{}],
  ['Comprueba la altura','Maneja <b>10 minutos</b> con curvas a los dos lados, pasa a NEUTRO y deja que se pare solo. Mide.',{ok:'Debe dar: 203 ± 13 mm (8,0 ± 0,5 pulg).',nt:'Si no da, extiende otra vez y corrige de a 138 kPa (20 psi). Anota la presión final.',imgs:[['img/su_alt_tra.jpg','Medida BB']]}]
+]},
+{e:'👀',s:'trans',t:'Revisión visual y partículas en el aceite',h:'PRESIÓN',d:'Lo primero, antes de medir presiones (SIS SENR1523)',p:[
+ ['Prepara','Motor <b>apagado</b>, freno de estacionamiento aplicado y palanca en <b>NEUTRO</b>. Ten un <b>imán</b> para separar las partículas.',{}],
+ ['Nivel del aceite','Revisa el nivel en la parte de la transmisión del estanque hidráulico, y si en la mirilla hay <b>aire o agua</b>.',{nt:'Bajo: busca la fuga y rellena antes de probar. Alto: se está pasando aceite del mando de la bomba o del diferencial. Con agua: enfriador de aceite de la transmisión dañado.'}],
+ ['Fugas','Mira tuberías, mangueras, conexiones y el piso debajo del camión.',{nt:'Por donde sale aceite también puede entrar aire, y el aire daña igual que la falta de aceite.'}],
+ ['Filtro de carga','Saca el filtro de carga de la transmisión y ábrelo.',{nt:'Goma: sello o manguera. Acero brillante: falla de la sección de carga de la bomba. El filtro se desvía con unos 250 kPa (35 psi) de diferencia.'}],
+ ['Rejillas imantadas','Están en la caja, abajo al <b>lado derecho</b>. Sácalas y míralas.',{nt:'Goma: sello o manguera. Material negro grueso o hebras delgadas: discos de embrague gastados. Fierro o acero: engranajes rotos. Aluminio: cajas o pistones de la válvula de control gastados.'}],
+ ['Aceite dentro de la caja','Saca los <b>2 tapones</b> de drenaje de la caja y mide todo lo que sale.',{ok:'Debe salir: menos de 76 litros (20 galones).',nt:'Más de 76 litros: rejillas tapadas, falla de la sección de barrido de la bomba, o mucha fuga en un embrague.',av:'El aceite puede quemar. Usa un recipiente grande.'}],
+ ['Si hay partículas','Limpia <b>todo el sistema</b> de la transmisión y cambia las piezas dañadas antes de volver a trabajar.',{}]
+]},
+{e:'🔌',s:'trans',t:'Prueba de los 3 solenoides',h:'PRESIÓN',d:'Con llave puesta y motor apagado (SIS SENR1523)',p:[
+ ['Prepara','Cuñas y freno de estacionamiento. Palanca en <b>NEUTRO</b>. <b>Motor apagado</b>.',{}],
+ ['Desconecta','Desconecta los conectores de los 3 solenoides y <b>márcalos</b>.',{imgs:[['img/tr_sol.jpg','1 ascendentes · 2 descendentes · 3 traba']]}],
+ ['Pon la llave','Gira la llave a conectado, <b>sin arrancar</b>. El conector de <b>cambios descendentes (2)</b> queda con <b>24 V</b>.',{}],
+ ['Prueba cada uno','Toca por un momento con el conector del 2: primero el solenoide de <b>traba (3)</b>, después el de <b>ascendentes (1)</b> y al final el de <b>descendentes (2)</b>.',{ok:'Debe: sentirse u oírse un clic o un zumbido en cada uno.',nt:'Sin clic: solenoide malo, o cable cortado.'}],
+ ['Termina','Quita la llave y conecta cada solenoide a <b>su propio</b> conector.',{av:'Si quedan cruzados, la transmisión no cambia bien.'}]
+]},
+{e:'🛢️',s:'trans',t:'Presión de la bomba de carga (toma L)',h:'PRESIÓN',d:'Se hace antes que las otras presiones (SIS SENR1523)',p:[
+ ['Prepara','Cuñas y freno de estacionamiento. Aceite a temperatura de trabajo. Filtros y rejillas limpios. Bota la presión antes de abrir líneas.',{av:'Nadie delante ni detrás del camión durante la prueba.'}],
+ ['Conecta el manómetro','Manómetro <b>8T-0855</b> con manguera <b>177-7862</b> y 2 acopladores <b>6V-4143</b> en la <b>toma L</b>.',{imgs:[['img/tr_tomal.jpg','Toma L, al lado del solenoide de traba']]}],
+ ['Bajo ralentí','Arranca con el freno de estacionamiento aplicado y la transmisión en <b>NEUTRO</b>.',{ok:'Debe dar: MÍNIMO 2.517 kPa (365 psi), con la traba desactivada.'}],
+ ['Alto ralentí','Sube a <b>alto ralentí</b>, todavía en NEUTRO.',{ok:'Debe dar: MÍNIMO 3.174 kPa (460 psi), con la traba desactivada.'}],
+ ['Si no da','<b>Baja:</b> falla de la sección de carga de la bomba, o válvula de alivio de dos etapas muy baja (agrega espaciadores).<br><b>Alta:</b> saca espaciadores. Ajusta con el valor de <b>bajo ralentí</b>.',{nt:'Revisa antes que el resorte no esté débil ni roto.',imgs:[['img/tr_corte.jpg','Los espaciadores de la carga son los número 2']]}],
+ ['Termina','Para el motor, saca el manómetro y pon la tapa de la toma.',{}]
+]},
+{e:'2️⃣',s:'trans',t:'Válvula de alivio de dos etapas (con la traba activada)',h:'PRESIÓN',d:'La presión baja cuando entra la traba (SIS SENR1523)',p:[
+ ['Antes','La prueba de la <b>bomba de carga</b> tiene que haber salido bien. Cuñas, freno de estacionamiento y aceite caliente.',{}],
+ ['Desconecta los solenoides','Motor apagado. Desconecta y marca los 3: ascendentes, descendentes y traba.',{imgs:[['img/tr_sol.jpg','1 ascendentes · 2 descendentes · 3 traba']]}],
+ ['Conecta el manómetro','El <b>8T-0855</b> en la <b>toma L</b>.',{imgs:[['img/tr_tomal.jpg','Toma L']]}],
+ ['Sin traba','Motor en <b>bajo ralentí</b>, transmisión en <b>NEUTRO</b>.',{ok:'Debe dar: MÍNIMO 2.515 kPa (365 psi).'}],
+ ['Con traba','Conecta el conector de <b>descendentes (2)</b> al solenoide de <b>traba (3)</b>. Lee en bajo ralentí y a <b>1.300 rpm</b>.',{ok:'Debe dar: 2.100 ± 105 kPa (305 ± 15 psi) en las dos.',nt:'Para mantener 1.300 rpm, el SIS desconecta el interruptor de posición del acelerador y usa el control auxiliar.'}],
+ ['Otra vez sin traba','Baja a bajo ralentí y desconecta el solenoide de traba.',{ok:'Debe volver a: MÍNIMO 2.515 kPa (365 psi).',nt:'Si sube lento o se queda abajo: válvula de dos etapas pegada, válvula de la estación D pegada, válvula lanzadera, o solenoide de traba pegado abierto.'}],
+ ['Si con traba no da','Se ajusta en la <b>estación D</b> de la válvula de control de presión, <b>al revés</b> que las otras.<br><b>Baja: SACA calces. Alta: AGREGA calces.</b>',{nt:'5J-2721 (0,13 mm) = 12 kPa · 6J-3993 (0,25 mm) = 25 kPa · 4M-1751 (0,41 mm) = 39 kPa · 5J-1036 (0,79 mm) = 76 kPa.'}],
+ ['Termina','Para el motor, saca el manómetro y conecta cada solenoide a <b>su propio</b> conector.',{}]
+]},
+{e:'🎯',s:'trans',t:'Presión piloto del control (toma M)',h:'PRESIÓN',d:'Va adentro de la caja, con tapa de prueba (SIS SENR1523)',p:[
+ ['Herramientas','Tapa de prueba <b>6V-6064</b> o <b>FT-1775</b>, codo <b>3B-6552</b>, niple <b>3B-7282</b>, niple <b>6V-4142</b>, manguera <b>177-7862</b>, 2 acopladores <b>6V-4143</b> y manómetro <b>8T-0855</b>.',{}],
+ ['Abre','Motor apagado, cuñas y freno de estacionamiento. Desconecta los 3 solenoides. Saca el <b>protector</b> de los solenoides y la <b>tapa grande</b> de la caja.',{av:'Limpia muy bien alrededor antes de abrir: la tierra daña las válvulas.'}],
+ ['Conecta en la toma M','Saca el tapón de la <b>toma M</b>. Pon el codo, los niples y la manguera.',{imgs:[['img/tr_piloto.jpg','Toma M, adentro de la caja']]}],
+ ['Tapa de prueba','Pon la tapa de prueba sobre la caja y afírmala con <b>4 pernos</b>. Cubre lo que quede abierto con plástico.',{av:'Nunca arranques con la caja destapada: el aceite sale a chorros.'}],
+ ['Mide','Motor en <b>bajo ralentí</b>, transmisión en <b>NEUTRO</b>.',{ok:'Debe dar: 1.755 ± 35 kPa (255 ± 5 psi).'}],
+ ['Si no da','<b>Baja:</b> agrega espaciadores en la válvula reductora de prioridad. <b>Alta:</b> saca.',{nt:'Piloto buena, pero todos los embragues en 0: válvula neutralizadora o rejilla del carrete selector. Todos muy bajos: rejilla del carrete selector tapada.',imgs:[['img/tr_corte.jpg','Los espaciadores de la piloto son los número 5']]}],
+ ['Termina','Para el motor, saca el equipo, pon el tapón y las tapas con <b>empaquetaduras nuevas</b>. Conecta cada solenoide a su conector.',{}]
+]},
+{e:'💪',s:'trans',t:'Presión MÁXIMA de los embragues',h:'PRESIÓN',d:'Con analizador desde la cabina, o a mano (SIS SENR1523)',p:[
+ ['Antes','La presión <b>primaria</b> tiene que estar correcta. Aceite caliente, filtros limpios, cuñas y freno de estacionamiento.',{av:'Hazla con el analizador de transmisiones 277-2362 o 9U-7500: los cambios se mandan desde la cabina y nadie trabaja al lado con el motor andando.'}],
+ ['Corta la señal de la traba','Motor apagado. Desconecta el solenoide de traba. Suelta la <b>manguera K</b>: tapón <b>6V-9509</b> en la manguera y tapa <b>6V-9830</b> en el codo.',{nt:'Así se prueba sin sacar los ejes de mando.',imgs:[['img/tr_senal.jpg','Manguera K']]}],
+ ['Conecta 6 manómetros','Pon la tapa de prueba (<b>6V-6064</b> o <b>FT-1775</b>) y conecta un <b>8T-0855</b> en cada toma: <b>A, B, C, E, F y G</b>.',{imgs:[['img/tr_tomas.jpg','Tomas de los 6 embragues']]}],
+ ['Conecta el analizador','Conéctalo a los 3 solenoides, al interruptor de marcha y a tierra. Con la llave puesta y <b>sin arrancar</b>, prueba los solenoides con el botón azul en <b>Auto</b>.',{nt:'Sin analizador, los cambios se hacen con la llave 9U-6635 y la extensión 9S-1721 en el carrete selector.',imgs:[['img/tr_giro.jpg','Cambios a mano']]}],
+ ['Mide en bajo ralentí','Arranca con el freno aplicado y <b>pisa el freno de servicio</b>. Pasa por N1, N2, R y de 1ª a 6ª anotando cada presión.',{imgs:[['img/tr_marchas.jpg','Qué embragues deben tener presión']]}],
+ ['Mide en alto ralentí','Con el freno pisado, sube a alto ralentí en cada posición y anota. Parte por <b>5ª</b> y después las otras.',{av:'Baja SIEMPRE las rpm antes de pasar a una marcha menor.'}],
+ ['Compara','<b>Embrague 1 (B)</b> · bajo 2.760 ± 225 · alto 2.890<br><b>Embrague 3 (C)</b> · alto 2.470<br><b>Embrague 5 (F)</b> · bajo 2.705 · alto 2.792<br><b>Embrague 6 (G)</b> · bajo 2.760 · alto 2.805<br><b>Embragues 1 al 5 con traba, 1.300 rpm</b> · 2.020',{ok:'Todo en kPa, con tolerancia +240 / −100 kPa, salvo la que se indica.',nt:'El SIS no da valor sin traba para los embragues 2 y 4 en el 789C, ni para el 3 en bajo ralentí. El valor con traba necesita la manguera K conectada.'}],
+ ['Si no da','<b>Todos en 0:</b> presión piloto. <b>Todos bajos:</b> bomba de carga, filtro tapado o válvula de dos etapas. <b>Uno en 0:</b> pistón selector o válvula pegada, o falta un tapón. <b>Uno bueno en alto y malo en bajo:</b> sellos de ese embrague. <b>Uno que no baja rápido:</b> orificio tapado.',{nt:'La presión máxima NO se ajusta. Se corrige la primaria o se cambian resortes y piezas.'}],
+ ['Termina','Deja en <b>NEUTRO</b>, para el motor, saca el equipo, conecta la <b>manguera K</b> y los solenoides, y pon las tapas con empaquetaduras nuevas.',{}]
+]},
+{e:'🔧',s:'trans',t:'Presión PRIMARIA de los embragues y ajuste',h:'PRESIÓN',d:'Es la que se ajusta con calces (SIS SENR1523)',p:[
+ ['Saca los ejes de mando','Motor apagado, cuñas y freno de estacionamiento. <b>Saca los ejes de mando</b> o desconecta el eje cardán del camión.',{av:'OBLIGATORIO: si no lo haces, se dañan los embragues de la transmisión.'}],
+ ['Saca los 6 tapones','Saca la tapa de la caja y quita los <b>6 tapones del pistón de carga (33)</b>. Guárdalos contados.',{imgs:[['img/tr_estacion.jpg','El tapón 33 y los calces 32']]}],
+ ['Conecta los manómetros','Pon la tapa de prueba con 4 pernos. Conecta manómetros <b>8T-0854</b> (0 a 1.000 kPa) en las tomas <b>A, B, C, E, F y G</b>.',{av:'Ese manómetro llega solo a 1.000 kPa. Si dejaste un tapón 33 puesto, la presión pasa de 2.000 kPa y lo rompe.',imgs:[['img/tr_tomas.jpg','Tomas de los 6 embragues']]}],
+ ['Mide en todas las marchas','Motor en <b>bajo ralentí</b>. Anota en N1, N2, R y de 1ª a 6ª.',{nt:'Se puede cambiar con el analizador desde la cabina, o a mano con la llave 9U-6635 y la extensión 9S-1721.',imgs:[['img/tr_marchas.jpg','Qué embragues deben tener presión'],['img/tr_giro.jpg','Cambios a mano']]}],
+ ['Compara','<b>A · embrague 2</b> · 525 kPa (76 psi)<br><b>B · embrague 1</b> · 475 kPa (69 psi)<br><b>C · embrague 3</b> · 480 kPa (70 psi)<br><b>E · embrague 4</b> · 425 kPa (62 psi)<br><b>F · embrague 5</b> · 450 kPa (65 psi)<br><b>G · embrague 6</b> · 425 kPa (62 psi)',{ok:'Tolerancia en todas: +50 / −35 kPa (+7 / −5 psi).'}],
+ ['Ajusta con calces','<b>Baja:</b> agrega calces (32) en esa estación. <b>Alta:</b> saca calces.',{nt:'Cambio aproximado por calce: 5J-2721 (0,13 mm) = 17 a 20 kPa · 6J-3993 (0,25 mm) = 33 a 41 kPa · 4M-1751 (0,41 mm) = 53 a 65 kPa · 5J-1036 (0,80 mm) = 103 a 125 kPa.'}],
+ ['Otras fallas','<b>Uno en 0:</b> falta el tapón del pistón selector, o pistón o válvula pegada. <b>Todos en 0:</b> presión piloto. <b>Todos bajos:</b> bomba de carga. <b>Un embrague de más con presión:</b> orificio tapado o pistón pegado.',{}],
+ ['Termina','Para el motor en <b>NEUTRAL-1</b>. Pon los <b>6 tapones (33)</b>, las tapas, los solenoides y los ejes de mando. Después mide la <b>presión máxima</b>.',{}]
+]},
+{e:'🔄',s:'trans',t:'Embragues que patinan (prueba a 1.300 rpm)',h:'PRESIÓN',d:'Muestra qué embrague patina o si la traba está pegada (SIS SENR1523)',p:[
+ ['Seguridad','Terreno plano, cuñas, freno de servicio y de estacionamiento aplicados. Nadie delante, detrás ni debajo del camión.',{av:'El camión puede empezar a avanzar. Usa el analizador para cambiar desde la cabina, y mira el eje desde lejos, sin acercarte.'}],
+ ['Desconecta los solenoides','Motor apagado. Desconecta los 3: ascendentes, descendentes y traba.',{imgs:[['img/tr_sol.jpg','1 ascendentes · 2 descendentes · 3 traba']]}],
+ ['Prueba cada marcha','Pon la marcha en <b>bajo ralentí</b>. Sube <b>despacio</b> hasta unas <b>1.300 rpm</b>, o hasta que el camión quiera avanzar. Baja a ralentí y pasa a la siguiente.',{ok:'Debe: verse girar lento el eje cardán, menos de una vuelta, en todas las marchas menos en NEUTRO.',av:'Vigila en el VIMS la temperatura del aceite del convertidor. Si sube mucho, pon NEUTRO a 1.500 rpm hasta que baje.'}],
+ ['Encuentra el embrague','El que patina es el que se repite en las marchas malas y no está en las buenas.',{imgs:[['img/tr_marchas.jpg','Embragues de cada marcha']]}],
+ ['Otras fallas','<b>El motor se para al poner marcha:</b> traba pegada. <b>Avanza antes de 1.300 rpm:</b> frenos. <b>No se queda en la marcha:</b> fuga por un solenoide; si sube sola, el de ascendentes; si baja sola, el de descendentes.',{nt:'El SIS también dice que si el eje no gira en NEUTRO puede ser el convertidor dañado: revisa partículas en su filtro.'}],
+ ['Termina','Deja en NEUTRO, para el motor y conecta cada solenoide a <b>su propio</b> conector.',{}]
+]},
+{e:'💧',s:'trans',t:'Presión de lubricación (toma N)',h:'PRESIÓN',d:'En la cara de adelante de la caja de transferencia (SIS SENR1523)',p:[
+ ['Prepara','Cuñas y freno de estacionamiento. Aceite a temperatura de trabajo, filtros y rejillas limpios.',{av:'La toma está cerca del eje de entrada, que gira. Conecta con el motor apagado y deja la manguera bien lejos del eje.'}],
+ ['Conecta el manómetro','Manómetro <b>8T-0853</b> (0 a 400 kPa) con manguera 177-7862 y 2 acopladores 6V-4143 en la <b>toma N</b>.',{nt:'En esa cara hay 2 tomas, una sobre la otra, y la foto del SIS no deja ver cuál es la N. La correcta da el valor de abajo: mide primero con un manómetro de más rango.',imgs:[['img/tr_lub.jpg','Toma N, bajo el eje de entrada']]}],
+ ['Mide','Transmisión en <b>NEUTRO</b>. Primero en bajo ralentí y después en alto.',{ok:'Bajo ralentí: mínimo 4 kPa (0,6 psi). Alto ralentí: 140 a 205 kPa (20 a 30 psi).'}],
+ ['Si está baja','Con la presión de carga buena: válvula de alivio de lubricación <b>abierta</b>, muchas fugas en el circuito, o falla de la sección de lubricación de la bomba.',{imgs:[['img/tr_alub.jpg','Válvula de alivio de lubricación, adentro de la caja']]}],
+ ['Si el aceite se calienta','Mucho aceite en la caja, enfriador tapado, rejilla imantada tapada o falla de la sección de barrido de la bomba.',{}],
+ ['Termina','Para el motor, saca el manómetro y pon la tapa.',{}]
+]},
+{e:'🔒',s:'trans',t:'Embrague de traba: señal y presión MÁXIMA',h:'PRESIÓN',d:'La piloto y la primaria están en Presiones del convertidor (SIS SENR1523)',p:[
+ ['Prepara','Motor apagado, cuñas y freno de estacionamiento. Palanca en <b>NEUTRO</b>. Desconecta los 3 solenoides.',{imgs:[['img/tr_sol.jpg','1 ascendentes · 2 descendentes · 3 traba']]}],
+ ['Señal: conecta','Suelta la <b>manguera de señal (1)</b>. Pon la T <b>7X-0871</b> con el sello 6V-8398, vuelve a conectar la manguera a un lado y el manómetro <b>8T-0855</b> al otro.',{imgs:[['img/tr_snl.jpg','Manguera de señal, en el grupo de traba']]}],
+ ['Señal: mide','<b>Bajo ralentí</b>, traba desactivada. Después conecta el conector de <b>descendentes (2)</b> al solenoide de <b>traba (3)</b> y sube a <b>1.300 rpm</b>.',{ok:'Desactivada: 0 kPa. Activada: cerca de 1.725 kPa (250 psi).',nt:'Si no llega a 0 o no sube: solenoide de traba malo, o presión de la bomba de carga baja.'}],
+ ['Máxima: conecta','Motor apagado. Manómetro <b>8T-0855</b> en la toma <b>"LU"</b>. El tapón del pistón de carga tiene que estar <b>puesto</b>.',{imgs:[['img/tr_lu.jpg','Toma LU']]}],
+ ['Máxima: mide','Igual que la señal: primero desactivada en bajo ralentí, después activada a <b>1.300 rpm</b>.',{ok:'Desactivada: 0 kPa. Activada: 2.140 ± 70 kPa (310 ± 10 psi).'}],
+ ['Si no da','<b>Baja:</b> falta el tapón del pistón de carga, orificio tapado, pistones pegados, resortes malos o primaria mal ajustada.<br><b>No vuelve a 0:</b> pistón selector pegado, resorte roto o solenoide malo.<br><b>0 con la traba activada:</b> falta presión piloto.',{}],
+ ['Termina','Para el motor, saca la T y el manómetro, y conecta cada solenoide a <b>su propio</b> conector.',{}]
+]},
+{e:'💦',s:'trans',t:'Fuga del embrague de traba',h:'PRESIÓN',d:'Muestra si los sellos del embrague están malos (SIS SENR1523)',p:[
+ ['Prepara','Cuñas, freno de estacionamiento, motor apagado y presión botada. Recipiente medidor de más de 5 litros.',{av:'El aceite sale caliente. Afirma bien la manguera y ponte lentes y guantes.'}],
+ ['Conecta la manguera','Saca la conexión de la toma <b>"LU"</b> y conecta una manguera hacia el recipiente.',{imgs:[['img/tr_fuga.jpg','Toma LU a un recipiente']]}],
+ ['Mide 1 minuto','Motor en <b>bajo ralentí</b>, transmisión en <b>NEUTRO</b>. Mide lo que sale en 1 minuto y apaga.',{ok:'Debe salir: máximo 3,8 litros por minuto (1 galón).',nt:'Más que eso: sellos malos en el embrague de traba.'}],
+ ['Termina','Pon la conexión de la toma, rellena el aceite que salió y revisa fugas.',{}]
+]},
+{e:'🛢️',s:'motor',t:'Presión de aceite del motor',h:'PRESIÓN',d:'Medir en el conducto de aceite del bloque (SIS RENR1304)',p:[
+ ['Seguridad','Camión en piso plano, <b>motor parado</b>, freno puesto y cuñas. Bota la presión de los sistemas.',{av:'El motor quema y tiene partes que giran: manguera y manos lejos.'}],
+ ['Herramientas','Grupo de presión del motor <b>1U-5470</b>. Usa su manómetro <b>8T-0846</b> (0 a 1.000 kPa).',{nt:'También se puede leer con el Cat ET, para comparar.'}],
+ ['Nivel de aceite','Revisa el nivel antes de medir. El SIS pide aceite <b>SAE 10W30</b> o <b>SAE 15W40</b> para esta prueba.',{}],
+ ['Conecta','Saca el <b>tapón (1)</b> del conducto de aceite, bajo las tapas de inspección. Pon el manómetro ahí.',{nt:'Hay a los dos lados del bloque: mide los dos.',imgs:[['img/mo_aceite.jpg','Tapón 1, costado del bloque']]}],
+ ['Mide','Arranca y espera la <b>temperatura de operación</b>. Lee en <b>rpm nominales</b> y en <b>baja en vacío</b>.',{ok:'Debe dar: 280 a 600 kPa (40 a 87 psi) en rpm nominales. Mínimo 140 kPa (20 psi) en baja en vacío.',nt:'El aceite no debe pasar de 115 °C (239 °F).'}],
+ ['Compara','Compara con el tablero y con el <b>Cat ET</b>. Si marcan distinto, el malo puede ser el <b>sensor</b> o el indicador.',{nt:'Un cambio de golpe de 70 kPa (10 psi), para arriba o para abajo, ya es aviso de un problema.'}],
+ ['Si está baja','Revisa en este orden: <b>nivel</b>, <b>filtros</b> y su válvula de derivación, <b>rejilla y bomba</b> de aceite, <b>enfriador</b>, <b>combustible en el aceite</b> y desgaste de <b>cojinetes</b>.',{av:'Con presión baja NO sigas usando el motor: se funde.'}]
+]},
+{e:'⛽',s:'motor',t:'Presión de combustible',h:'PRESIÓN',d:'Medir en el múltiple de combustible (SIS RENR2211)',p:[
+ ['Seguridad','<b>Motor parado</b> y frío. Nada de fuego ni chispas cerca. Ten un recipiente y trapos.',{av:'Combustible sobre algo caliente se prende.'}],
+ ['Herramientas','Grupo de presión del motor <b>1U-5470</b>, manómetro <b>8T-0846</b> (0 a 1.000 kPa) y una <b>T</b> para la tubería.',{nt:'También se puede leer con el Cat ET.'}],
+ ['Pon la T','Suelta <b>una tubería (6)</b> donde sale del <b>múltiple (7)</b>. Pon la <b>T</b> entre las dos y conecta el manómetro.',{imgs:[['img/mo_comb.jpg','T entre el múltiple y la tubería']]}],
+ ['Ceba y mide','Ceba el sistema para sacar el aire. Arranca, revisa que no haya fugas y lee.',{ok:'Debe dar: 415 a 450 kPa (60 a 65 psi).'}],
+ ['Si está baja','Primero cambia los <b>filtros de combustible</b>. Si sigue baja, revisa la <b>bomba de transferencia</b>, su <b>acoplamiento</b> y la <b>válvula reguladora</b>, al final del múltiple de retorno.',{nt:'Mira también si hay tuberías aplastadas o entrada de aire en la succión.'}],
+ ['Termina','Para el motor, saca la T, conecta la tubería y ceba otra vez. Arranca y revisa fugas.',{}]
+]},
+{e:'🌬️',s:'motor',t:'Presión de refuerzo (admisión)',h:'PRESIÓN',d:'Cuando falta fuerza o sale el E093 (SIS RENR1304 y RENR5622)',p:[
+ ['Cuándo se hace','Falta de fuerza, temperatura de <b>escape alta</b> o código <b>E093</b> (refuerzo por debajo de lo normal).',{}],
+ ['Mira el recorrido','Revisa que no haya nada <b>tapado</b>, <b>roto</b> ni <b>suelto</b>, desde los filtros hasta la salida del escape.',{imgs:[['img/mo_aire.jpg','Por dónde pasa el aire']]}],
+ ['Conecta el Cat ET','Revisa <b>códigos</b> y si hay una <b>reducción de potencia activa</b>. Si la hay, arregla eso primero.',{}],
+ ['Mide con carga','Con el ET, lee la presión en el <b>múltiple de admisión</b> durante una <b>prueba de carga</b>.',{ok:'Compara con el valor del TMI para tu motor. El SIS no trae el número en esta página.',nt:'Con más altura o aire más caliente la presión sale más baja. El TMI usa 25 °C y 96 kPa de presión de aire.'}],
+ ['Si está baja','Sigue con: <b>combustible</b> (presión y filtros), <b>solenoides de los inyectores</b> y corte de cilindros con el ET, y que la <b>válvula de descarga</b> de los gases de escape cierre bien.',{}]
+]},
+{e:'🎯',s:'motor',t:'Pistón 1 arriba (PMS)',h:'PRESIÓN',d:'Se hace antes de válvulas e inyectores (SIS RENR1304)',p:[
+ ['Seguridad','Motor <b>parado</b> y <b>corte de batería</b> desconectado con su bloqueo.',{av:'Nadie debe poder arrancar el motor: estás con la mano en el volante.'}],
+ ['Ubica los cilindros','El <b>1</b> es el de adelante a la <b>derecha</b>. El <b>2</b>, adelante a la izquierda.',{imgs:[['img/mo_cil.jpg','Motor visto desde arriba']]}],
+ ['Abre la caja del volante','Saca la <b>tapa (1)</b> y el <b>tapón (3)</b>, lado derecho adelante de la caja del volante. Pon la herramienta <b>9S-9082</b> con llave de trinquete de 1/2".',{imgs:[['img/mo_volante.jpg','Herramienta de giro y perno']]}],
+ ['Gira y pon el perno','Con el <b>perno de sincronización (2)</b> en su agujero, gira el volante en el <b>sentido normal</b> hasta que el perno se atornille en el volante.',{nt:'¿Te pasaste? Vuelve unos 30 grados atrás y acércate otra vez en el sentido normal. Así se quita el juego de los engranajes.'}],
+ ['¿Compresión o escape?','Saca la tapa de válvulas del <b>cilindro 1</b> y mueve los balancines de válvula con la mano.',{ok:'Se mueven: está en COMPRESIÓN. No se mueven: está en ESCAPE.'}],
+ ['Para la otra carrera','<b>Saca el perno</b>, gira el volante <b>360 grados</b> en el sentido normal y ponlo otra vez.',{}],
+ ['Al terminar','Saca el perno del volante, guárdalo en su lugar y pon el tapón y la tapa.',{av:'Si arrancas con el perno puesto, rompes el motor.'}]
+]},
+{e:'🔧',s:'motor',t:'Juego de válvulas',h:'PRESIÓN',d:'Revisar y ajustar, cada 4.000 horas (SIS RENR1304 y M0185429)',p:[
+ ['Cuándo','A las <b>250 horas</b> de un motor nuevo, reparado o con culata reparada. Después, cada <b>4.000 horas</b>.',{}],
+ ['Seguridad','Motor <b>parado</b> por lo menos <b>20 minutos</b> y <b>corte de batería</b> desconectado con su bloqueo.',{av:'El ECM manda alto voltaje a los inyectores: no toques sus terminales con energía.'}],
+ ['Herramientas','Calibre de láminas <b>570-4815</b>. Para ajustar con reloj: grupo <b>147-5482</b>, llave <b>147-2060</b> y llave dinamométrica <b>147-2059</b>.',{}],
+ ['Reconoce los balancines','Mirando desde <b>afuera</b> del motor: <b>escape a la izquierda</b>, <b>inyector al medio</b>, <b>admisión a la derecha</b>.',{av:'Compruébalo en cada culata: el puente de las válvulas de escape viene marcado EX. Si los cambias, dañas el motor.',imgs:[['img/mo_bal.jpg','Balancines desde afuera']]}],
+ ['Cilindro 1 en COMPRESIÓN','Pon el <b>pistón 1 arriba</b> (ver esa prueba). Revisa:<br>• Admisión: <b>1-2-5-7-8-12-13-14</b><br>• Escape: <b>1-2-3-4-5-6-8-9</b>',{imgs:[['img/mo_comp.jpg','Con color: se revisa ahora']]}],
+ ['Mide','Golpea suave cada balancín arriba del tornillo con un martillo blando. Mete la lámina entre el <b>balancín</b> y el <b>puente</b>.',{ok:'Admisión: 0,50 ± 0,08 mm (0,020 pulg). Escape: 1,00 ± 0,08 mm (0,040 pulg).',nt:'Si está dentro de la medida, no lo muevas.',imgs:[['img/mo_laina.jpg','Dónde va la lámina']]}],
+ ['Ajusta si hace falta','Suelta la <b>contratuerca</b> y gira el <b>tornillo</b> hasta la medida justa. Aprieta la contratuerca al valor de <b>TORQUES</b> y <b>mide otra vez</b>.',{ok:'Dejar en: admisión 0,50 mm · escape 1,00 mm.',imgs:[['img/mo_ajuste.jpg','Tornillos y contratuercas']]}],
+ ['Cilindro 1 en ESCAPE','Saca el perno, gira <b>360 grados</b> y pon el perno. Revisa:<br>• Admisión: <b>3-4-6-9-10-11-15-16</b><br>• Escape: <b>7-10-11-12-13-14-15-16</b>',{imgs:[['img/mo_esc.jpg','Con color: se revisa ahora']]}],
+ ['Puente de válvulas','Tu motor (grupo <b>224-9869</b>) trae puente <b>sin tornillo</b>: no se ajusta.',{nt:'Si en una culata ves un tornillo con tuerca en el puente, es del tipo antiguo y se ajusta antes que las válvulas.'}],
+ ['Termina','<b>Saca el perno</b> del volante. Pon las tapas de válvulas, conecta la batería, arranca y revisa ruidos y fugas.',{av:'Cuenta las herramientas y láminas antes de cerrar.'}]
+]},
+{e:'💉',s:'motor',t:'Ajuste de los inyectores',h:'PRESIÓN',d:'Altura 64,34 mm con la herramienta de sincronización (SIS RENR1304)',p:[
+ ['Seguridad','Motor <b>parado</b>, <b>corte de batería</b> desconectado con su bloqueo y <b>solenoides de los inyectores desconectados</b>.',{av:'El ECM manda alto voltaje a los inyectores.'}],
+ ['Herramientas','Indicador digital <b>592-9032</b>, dispositivo magnético <b>443-4177</b>, punta <b>8S-3675</b> y calibre <b>9U-5138</b>.',{nt:'Con reloj normal: grupo 9U-5132 e indicador 6V-3075.'}],
+ ['Pon la herramienta en cero','Párala en el <b>calibre 9U-5138</b>, en el escalón <b>64,34 mm</b>. Apriétale el tornillo de nailon y fija el <b>cero</b>.',{nt:'El calibre tiene 2 escalones: lee cuál dice 64.34. Todo limpio y seco.',imgs:[['img/mo_cal.jpg','Cero sobre el calibre']]}],
+ ['Cilindro 1 en COMPRESIÓN','Pon el <b>pistón 1 arriba</b>. Revisa los inyectores <b>3-4-5-6-9-10-15-16</b>.',{imgs:[['img/mo_comp.jpg','Los verdes se revisan ahora']]}],
+ ['Mide','Pon la base magnética sobre el <b>seguidor (1)</b> y la varilla sobre el <b>resalto (2)</b>. Limpia los dos antes.',{ok:'Debe marcar: 0,00 ± 0,20 mm (0,000 ± 0,008 pulg).',imgs:[['img/mo_iny.jpg','Herramienta en el inyector']]}],
+ ['Ajusta si hace falta','Suelta la <b>tuerca</b> del tornillo del inyector y gira hasta que marque <b>0,00</b>. Aprieta la tuerca al valor de <b>TORQUES</b> y <b>mide otra vez</b>.',{imgs:[['img/mo_ajuste.jpg','Tornillo del inyector, al medio']]}],
+ ['Cilindro 1 en ESCAPE','Saca el perno, gira <b>360 grados</b> y pon el perno. Revisa los inyectores <b>1-2-7-8-11-12-13-14</b>.',{nt:'El 5 y el 11 cambiaron de lugar en la lista nueva del SIS (SEPD1547). En manuales antiguos salen al revés.',imgs:[['img/mo_esc.jpg','Los verdes se revisan ahora']]}],
+ ['Termina','Pon la herramienta en el calibre: debe volver a <b>cero</b>. <b>Saca el perno</b> del volante, conecta los solenoides y pon las tapas.',{nt:'Si no volvió a cero, la herramienta se movió: revisa todo de nuevo.'}]
+]},
+{e:'💨',s:'motor',t:'Cilindro que sopla al cárter',h:'PRESIÓN',d:'Encontrar qué cilindro tiene anillos o camisa malos (SIS REHS7857)',p:[
+ ['Cuándo se hace','Mucho humo por los respiraderos, presión de <b>cárter alta</b> o filtro de aceite que se <b>tapa seguido</b>.',{nt:'Con el refrigerante sobre 77 °C, el filtro de aceite marca de diferencia 14 a 28 kPa (2 a 4 psi). Si pasa de 34 kPa (5 psi), sospecha soplado.'}],
+ ['Herramientas','Manómetro digital de <b>pulgadas de agua</b> (resolución 0,01), tapones para los respiraderos, abrazaderas, unos <b>5 metros</b> de manguera de 1/8" y <b>Cat ET</b>.',{}],
+ ['Tapa los respiraderos','Con el motor parado: <b>1 tapón con agujero de 1/2"</b>, <b>1 tapón con la conexión</b> de la manguera y los demás <b>ciegos</b>.',{av:'Nunca dejes todos ciegos: el agujero es la única salida de los gases.',imgs:[['img/mo_resp.jpg','Los 3 tipos de tapón']]}],
+ ['Lleva la manguera a la cabina','Conecta el manómetro y el <b>Cat ET</b>. Que no haya otra fuga de gases del cárter.',{}],
+ ['Calienta con poca carga','Refrigerante a <b>77 °C (170 °F)</b> o más. El SIS usa baja en vacío, frenos puestos, cuñas y <b>primera</b>.',{av:'El camión está en marcha: cuñas en las ruedas, nadie adelante ni atrás y un operador en el asiento.'}],
+ ['Mira la presión de partida','Espera que se quede quieta.',{ok:'Debe haber: 4 a 10 pulgadas de agua.',nt:'Si no, cambia el agujero: más chico sube la presión, más grande la baja. No lo cambies durante la prueba.'}],
+ ['Corta cilindro por cilindro','Anota la presión. Corta <b>un</b> cilindro con el ET, espera y anota. Dale energía otra vez y anota. Repite en los <b>16</b>.',{nt:'Al volver la energía debe quedar casi igual que antes. Si no, repite ese cilindro.'}],
+ ['Lee el resultado','Resta: <b>antes</b> menos <b>cortado</b>. El que <b>baja mucho más</b> que los otros es el que sopla.',{ok:'Ejemplo del SIS: bajó 0,80 y 1,00 = malos. Bajó 0,10 o subió = buenos.',imgs:[['img/mo_sopla.jpg','Ejemplo del SIS']]}],
+ ['Termina','Para el motor y <b>saca todos los tapones</b> de los respiraderos.',{av:'Con un respiradero tapado el motor bota el aceite por los sellos.'}]
+]},
+{e:'💧',s:'motor',t:'Tapa y fugas del refrigerante',h:'PRESIÓN',d:'Con la bomba de presurización 9S-8140 (SIS RENR2211 y RENR1304)',p:[
+ ['Seguridad','Motor <b>frío</b>. Afloja la tapa <b>despacio</b> para botar la presión y después sácala.',{av:'Nunca abras la tapa con el motor caliente: el vapor y el agua queman.'}],
+ ['Mira primero','Nivel y color del refrigerante, mangueras blandas o partidas, abrazaderas, aletas dobladas o tapadas del radiador.',{}],
+ ['Prueba la tapa','Límpiala y mira los sellos. Ponla en la <b>bomba 9S-8140</b> con el adaptador <b>2P-2329</b> y sube la presión hasta que abra.',{ok:'Debe abrir a no más de 7 kPa (1 psi) de la presión estampada en la tapa.',nt:'Si no aguanta o abre en otro valor, cambia la tapa. El radiador tiene 2: prueba las dos.',imgs:[['img/mo_tapa.jpg','Tapa en la bomba']]}],
+ ['Prueba el sistema','Con el nivel lleno, pon la <b>bomba</b> en el tubo de llenado. Sube a <b>20 kPa (3 psi) más</b> que lo que dice la tapa.',{ok:'Debe aguantar 5 minutos sin bajar.',imgs:[['img/mo_fugas.jpg','Bomba en el tubo de llenado']]}],
+ ['Busca la fuga','Si baja, mira el <b>radiador</b>, las <b>uniones</b>, las <b>mangueras</b> y la bomba de agua.',{nt:'Si baja y no ves agua afuera, revisa el aceite: puede estar entrando refrigerante.'}],
+ ['Termina','Bota la presión con la <b>válvula de alivio</b> de la bomba, sácala y pon la tapa.',{}]
+]},
+{e:'🌡️',s:'motor',t:'Termostato del agua',h:'PRESIÓN',d:'Probarlo afuera del motor en agua caliente (SIS RENR1304 y RENR1303)',p:[
+ ['Cuándo se hace','El motor se <b>calienta de más</b> o <b>no toma temperatura</b>.',{}],
+ ['Saca los termostatos','Motor <b>frío</b> y sin presión. Baja el nivel del refrigerante y sácalos de la caja.',{av:'Con el motor caliente el agua sale a presión y quema.'}],
+ ['Calienta el agua','Calienta agua a <b>92 °C (197 °F)</b> y revuélvela para que quede pareja. Mide con termómetro.',{}],
+ ['Mete el termostato','Cuélgalo <b>bajo el agua</b>, sin tocar el <b>fondo</b> ni los <b>lados</b>. Déjalo <b>10 minutos</b> a esa temperatura.',{imgs:[['img/mo_termo.jpg','Colgado en el agua']]}],
+ ['Mide al tiro','Sácalo y mide de inmediato cuánto abrió.',{ok:'Debe abrir como mínimo: 10,4 mm (0,41 pulg).',nt:'Si abre menos, cámbialo. Prueba todos los que lleva el motor.'}]
 ]}
 ];
 var cur=null,i=0;
