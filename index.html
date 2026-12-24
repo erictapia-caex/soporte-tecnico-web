@@ -2821,6 +2821,121 @@ var TK=[
  ['Calienta el agua','Calienta agua a <b>92 °C (197 °F)</b> y revuélvela para que quede pareja. Mide con termómetro.',{}],
  ['Mete el termostato','Cuélgalo <b>bajo el agua</b>, sin tocar el <b>fondo</b> ni los <b>lados</b>. Déjalo <b>10 minutos</b> a esa temperatura.',{imgs:[['img/mo_termo.jpg','Colgado en el agua']]}],
  ['Mide al tiro','Sácalo y mide de inmediato cuánto abrió.',{ok:'Debe abrir como mínimo: 10,4 mm (0,41 pulg).',nt:'Si abre menos, cámbialo. Prueba todos los que lleva el motor.'}]
+]},
+{e:'🎯',t:'Calibrar los sensores de presión del motor',h:'ET',d:'Aceite, cárter, refuerzo, entrada de turbos y atmosférica (SENR1128)',p:[
+ ['¿Cuándo se hace?','Cuando sale un código del motor con <b>FMI 13</b> (falta calibrar) en un sensor de presión: <b>036-0100</b>, <b>036-0101</b>, <b>036-0273</b>, <b>036-0274</b>, <b>036-0275</b>, <b>036-0276</b> o <b>036-0542</b>. También después de cambiar uno de esos sensores.',{nt:'El ECM también lo intenta solo cada vez que se da la llave, si el motor lleva al menos 10 segundos detenido. Si das arranque antes de 10 segundos, no alcanza a calibrar.'}],
+ ['Conecta el ET','Motor <b>detenido</b> y llave en <b>OFF</b>. Conecta el comunicador al conector de servicio <b>J42</b> de la cabina y el USB al notebook. Pon la llave en <b>ON</b>, sin arrancar.',{}],
+ ['Abre el ECM del motor','Haz <b>doble clic</b> en <b>Cat ET</b>, haz clic en el <b>ECM del motor</b> y aprieta <b>OK</b>.',{}],
+ ['Revisa los códigos','En el menú aprieta <b>Diagnostics</b> → <b>Diagnostic Codes</b> → <b>Active Diagnostic Codes</b>.',{ok:'Debe dar: ningún sensor de presión con FMI 03 o 04.',av:'Con un FMI 03 o 04 activo la calibración no resulta. Arregla primero ese sensor o su cable.'}],
+ ['Abre la calibración','En el menú aprieta <b>Service (Servicio)</b> → <b>Calibrations (Calibraciones)</b> → <b>Pressure Sensor Calibration (Calibración de sensor de presión)</b>.',{nt:'El ECM calibra solo al entrar a esta pantalla. No arranques el motor.'}],
+ ['Espera el resultado','Espera el mensaje del ET.',{ok:'Debe dar: calibración completada.',nt:'Si resultó, corta y da la llave y revisa que no queden códigos activos. Si falló, sigue con el paso siguiente.'}],
+ ['Si falló: compara las lecturas','Con el motor detenido, abre la pantalla de estado del ET y compara cada presión con la <b>atmosférica</b>:<br>• Cárter: hasta <b>8 kPa</b> de diferencia<br>• Entrada de turbos: hasta <b>8 kPa</b><br>• Salida del turbo (refuerzo): hasta <b>15 kPa</b><br>• Aceite del motor: hasta <b>27 kPa</b>',{ok:'Debe dar: todas dentro de esa diferencia y la atmosférica sin moverse.',nt:'El sensor que se sale es el malo, o su cable.'}],
+ ['Corrige y repite','Revisa que el sensor instalado sea el correcto y que su conector y su cable no tengan daño ni corrosión. Repara o cambia, y repite desde "Abre la calibración".',{}]
+]},
+{e:'🛑',t:'Probar el retardador automático (ARC)',h:'ET',d:'El ET sube y baja solo la presión del freno (SENR1503)',p:[
+ ['¿Para qué sirve?','Comprueba que las válvulas de suministro y de control del ARC trabajan. El SIS la llama "Retardador automático - Calibrar", pero es una <b>prueba</b>: no cambia ningún ajuste.',{}],
+ ['Prueba primero el manual','Antes de empezar, confirma que el retardador <b>manual</b> (la palanca) funciona bien.',{nt:'Si la palanca tampoco frena, la falla no es solo del ARC.'}],
+ ['Deja el camión seguro','Camión detenido en piso plano, <b>acuñado</b> y con el <b>freno de estacionamiento puesto</b>.',{av:'Durante la prueba los frenos se aplican y se sueltan solos. Nadie debe estar cerca de las ruedas.'}],
+ ['Conecta el ET','Conecta el comunicador al conector de servicio de la cabina y el USB al notebook. Llave en <b>ON</b>. Abre <b>Cat ET</b>, haz clic en el <b>ECM del freno</b> y aprieta <b>OK</b>.',{}],
+ ['Abre la prueba','En el menú aprieta <b>Service (Servicio)</b> → <b>Auto Retarder Test</b>.',{}],
+ ['Cumple las condiciones','La columna <b>Actual Value</b> debe quedar igual que <b>Required Condition</b>:<br>• Engine Speed (motor): <b>0</b><br>• Parking Brake (freno de estacionamiento): <b>Engaged</b> (puesto)<br>• Acceleration Pedal (acelerador): <b>Released</b> (suelto)<br>• Auto Retarder (interruptor del ARC): <b>On</b>',{}],
+ ['Inicia','Aprieta <b>Start</b> y mira abajo <b>ARC Control Solenoid</b> (en %) y <b>ARC Pressure Switch Status</b>.',{}],
+ ['Mira la presión','La presión del freno sube de a poco hasta el máximo, después baja hasta cero, y el ciclo se repite.',{ok:'Debe dar: sube y baja en forma pareja, sin quedarse pegada.',nt:'Si el ET encuentra una falla, la prueba se corta sola: revisa los códigos activos del ECM del freno.'}],
+ ['Termina','Aprieta <b>Stop</b>. Revisa que no queden códigos activos.',{nt:'En el 789-C el ARC es hidráulico: su válvula va en el larguero izquierdo del bastidor, cerca del diferencial.'}]
+]},
+{e:'🎚️',t:'Ajustar la velocidad del retardador automático (ARC)',h:'ET',d:'De fábrica 1.900 rpm; se puede entre 1.850 y 1.950 (SENR1503)',p:[
+ ['¿Cuándo se hace?','Cuando el ARC sostiene el motor en unas rpm distintas a las que se quieren en la bajada, o después de cambiar el ECM del freno.',{nt:'De fábrica mantiene el motor en 1.900 rpm. Es normal que varíe ± 50 rpm al empezar a actuar.'}],
+ ['Deja las condiciones','Camión detenido y con el freno de estacionamiento puesto. Motor a <b>menos de 1.450 rpm</b>.',{nt:'Los controles más antiguos piden menos de 1.000 rpm y el interruptor del ARC en OFF.'}],
+ ['Conecta el ET','Conecta el comunicador y el USB. Abre <b>Cat ET</b>, haz clic en el <b>ECM del freno</b> y aprieta <b>OK</b>.',{}],
+ ['Abre la configuración','En el menú aprieta <b>Service (Servicio)</b> → <b>Configuration (Configuración)</b>. Busca la fila de la velocidad de control del retardador automático.',{nt:'El SIS no indica el nombre exacto de esa fila en el ET.'}],
+ ['Anota el valor actual','Escribe en tu informe las rpm que tiene ahora, por si hay que volver atrás.',{}],
+ ['Cambia el valor','Haz <b>doble clic</b> en la fila, escribe el valor nuevo y aprieta <b>OK</b>.',{ok:'Debe quedar: entre 1.850 y 1.950 rpm.'}],
+ ['Compruébalo','Revisa que el valor quedó grabado. Después, en una bajada autorizada, con el ARC en ON y el acelerador suelto, mira las rpm.',{ok:'Debe dar: el motor se estabiliza en el valor que pusiste, ± 50 rpm.',av:'La prueba en bajada la hace un operador autorizado, siguiendo las reglas de la faena.'}]
+]},
+{e:'🛞',t:'Probar el control de tracción (TCS)',h:'ET',d:'Freno izquierdo y derecho, con el interruptor de prueba (SENR1503)',p:[
+ ['¿Para qué sirve?','Comprueba que el TCS frena cada rueda trasera por separado. Se hace con el camión <b>detenido</b>.',{}],
+ ['Acuña el camión','Camión en piso plano. <b>Bloquea bien los neumáticos</b> con cuñas por los dos lados.',{av:'En esta prueba el freno de estacionamiento va SUELTO. Sin cuñas, el camión se puede mover.'}],
+ ['Conecta el ET','Conecta el comunicador y el USB. Llave en <b>ON</b>. Abre <b>Cat ET</b>, haz clic en el <b>ECM del freno</b> y aprieta <b>OK</b>.',{}],
+ ['Busca las presiones','En la pantalla de estado del ET busca la <b>presión del freno izquierdo</b> y la <b>presión del freno derecho</b>.',{nt:'Si el ET no las muestra, instala dos manómetros en la válvula del TCS.'}],
+ ['Suelta el freno','Con las cuñas puestas, suelta el <b>freno de estacionamiento</b>.',{av:'Nadie debe estar cerca de las ruedas ni debajo del camión.'}],
+ ['Haz la prueba','Acciona la <b>palanca del retardador</b> y, al mismo tiempo, mantén apretado el <b>interruptor de prueba del TCS</b>.',{}],
+ ['Mira las presiones','Primero cambia la presión del freno <b>izquierdo</b>. Después de una pausa corta, cambia la del <b>derecho</b>. Se repite mientras mantengas los dos accionados.',{ok:'Debe dar: las dos presiones cambian, primero la izquierda y luego la derecha.',nt:'Si una no cambia, la falla está en ese lado. Si la prueba se corta sola, revisa los códigos activos del ECM del freno.'}],
+ ['Termina','Suelta el interruptor y la palanca. <b>Pon el freno de estacionamiento</b> y recién después saca las cuñas.',{}]
+]},
+{e:'🧠',t:'Cambiar el ECM del motor y copiar su configuración',h:'ET',d:'Guardar los datos, cambiarlo y programar el nuevo (SENR1128)',p:[
+ ['Asegúrate antes','El ECM casi nunca es la falla. Antes de cambiarlo confirma que le llega corriente, que tiene buena tierra y que los conectores están sanos.',{}],
+ ['Conecta el ET','Conecta el comunicador al conector <b>J42</b> de la cabina y el USB al notebook. Llave en <b>ON</b>, motor detenido. Abre <b>Cat ET</b>, haz clic en el <b>ECM del motor</b> y aprieta <b>OK</b>.',{}],
+ ['Guarda la configuración','Abre <b>Service (Servicio)</b> → <b>Configuration (Configuración)</b> e <b>imprime o anota todos los parámetros</b>. Anota también los códigos y eventos registrados.',{av:'No te saltes este paso. Si la copia falla y no los tienes, hay que pedirlos a Caterpillar.'}],
+ ['Anota los códigos de inyector','Anota el código de ajuste de los <b>16 inyectores</b>.',{nt:'Están en Service → Calibrations → Injector Codes Calibration.'}],
+ ['Copia desde el ECM viejo','Aprieta <b>Service (Servicio)</b> → <b>Copy Configuration (Copiar configuración)</b> → <b>ECM Replacement (Reemplazo de ECM)</b> y elige <b>cargar desde el ECM</b>.',{}],
+ ['Corta la energía','Llave en <b>OFF</b> y desconectador de batería en <b>OFF</b>.',{}],
+ ['Saca el ECM','Desconecta los conectores <b>J1/P1</b> y <b>J2/P2</b>. Limpia alrededor y desconecta las <b>cañerías de combustible</b> del ECM, tapándolas. Saca los pernos y la correa de tierra.',{av:'Por el ECM pasa combustible: ten un recipiente listo y limpia al tiro lo que se derrame.'}],
+ ['Instala el nuevo','Monta el ECM nuevo con sus gomas, conecta las cañerías, la correa de tierra y los conectores J1/P1 y J2/P2.',{ok:'El ECM debe poder moverse un poco sobre sus gomas. Si no se mueve, las cañerías lo están tirando.',nt:'El número de parte del ECM nuevo tiene que corresponder a este motor.'}],
+ ['Carga el programa','Con batería y llave en <b>ON</b>, carga el programa correcto con <b>WinFlash</b>.',{av:'Un programa que no es de este motor puede dañarlo.',nt:'Usa la tarea "Flashear (programar) un ECM".'}],
+ ['Pasa la configuración','Vuelve a <b>Copy Configuration</b> → <b>ECM Replacement</b> y elige <b>programar el ECM</b>.',{nt:'Si la copia falló, escribe a mano los parámetros que anotaste. El ajuste de carga plena y el de par pleno piden contraseña de fábrica: se pide al distribuidor Caterpillar.'}],
+ ['Revisa los datos','En Configuration confirma que estén el <b>número de serie del motor</b>, el <b>del camión</b> y los <b>códigos de los 16 inyectores</b>.',{nt:'Un ECM nuevo viene sin esos números.'}],
+ ['Calibra la sincronización','Haz la tarea <b>"Calibrar la sincronización del motor"</b>.',{av:'Es obligatorio después de cambiar el ECM.'}],
+ ['Termina','Revisa los códigos activos y los eventos.',{ok:'Debe dar: ningún código activo.'}]
+]},
+{e:'🔁',t:'Cambiar el ECM de transmisión o el del freno',h:'ET',d:'Voltajes que revisar antes y programación (SENR1502 y SENR1503)',p:[
+ ['Asegúrate antes','Mide que al ECM le llegue <b>voltaje de batería</b>, en el conector del mazo:<br>• <b>Transmisión:</b> entre <b>J1-1 y J1-2</b>, y entre <b>J1-5 y J1-6</b><br>• <b>Freno:</b> entre los contactos <b>J1-1 y J1-6</b> y los contactos <b>J2-2 y J2-5</b>',{nt:'El ECM casi nunca es la falla. Un programa dañado también da códigos falsos: prueba primero a cargarle el programa de nuevo.'}],
+ ['Guarda la configuración','Con el ET entra a ese ECM, abre <b>Service (Servicio)</b> → <b>Configuration (Configuración)</b> e imprime o anota todos los valores.',{}],
+ ['Corta la energía','Llave en <b>OFF</b> y desconectador en <b>OFF</b>.',{}],
+ ['Cambia el ECM','Desconecta los conectores del mazo, saca el ECM, revisa que el nuevo tenga el <b>número de parte correcto</b>, instálalo y conecta el mazo.',{nt:'El de transmisión está detrás de la cabina del operador.'}],
+ ['Da la energía','Desconectador y llave en <b>ON</b>. Espera que el ECM termine su prueba de partida.',{}],
+ ['Mira si viene programado','Conecta el <b>Cat ET</b>. Si el ECM no tiene programa, el ET lo avisa.',{nt:'Si no viene programado, cárgalo con WinFlash: tarea "Flashear (programar) un ECM".'}],
+ ['Pon la configuración','En <b>Service</b> → <b>Configuration</b> escribe los valores que anotaste del ECM viejo.',{}],
+ ['Lo que falta según el ECM','• <b>Transmisión:</b> la página de este cambio dice que no pide calibraciones, pero la del <b>sensor de posición de la tolva</b> dice que ese sensor sí se calibra al cambiar el ECM: hazlo.<br>• <b>Freno:</b> prueba el <b>ARC</b> y el <b>TCS</b>.',{nt:'Las tres tareas están en esta misma lista.'}],
+ ['Termina','Revisa que no queden códigos activos.',{ok:'Debe dar: ningún código activo.'}]
+]},
+{e:'🔊',t:'Prueba de solenoides de los inyectores',h:'ET',d:'Escuchar el clic de los 16, con el motor detenido (SENR1128)',p:[
+ ['¿Cuándo se hace?','Cuando el motor ratea o hay un código de inyector (<b>001 a 016</b> con <b>FMI 05</b> o <b>06</b>). Sirve para saber si el ECM activa cada solenoide.',{}],
+ ['Revisa los conectores','Llave y desconectador en <b>OFF</b>. Revisa que el conector <b>J2/P2</b> del ECM y los de los inyectores (<b>J4/P4 a J19/P19</b>) estén bien conectados.',{av:'Los inyectores trabajan con 105 voltios. No toques sus terminales con la llave en ON ni con el motor andando.'}],
+ ['Conecta el ET','Conecta el comunicador y el USB. Desconectador y llave en <b>ON</b>, <b>sin arrancar</b>. Abre <b>Cat ET</b>, haz clic en el <b>ECM del motor</b> y aprieta <b>OK</b>.',{av:'No des arranque durante la prueba: el ECM la corta.'}],
+ ['Abre la prueba','En el menú aprieta <b>Diagnostics (Diagnósticos)</b> → <b>Diagnostic Tests (Pruebas)</b> → <b>Injector Solenoid Test (Prueba de solenoides)</b>.',{}],
+ ['Inicia y escucha','Aprieta <b>Start</b>. El ECM activa los solenoides de a uno, del <b>1 al 16</b>. Pon atención en la tapa de válvulas de cada cilindro.',{ok:'Debe dar: un clic en cada uno de los 16.',nt:'El ET marca el número del cilindro que se está activando.'}],
+ ['Si uno no suena','Llave y desconectador en <b>OFF</b>. Desconecta el conector de ese inyector y mide la resistencia entre sus terminales <b>1 y 2</b>, por el lado del inyector.',{ok:'Debe dar: entre 0,5 y 1,5 ohm.',av:'Mide solo con la llave y el desconectador en OFF.'}],
+ ['Mide el cable','Con <b>J2/P2</b> y los conectores de los inyectores desconectados, mide en P2 entre la potencia y el retorno de ese solenoide.',{ok:'Debe dar: más de 20.000 ohm.',nt:'Si da menos, el cable está en corto. Haz un puente entre los terminales 1 y 2 en el lado del cable: ahí debe dar menos de 5 ohm; si da más, está cortado.'}],
+ ['Resultado','Si el solenoide está fuera de medida, abre la tapa de válvulas y mide directo en el inyector: entre terminales <b>0,5 a 1,5 ohm</b> y de cada terminal al cuerpo <b>más de 20.000 ohm</b>.',{nt:'Si ahí está bien, la falla es el cable de la base de la tapa. Si está mal, cambia el inyector e ingresa su código nuevo.'}],
+ ['Termina','Conecta todo y repite la prueba. Revisa que no queden códigos activos.',{}]
+]},
+{e:'🌀',t:'Prueba del ventilador del motor',h:'ET',d:'Forzar el solenoide al 100 % (códigos 036-0291)',p:[
+ ['¿Cuándo se hace?','Cuando sale el <b>036-0291-05</b> o el <b>036-0291-06</b>, o cuando el ventilador no cambia de velocidad.',{nt:'El ECM regula la velocidad con un solenoide que descarga aceite del embrague del ventilador.'}],
+ ['Mide el solenoide','Llave en <b>OFF</b>. Desconecta el conector <b>J41/P41</b> y mide la resistencia entre <b>J41-1 y J41-2</b>.',{ok:'Debe dar: entre 2 y 4,6 ohm.',nt:'Si está fuera de eso, cambia el solenoide.'}],
+ ['Conecta el ET','Conecta el comunicador a <b>J42</b> y el USB al notebook. Llave en <b>ON</b>, motor <b>detenido</b>. Abre <b>Cat ET</b> y entra al <b>ECM del motor</b>.',{}],
+ ['Abre la anulación','En las pruebas de diagnóstico del ET abre <b>Override Parameters (Anulación de parámetros)</b> y elige el <b>ventilador del motor</b>.',{}],
+ ['Ponlo al 100 %','Fija la anulación en <b>100 %</b> y mide el voltaje entre <b>P41-1 y P41-2</b>.',{ok:'Debe dar: más de 3,8 voltios. Lo típico es 8,5 voltios a temperatura de trabajo.'}],
+ ['Resultado','Si el voltaje está bien, la falla es mecánica: revisa la válvula del solenoide. Si no llega voltaje, revisa el cable entre el solenoide y el ECM (<b>P2-19</b> y <b>P2-7</b>).',{nt:'Con todo desconectado, P2-19 a tierra debe dar más de 20.000 ohm.'}],
+ ['Termina','<b>Quita la anulación</b> en el ET, llave en <b>OFF</b> y conecta J41/P41. Revisa que no queden códigos activos.',{av:'No dejes la anulación puesta.'}]
+]},
+{e:'🛢️',t:'Prueba de la prelubricación',h:'ET',d:'Activar la bomba desde el notebook (códigos 036-0338)',p:[
+ ['¿Cuándo se hace?','Cuando sale el <b>036-0338-05</b> o el <b>036-0338-06</b>, o cuando la bomba de prelubricación no funciona al dar arranque.',{nt:'Es normal que no prelubrique si el motor está caliente o se apagó hace poco.'}],
+ ['Conecta el voltímetro','Llave en <b>OFF</b>. Conecta un voltímetro entre el terminal <b>positivo del motor de prelubricación</b> y tierra.',{}],
+ ['Conecta el ET','Conecta el comunicador a <b>J42</b> y el USB al notebook. Llave en <b>ON</b>, motor <b>detenido</b>. Abre <b>Cat ET</b> y entra al <b>ECM del motor</b>.',{}],
+ ['Activa la bomba','En las pruebas de diagnóstico abre <b>Override Parameters (Anulación de parámetros)</b>, elige la <b>prelubricación</b> y actívala.',{ok:'Debe dar: 24 ± 3 voltios, y la bomba debe sonar.'}],
+ ['Desactívala','Desactiva la anulación apenas leas el voltaje.',{}],
+ ['Si hay voltaje y no gira','Revisa la tierra. Si está buena, el motor de prelubricación está malo: cámbialo.',{}],
+ ['Si no hay voltaje','Mide con la anulación activada, en este orden:<br>• Relé de prelubricación, terminal <b>87</b> (cable 337-WH)<br>• Cable <b>337-WH</b> en el relé de la bomba<br>• Terminal <b>86</b> (cable F709-BU)<br>• Terminal <b>30</b> (cable 104-YL)',{ok:'Debe dar en cada uno: 24 ± 3 voltios.',nt:'Donde se pierde el voltaje está la falla. Si llega al 86 y al 30 pero no sale por el 87, revisa la tierra del relé (998-BR) y cambia el relé.'}],
+ ['Termina','Llave en <b>OFF</b>, deja todos los cables como estaban y revisa que no queden códigos activos.',{}]
+]},
+{e:'❄️',t:'Prueba del arranque con éter',h:'ET',d:'Activar la inyección desde el notebook (códigos 036-0545 y 0546)',p:[
+ ['¿Cuándo se hace?','Cuando sale el <b>036-0545</b> o el <b>036-0546</b>, o cuando el motor frío no recibe éter.',{nt:'El sistema solo inyecta con el refrigerante a menos de 30 °C.'}],
+ ['Saca la lata','Llave en <b>OFF</b>. <b>Saca la lata de éter</b> del solenoide y revisa si está vacía.',{av:'El éter es muy inflamable: nada de llama, chispas ni cigarros cerca. Haz toda la prueba sin la lata.'}],
+ ['Conecta el ET','Conecta el comunicador a <b>J42</b> y el USB al notebook. Llave en <b>ON</b>, motor detenido. Abre <b>Cat ET</b> y entra al <b>ECM del motor</b>.',{}],
+ ['Prueba el interruptor','Mira en el ET el <b>interruptor del auxiliar de arranque</b> mientras lo aprietas y lo sueltas.',{ok:'Debe dar: ON al apretar y OFF al soltar.',nt:'Si no cambia, revisa el interruptor y su cable.'}],
+ ['Conecta el voltímetro','Llave en <b>OFF</b>. Conecta un voltímetro entre el terminal <b>87</b> del relé de arranque con éter (cable <b>317-YL</b>) y tierra. Llave en <b>ON</b>.',{}],
+ ['Activa el éter','En el ET abre las <b>pruebas de diagnóstico</b> → <b>Override Parameters (Anulación de parámetros)</b>, elige el <b>éter</b> y actívalo mirando el voltímetro.',{ok:'Debe dar: 24 ± 3 voltios los primeros 2 segundos y después 3 ± 1 voltios.',av:'No lo dejes activado más de 2 minutos: se quema el solenoide.'}],
+ ['Desactívalo','<b>Desactiva la anulación</b> apenas leas los dos valores.',{}],
+ ['Resultado','• <b>Nunca llega a 24:</b> revisa el relé de arranque con éter, su disyuntor y el cable 315-GN.<br>• <b>No baja a 3:</b> revisa el relé de retención y el conjunto de resistor y diodo.<br>• <b>Los dos valores bien:</b> mide lo mismo en el conector del solenoide; si ahí también está bien, cambia el solenoide.',{}],
+ ['Termina','Llave en <b>OFF</b>, conecta todo, <b>pon la lata de éter</b> y revisa que no queden códigos activos.',{}]
+]},
+{e:'♻️',t:'Prueba del solenoide de renovación de aceite',h:'ET',d:'Solo si el motor trae ese sistema (códigos 036-0569)',p:[
+ ['¿Cuándo se hace?','Cuando sale el <b>036-0569-05</b> o el <b>036-0569-06</b>.',{nt:'Este sistema quema de a poco aceite usado junto con el combustible. Si tu motor no lo trae, esta prueba no corresponde.'}],
+ ['Mide el solenoide','Llave en <b>OFF</b>. Desconecta el conector <b>J113/P113</b> y mide la resistencia entre <b>J113-1 y J113-2</b>.',{ok:'Debe dar: entre 24 y 53 ohm.',nt:'Si está fuera de eso, cambia el solenoide.'}],
+ ['Conecta el ET','Conecta el comunicador a <b>J42</b> y el USB al notebook. Llave en <b>ON</b>, motor <b>detenido</b>. Abre <b>Cat ET</b> y entra al <b>ECM del motor</b>.',{}],
+ ['Ponlo al 100 %','En las pruebas de diagnóstico abre <b>Override Parameters (Anulación de parámetros)</b>, elige el <b>solenoide de renovación de aceite</b>, ponlo al <b>100 %</b> y mide entre <b>P113-1 y P113-2</b>.',{ok:'Debe dar: más de 8 voltios.'}],
+ ['Resultado','Si hay voltaje, la falla es mecánica: revisa el solenoide. Si no hay, revisa el cable hasta el ECM (<b>P2-13</b> y <b>P2-7</b>).',{}],
+ ['Termina','<b>Quita la anulación</b>, llave en <b>OFF</b>, conecta J113/P113 y revisa que no queden códigos activos.',{}]
 ]}
 ];
 var cur=null,i=0;
@@ -15603,7 +15718,7 @@ $('bTec7').onclick=function(){var o=$('tecDlg7');
 })();
 </script>
 <script>/*aviso-actualizacion*/(function(){
-var AV={v:'2026-12-24 d',f:'24-12-2026',n:['Buscador de flexibles: ahora están todas las mangueras del 789-C que muestra el 3D del SIS, con dibujo, medidas de los extremos y adónde llega cada una. En Repuestos hay 12 láminas nuevas de mangueras por sistema.','Dibujos nuevos medidos en el 3D del SIS: líneas de freno trasero, mando de bombas (PTO), filtro de aire, cilindro de freno, pasador central, muñón, cardanes, ajustadores de freno y secador de aire','Corregido: en el PTO las jaulas van atrás; en los frenos traseros, el recorrido de las mangueras y sus números','Electroválvula de levante con las 5 piezas que faltaban, y los dibujos nuevos abren más rápido']};
+var AV={v:'2026-12-24 e',f:'24-12-2026',n:['Calibración: 11 guías nuevas con el Cat ET para el 789-C. Sensores de presión, retardador automático (ARC), control de tracción (TCS), cambio de ECM, inyectores, ventilador, prelubricación, éter y renovación de aceite','Buscador de flexibles: ahora están todas las mangueras del 789-C que muestra el 3D del SIS, con dibujo, medidas de los extremos y adónde llega cada una. En Repuestos hay 12 láminas nuevas de mangueras por sistema.','Dibujos nuevos medidos en el 3D del SIS: líneas de freno trasero, mando de bombas (PTO), filtro de aire, cilindro de freno, pasador central, muñón, cardanes, ajustadores de freno y secador de aire','Corregido: en el PTO las jaulas van atrás; en los frenos traseros, el recorrido de las mangueras y sus números','Electroválvula de levante con las 5 piezas que faltaban, y los dibujos nuevos abren más rápido']};
 var k='stAvisoVer',ya=null;try{ya=localStorage.getItem(k);}catch(e){return;}
 if(ya===AV.v)return;
 function pon(){var d=document.createElement('div');d.id='avisoAct';d.setAttribute('role','status');
