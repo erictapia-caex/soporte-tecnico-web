@@ -800,7 +800,7 @@ window.addEventListener('online',function(){ revisar(); });
     <button class="op" type="button" data-ir="repuestos"><div class="ic"><img src="img/ic_repuestos.jpg" alt="Repuestos"></div><div><b>REPUESTOS</b><span>Busca por nombre o número de parte, con despiece</span></div><div class="fl">›</div></button>
 <button class="op" type="button" data-ir="flexibles"><div class="ic"><svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true"><path d="M13 40C13 12 32 48 44 18" fill="none" stroke="#1e2024" stroke-width="9"/><path d="M8 47l9-9M40 20l8-10" stroke="#b8912a" stroke-width="13"/></svg></div><div><b>BUSCADOR DE FLEXIBLES</b><span>Dibujo, medidas, conectores y sellos por N° de parte</span></div><div class="fl">›</div></button>
     <button class="op" type="button" data-ir="pruebas"><div class="ic"><img src="img/ic_pruebas.jpg" alt="Manómetros de prueba"></div><div><b>PRUEBAS Y PRESIONES</b><span>Dónde medir, presiones y valores de cada sistema</span></div><div class="fl">›</div></button>
-    <button class="op" type="button" data-ir="electrico"><div class="ic"><svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true"><path d="M33 7L15 32h12l-4 19 20-27H30z" fill="#ffc400" stroke="#1e2024" stroke-width="3" stroke-linejoin="round"/></svg></div><div><b>ELÉCTRICO</b><span>Motor, transmisión, frenos y VIMS: ubicación, medidas y buscador</span></div><div class="fl">›</div></button>
+    <button class="op" type="button" data-ir="electrico"><div class="ic"><svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true"><path d="M33 7L15 32h12l-4 19 20-27H30z" fill="#ffc400" stroke="#1e2024" stroke-width="3" stroke-linejoin="round"/></svg></div><div><b>ELÉCTRICO</b><span>Sensores, solenoides, ECM y guías: ubicación, medidas y buscador</span></div><div class="fl">›</div></button>
     <button class="op" type="button" data-ir="torques"><div class="ic"><img src="img/ic_torque.jpg" alt="Llaves de torque"></div><div><b>TORQUES</b><span>Valores de apriete por componente y conversor</span></div><div class="fl">›</div></button>
     <button class="op" type="button" data-ir="tareas"><div class="ic"><img src="img/ic_calib.jpg" alt="Calibración"></div><div><b>CALIBRACIÓN</b><span>ET y VIMS: calibraciones, flasheo y tareas paso a paso</span></div><div class="fl">›</div></button>
   </div>
@@ -2960,7 +2960,7 @@ var TK=[
  ['Termina','Revisa los códigos activos y los eventos.',{ok:'Debe dar: ningún código activo.'}]
 ]},
 {e:'🔁',t:'Cambiar el ECM de transmisión o el del freno',h:'ET',d:'Voltajes que revisar antes y programación (SENR1502 y SENR1503)',p:[
- ['Asegúrate antes','Mide que al ECM le llegue <b>voltaje de batería</b>, en el conector del mazo:<br>• <b>Transmisión:</b> entre <b>J1-1 y J1-2</b>, y entre <b>J1-5 y J1-6</b><br>• <b>Freno:</b> entre los contactos <b>J1-1 y J1-6</b> y los contactos <b>J2-2 y J2-5</b>',{nt:'El ECM casi nunca es la falla. Un programa dañado también da códigos falsos: prueba primero a cargarle el programa de nuevo.'}],
+ ['Asegúrate antes','Mide que al ECM le llegue <b>voltaje de batería</b>, en el conector del mazo:<br>• <b>Transmisión:</b> entre <b>J1-1 y J1-2</b>, y entre <b>J1-5 y J1-6</b><br>• <b>Freno:</b> entre los contactos <b>J1-1 y J1-6</b> y los contactos <b>J1-2 y J1-5</b>',{nt:'El ECM casi nunca es la falla. Un programa dañado también da códigos falsos: prueba primero a cargarle el programa de nuevo.'}],
  ['Guarda la configuración','Con el ET entra a ese ECM, abre <b>Service (Servicio)</b> → <b>Configuration (Configuración)</b> e imprime o anota todos los valores.',{}],
  ['Corta la energía','Llave en <b>OFF</b> y desconectador en <b>OFF</b>.',{}],
  ['Cambia el ECM','Desconecta los conectores del mazo, saca el ECM, revisa que el nuevo tenga el <b>número de parte correcto</b>, instálalo y conecta el mazo.',{nt:'El de transmisión está detrás de la cabina del operador.'}],
@@ -3296,6 +3296,7 @@ var DIG036={
   nota:'Un corto del +8 V a batería no daña el ECM: tiene protección interna.'}
 };
 window.pruebaElec=function(c,f){var h=ESP036[c]?htmlEsp036(c,f):DIG036[c]?htmlDig(DIG036[c]):EXT['036-'+c]?htmlExt('036-'+c):'';return h.replace(/<br>📍 Ubicación: [^<]*/,'');};
+window.FMI_T=FMI;window.PASOS_T=PASOS;
 window.pruebaVF=function(k){return EXT[k]?htmlExt(k):'';};
 window.prueba027=function(c,f){return TR027[c]?htmlTr027(c,f):c=='0701'?htmlVel027(f):TMP027[c]?htmlTmp027(c,f):LF027[c]?htmlLF027(c):EXT['027-'+c]?htmlExt('027-'+c):'';};
 function htmlDig(D){
@@ -17628,13 +17629,14 @@ $('fxm').textContent='Escribe el número de parte y sale el dibujo con sus medid
 #s-electrico .elPes{display:flex;gap:6px;padding:10px 14px 0}#s-electrico .elPes button{flex:1;background:#2a323b;color:#fff;border:1px solid #46525f;border-radius:8px;min-height:48px;padding:8px;font:700 14px/1.2 Arial;cursor:pointer}#s-electrico .elPes button.on{background:#ff8c1a;color:#111;border-color:#ff8c1a}
 #s-electrico .elBus{padding:12px 14px 4px}#s-electrico .elBus label{display:block;font-weight:700;font-size:14px;color:#ffcd11;margin-bottom:6px}#s-electrico .elBus input{width:100%;min-height:48px;border-radius:8px;border:2px solid #46525f;background:#fff;color:#111;font:16px Arial;padding:8px 12px}
 #s-electrico .elRes button{display:block;width:100%;text-align:left;background:#1e252c;color:#fff;border:1px solid #46525f;border-left:5px solid #ffcd11;border-radius:8px;margin-top:6px;padding:9px 12px;min-height:48px;font:15px/1.35 Arial;cursor:pointer}#s-electrico .elRes small{display:block;color:#a9b5c1;font-size:13px}#s-electrico .elRes p{margin-top:8px;font-size:14px;color:#ffcd11}
-@media(max-width:520px){#s-electrico .elPes button{font-size:12px;padding:8px 3px}}
+@media(max-width:620px){#s-electrico .elPes{flex-wrap:wrap}#s-electrico .elPes button{flex:1 1 45%;font-size:13px;padding:8px 3px}}
+#s-electrico .elGu{margin:0 14px 14px;font-size:15px;line-height:1.45}#s-electrico .elGu h3{color:#ff9a2e;font-size:17px;margin:18px 0 8px}#s-electrico .elGu details{background:#1e252c;border:1px solid #46525f;border-left:5px solid #ffcd11;border-radius:8px;margin-bottom:8px;padding:0 12px;color:#eef2f6}#s-electrico .elGu summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:48px}#s-electrico .elGu p{margin:0 0 10px}#s-electrico .elGu ol,#s-electrico .elGu ul{margin:0 0 12px;padding-left:24px}#s-electrico .elGu li{margin-bottom:6px}#s-electrico .elGu table{border-collapse:collapse;width:100%;font-size:14px;margin:0 0 12px}#s-electrico .elGu th,#s-electrico .elGu td{padding:7px 8px 7px 0;text-align:left;vertical-align:top;border-bottom:1px solid #333d47;background:none;color:#eef2f6}#s-electrico .elGu th{color:#ffcd11}#s-electrico .elGu .elAv{background:#3a3514;border-radius:6px;padding:9px 11px}#s-electrico .elGu button{background:#2a323b;color:#fff;border:1px solid #46525f;border-radius:8px;min-height:44px;padding:8px 12px;font:700 13px Arial;cursor:pointer}#s-electrico #elLista button{display:block;width:100%;text-align:left;margin-bottom:6px;font:15px/1.35 Arial}#s-electrico #elLista small{display:block;color:#a9b5c1;font-size:13px}#s-electrico #elLista h4{color:#ffcd11;margin:12px 0 8px;font-size:15px}#s-electrico #elFmi details{background:#2a323b;border-left-width:3px;margin-bottom:6px}
 #s-electrico .elPan{display:none;padding-top:10px}#s-electrico .elPan.on{display:block}
 </style>
 <section class="vista" id="s-electrico"><button class="volver" type="button">◀ MENÚ</button>
-<div class="cab"><h2>ELÉCTRICO CAT 789-C</h2><p>Motor 3516B, transmisión, chasis, frenos y VIMS · camión 2BW00723, motor 7TR01544, transmisión 6LE01513</p><img class="logo" alt="Logo Eric Tapia Valenzuela"></div>
+<div class="cab"><h2>ELÉCTRICO CAT 789-C</h2><p>Motor 3516B, transmisión, chasis, frenos, VIMS, ECM y guías · camión 2BW00723, motor 7TR01544, transmisión 6LE01513</p><img class="logo" alt="Logo Eric Tapia Valenzuela"></div>
 <div class="elBus"><label for="elQ">🔎 Buscar por nombre, N° de parte o código</label><input id="elQ" type="search" autocomplete="off" placeholder="Ej: temperatura, 144-0178, 0707"><div class="elRes" id="elRes" aria-live="polite"></div></div>
-<div class="elPes"><button type="button" class="on" data-p="0">MOTOR 3516B</button><button type="button" data-p="1">TRANSMISIÓN Y CHASIS</button><button type="button" data-p="2">FRENOS Y VIMS</button></div>
+<div class="elPes"><button type="button" class="on" data-p="0">MOTOR 3516B</button><button type="button" data-p="1">TRANSMISIÓN Y CHASIS</button><button type="button" data-p="2">FRENOS Y VIMS</button><button type="button" data-p="3">ECM Y GUÍAS</button></div>
 <div class="elPan on" id="elP0">
 <div class="elVis"></div><div class="elBar"></div>
 <div class="elLey"><span><i style="background:#39c6f0"></i>5 V</span><span><i style="background:#ff9a2e"></i>8 V</span><span><i style="background:#ffe14a"></i>12 V</span><span><i style="background:#5fd66b"></i>Interruptor</span><span><i style="background:#e3a6ff"></i>Otro</span><span>Número transparente = está al otro lado del motor</span></div>
@@ -17671,6 +17673,87 @@ $('fxm').textContent='Escribe el número de parte y sale el dibujo con sus medid
 <b>El camión está simplificado:</b> sirve para ubicar los componentes, no para pedir repuestos. Los componentes se ven más grandes que lo real.<br>
 <b>Sin confirmar:</b> el lugar del 18 y del 20, y el número de parte del 20. El SIS no los deja claros.<br>
 <b>No vienen en esta serie:</b> los sensores de presión del freno de estacionamiento (27). El plano marca sus conectores sin uso.</div>
+</div>
+<div class="elPan" id="elP3">
+<div class="elGu">
+<h3>1 · ECM</h3>
+<details id="gEcmMotor"><summary>ECM del motor · MID 036 · 132-8900</summary>
+<p><b>Dónde está:</b> en el motor, adelante, lado derecho.</p>
+<p><b>Conectores:</b> J1/P1 y J2/P2.</p>
+<table><tr><th>Qué es</th><th>Pin</th><th>Cable</th></tr><tr><td>+24 V de batería</td><td>P1-4 y P1-6</td><td>150-OR</td></tr><tr><td>Tierra</td><td>P1-5 y P1-11</td><td>229-BK</td></tr><tr><td>Llave</td><td>P1-23</td><td>113-OR</td></tr><tr><td>5 V a sensores</td><td>P1-36, retorno P1-30</td><td></td></tr><tr><td>8 V a sensores</td><td>P1-35, retorno P1-29</td><td></td></tr></table>
+<ol><li>Mide en los bornes de la batería. Debe dar <b>24 ± 3 V</b>. Anota el valor.</li><li>Llave en OFF. Saca el conector J1/P1 del ECM.</li><li>Llave en ON, motor detenido.</li><li>En el conector P1 mide entre <b>P1-4 y P1-11</b>, y después entre <b>P1-6 y P1-5</b>. Debe dar lo mismo que la batería, <b>con 1 V de diferencia como máximo</b>.</li><li>Si no da: revisa el disyuntor de 15 A del ECM, la tierra del motor y los cables.</li><li>Para la llave: en OFF, saca los cables de P1-23 y P1-11. Llave en ON y mide entre ellos. Debe dar <b>24 ± 3 V</b>.</li><li>Si la llave no da: mide en la chapa, terminal R contra tierra. Si ahí no hay 24 V pero en el terminal B sí, cambia la chapa.</li></ol>
+<p class="elAv">Código <b>254-12</b> = falla interna del ECM. Ese ECM no se repara: se cambia.</p>
+</details>
+<details id="gEcmTrans"><summary>ECM de transmisión y chasis · MID 027 · 164-6901</summary>
+<p><b>Dónde está:</b> atrás de la cabina, el del medio de los 3 módulos. <button type="button" data-ir="1,25">VER EN EL DIBUJO</button></p>
+<p><b>Conectores:</b> J1 (L-C2) y J2 (L-C3), 40 pines cada uno.</p>
+<table><tr><th>Qué es</th><th>Pin</th><th>Cable</th></tr><tr><td>+24 V</td><td>J1-1 y J1-6</td><td>126-PK</td></tr><tr><td>Tierra</td><td>J1-2 y J1-5</td><td>202-BK</td></tr><tr><td>10 V a sensores</td><td>J2-15</td><td></td></tr><tr><td>8 V a sensores</td><td>J2-12</td><td></td></tr></table>
+<ol><li>Si hay un cargador de baterías o una soldadora conectados, desconéctalos.</li><li>Motor en alta en vacío. Mide entre <b>J1-1 y J1-2</b>, y entre <b>J1-6 y J1-5</b>. Debe dar <b>18 a 35 V</b>.</li><li>Si no da: el malo es el arnés.</li><li>Mide en los bornes de la batería, motor en alta en vacío varios minutos. Debe dar <b>27 a 29 V</b>. Si no da: revisa el alternador y el regulador.</li></ol>
+</details>
+<details id="gEcmFreno"><summary>ECM de freno · MID 116 · 164-9597</summary>
+<p><b>Dónde está:</b> atrás de la cabina, el de más arriba de los 3 módulos. <button type="button" data-ir="2,28">VER EN EL DIBUJO</button></p>
+<p><b>Conectores:</b> J1 (AG-C23) y J2, 40 pines cada uno.</p>
+<table><tr><th>Qué es</th><th>Pin</th><th>Cable</th></tr><tr><td>+24 V</td><td>J1-1, J1-6 y J1-40</td><td>176-OR</td></tr><tr><td>Tierra</td><td>J1-2 y J1-5</td><td>A254-BK</td></tr><tr><td>10 V a sensores</td><td>J2-15</td><td></td></tr><tr><td>8 V a sensores</td><td>J2-12</td><td></td></tr></table>
+<ol><li>Motor en alta en vacío. Mide en los bornes de la batería. Debe dar <b>más de 18 V</b>. Si no da: revisa el sistema de carga.</li><li>Llave y desconectador en OFF. Desconecta el arnés del ECM.</li><li>Llave y desconectador en ON. Motor en alta en vacío.</li><li>En el conector J1 del arnés mide entre <b>J1-1 y J1-2</b>. Debe dar <b>más de 18 V</b>.</li><li>Si no da: el malo es el arnés, en el positivo o en la tierra.</li></ol>
+</details>
+<details id="gEcmVims"><summary>Módulo principal del VIMS · MID 049 · 174-0743</summary>
+<p><b>Dónde está:</b> atrás de la cabina, el de más abajo de los 3 módulos. <button type="button" data-ir="2,52">VER EN EL DIBUJO</button></p>
+<p><b>Conectores:</b> J1 (CE-C1) y J2, 70 pines cada uno.</p>
+<table><tr><th>Qué es</th><th>Pin</th><th>Cable</th></tr><tr><td>+24 V</td><td>J1-1 y J1-14</td><td></td></tr><tr><td>Tierra</td><td>J1-2 y J1-15</td><td></td></tr><tr><td>Llave</td><td>J1-46</td><td>113-OR</td></tr><tr><td>8 V a sensores</td><td>J2-64</td><td></td></tr><tr><td>12 V a pantallas</td><td>J2-65</td><td>E707-GN</td></tr></table>
+<ol><li>Mide entre <b>J1-1 y J1-2</b>, y entre <b>J1-14 y J1-15</b>. Debe llegar el voltaje de la batería.</li><li>Llave en ON. En <b>J1-46</b> también debe haber voltaje de batería.</li></ol>
+<p class="elAv">No encontré en el SIS una prueba de alimentación propia del VIMS con su rango. Los pines son del plano y del manual RENR2630.</p>
+</details>
+<details id="gEcmArnes"><summary>¿Falla el ECM o el arnés?</summary>
+<p>El SIS lo repite en todas sus pruebas: <b>es poco probable que falle el ECM</b>. El orden es:</p>
+<ol><li>Primero: conexión mala o cable dañado.</li><li>Segundo: el componente (sensor o solenoide).</li><li>Último: el ECM.</li></ol>
+<p><b>Es el arnés si:</b></p>
+<ul><li>Un cable mide más de 5 Ω de punta a punta.</li><li>Un cable mide menos de 5.000 Ω contra otro cable o contra tierra.</li><li>No llega el voltaje a los pines de alimentación del ECM.</li><li>El código cambia al mover el arnés o al reconectar.</li></ul>
+<p><b>Sospecha del ECM solo si</b> alimentación, tierra, arnés y componente están bien, repetiste la prueba completa y el código sigue activo.</p>
+<p class="elAv">Si hay humedad en un conector del ECM, el agua no viene del ECM: está sellado. No lo cambies por eso; busca por dónde entra.</p>
+<p>Si no funciona nada y no hay códigos, revisa primero los fusibles y el disyuntor. Cuando se corta la alimentación del ECM, ese ECM no registra código.</p>
+<p>Para cambiarlo, los pasos están en <b>TAREAS</b>.</p>
+</details>
+
+<h3>2 · SOLENOIDES, RELÉS E INTERRUPTORES</h3>
+<details id="gSolenoide"><summary>Cómo probar un solenoide o un relé</summary>
+<ol><li>Llave y desconectador en ON, <b>sin arrancar</b>. Mira el código en el Cat ET.</li><li>Con <b>FMI 06</b> activo, desconecta el solenoide. Si cambia a <b>FMI 05</b>, el circuito está bien y el malo es el solenoide.</li><li>Si sigue en <b>FMI 06</b>, el cable está en corto a tierra. Llave y desconectador en OFF, desconecta el ECM y mide el cable de señal contra todos los demás contactos: cada uno debe dar <b>más de 5.000 Ω</b>.</li><li>Con <b>FMI 05</b>, mide la bobina y la continuidad de los 2 cables hasta el ECM. Cable bueno: <b>menos de 5 Ω</b>.</li><li>Con <b>FMI 03</b>, busca un corto del cable de señal con el +24 V. Se mide igual que el paso 3.</li></ol>
+<table><tr><th>Bobina</th><th>Debe medir</th></tr><tr><td>Solenoides del ARC (suministro y control)</td><td>unos 31 Ω</td></tr><tr><td>Válvula de 4 vías del TCS, cada bobina</td><td>unos 25 Ω</td></tr></table>
+<p class="elAv">Para las otras bobinas y para los relés no encontré el valor en el SIS. Compara con uno bueno del mismo número.</p>
+<p>Al desconectar piezas pueden salir otros códigos. Bórralos al terminar.</p>
+</details>
+<details id="gInterruptor"><summary>Cómo probar un interruptor</summary>
+<ol><li>Llave en OFF. Desconecta el interruptor.</li><li>Mide ohmios entre sus 2 contactos.</li><li>Haz que cambie: mueve la palanca, pisa el freno o cambia el nivel o la presión, según cuál sea.</li><li>Debe pasar de cerrado (casi 0 Ω) a abierto (sin lectura), o al revés. Si no cambia, está malo.</li></ol>
+<p>Los interruptores de <b>sobrecarrera del freno</b> van los 3 en serie: si uno se abre, corta todos. Mide cada uno por separado.</p>
+<p>En las entradas de interruptor, el ECM del motor aguanta hasta <b>2,5 Ω</b> en el interruptor y necesita más de <b>5.000 Ω</b> entre cables. Fuera de eso puede fallar.</p>
+</details>
+<details id="gLista"><summary>Lista completa: tócalo y te lleva al dibujo</summary><div id="elLista"></div></details>
+
+<h3>3 · GUÍAS</h3>
+<details id="gFmi"><summary>Qué significa cada FMI</summary>
+<p>El código se lee <b>MID - CID - FMI</b>: qué módulo avisa, qué componente es y qué tipo de falla tiene. Toca un FMI para ver qué revisar.</p><div id="elFmi"></div>
+<p class="elAv">Ojo con el <b>FMI 03</b>: en un sensor puede ser cable cortado o corto a un voltaje mayor. En un solenoide es corto con el positivo de la batería, o el solenoide malo.</p>
+</details>
+<details id="gCorte"><summary>Cómo buscar un cable cortado</summary>
+<ol><li>Llave y desconectador en <b>OFF</b>.</li><li>Desconecta el componente y el conector del ECM.</li><li>En el conector del componente, haz un puente entre el cable de señal y el de retorno.</li><li>En el conector del ECM, mide ohmios entre esos mismos 2 cables.</li><li><b>Menos de 5 Ω:</b> los 2 cables están buenos.</li><li><b>Más de 5 Ω:</b> hay un corte o un terminal malo. Mide cada cable por separado, de punta a punta.</li><li>Ve midiendo de conector en conector hasta encontrar el tramo malo.</li><li>Saca el puente al terminar.</li></ol>
+<p class="elAv">No pinches ni rompas la aislación del cable. Usa un arnés en T o las puntas 7X-1710 por detrás del conector.</p>
+</details>
+<details id="gCorto"><summary>Cómo buscar un corto en el arnés</summary>
+<ol><li>Llave y desconectador en <b>OFF</b>.</li><li>Desconecta el componente y los 2 conectores del ECM.</li><li>En el conector del arnés del ECM, pon una punta en el cable sospechoso.</li><li>Con la otra punta toca <b>todos los demás contactos</b> usados y la tierra del bastidor.</li><li><b>Más de 5.000 Ω en todos:</b> no hay corto.</li><li><b>Menos de 5.000 Ω en uno:</b> el corto está entre esos 2 cables.</li><li>Desconecta los conectores intermedios uno por uno. Cuando la lectura suba, el corto está en el tramo que soltaste.</li><li>Busca ahí roces, abrazaderas muy apretadas y cables aplastados.</li></ol>
+</details>
+<details id="gConector"><summary>Cómo revisar un conector y una falla que va y viene</summary>
+<ol><li>Mira los códigos <b>antes</b> de desconectar y otra vez <b>después</b> de reconectar. Si cambian, el problema está en ese conector.</li><li>Busca humedad, sulfato, sellos mordidos y tapones que falten.</li><li>Revisa que los pines estén derechos y que la cuña esté puesta.</li><li>Tira cada cable con unos <b>45 N (4,5 kg)</b>. No debe salirse.</li><li>Mete un pin nuevo en cada hembra: debe quedar firme.</li><li>Al enchufar, el seguro debe trabar.</li><li>Limpia el sulfato solo con <b>alcohol desnaturalizado</b> y un algodón o escobilla suave.</li><li>Haz la prueba de agitar el arnés con el ET (guía de más abajo).</li></ol>
+<p class="elAv">No sueldes los terminales. Se aprietan con la herramienta <b>1U-5804</b>. Las cuñas de los conectores DT se sacan con la <b>147-6456</b>, no con destornillador.</p>
+</details>
+<details id="gEt"><summary>Cómo usar el Cat ET en cada prueba</summary>
+<ol><li>Revisa primero los disyuntores.</li><li>Conecta el ET, llave en ON y elige el módulo que marca la falla.</li><li>Anota todos los códigos <b>activos</b> antes de desconectar nada: las pruebas crean códigos nuevos.</li><li>Mira los <b>registrados</b>: cuántas veces pasó, la primera y la última. Muchas veces seguidas y ahora apagado = falso contacto.</li><li>Trabaja con el código activo y mira qué hace al desconectar el componente.</li><li>Al terminar borra los códigos, haz trabajar el camión y comprueba que no vuelvan.</li></ol>
+<table><tr><th>Haces esto</th><th>El ET muestra</th><th>Quiere decir</th></tr><tr><td>Desconectas el solenoide</td><td>De FMI 06 a 05</td><td>Solenoide malo, cable bueno</td></tr><tr><td>Desconectas el solenoide</td><td>Sigue FMI 06</td><td>Cable en corto a tierra</td></tr><tr><td>Desconectas un sensor de 5 V</td><td>De FMI 04 a 03</td><td>Sensor malo, cable bueno</td></tr><tr><td>Desconectas un sensor de 5 V</td><td>Sigue FMI 04</td><td>Cable en corto a tierra</td></tr><tr><td>Unes señal y retorno (sensor de 5 V)</td><td>De FMI 03 a 04</td><td>Cable bueno, sensor malo</td></tr><tr><td>Unes señal y retorno (sensor de 5 V)</td><td>Sigue FMI 03</td><td>Cable cortado</td></tr></table>
+<p><b>Prueba de agitar el arnés (motor):</b></p>
+<ol><li>En el ET entra a las pruebas de diagnóstico y elige <b>Wiggle Test (Prueba de agitación)</b>.</li><li>Elige el grupo donde está el sensor.</li><li>Aprieta <b>Start (Arrancar)</b>.</li><li>Mueve el arnés de a poco, desde el sensor hasta el ECM.</li><li>Si hay falso contacto, el dato se marca y <b>suena un pitido</b>. Ahí está la falla.</li></ol>
+<p class="elAv">El ECM borra solo un código registrado si no se repite en <b>100 horas</b>. Para los sensores de 8 V usa la prueba guiada de cada uno.</p>
+</details>
+</div>
+<div class="elNota"><b>De dónde sale:</b> plano eléctrico RENR8122 (2BW659 a 1846) y manuales SENR1123, SENR1128, SENR1502, SENR1503, RSNR2212 y RENR2630.<br>
+<b>Otro camión:</b> pines, cables y números pueden cambiar según la serie. Compruébalos en el SIS.</div>
 </div>
 </section>
 <script>
@@ -18033,9 +18116,22 @@ function cuadro(){if(go){cam.position.lerp(go.p,.14);ctl.target.lerp(go.t,.14);i
   A.forEach(function(a){a.s.b.style.transform='translate('+Math.round(Math.max(16,Math.min(W-16,a.x)))+'px,'+Math.round(Math.max(16,Math.min(H-16,a.y)))+'px)';});}
 var viva=false;function loop(){if(!SEC.classList.contains('ver')||!PA.classList.contains('on')){viva=false;return;}requestAnimationFrame(loop);cuadro();}function arranca(){if(viva)return;viva=true;size();loop();}arranca();return {va:arranca,sel:sel};
 }
-function abre(i){pes=i;[0,1,2].forEach(function(k){document.getElementById('elP'+k).classList.toggle('on',k==i);});[].forEach.call(SEC.querySelectorAll('.elPes button'),function(b){b.classList.toggle('on',b.dataset.p==i);});
-  if(arr[i])return arr[i].va&&arr[i].va();var pa=document.getElementById('elP'+i);if(window.THREE)try{arr[i]=crea({id:i,S:DAT[i],pa:pa});}catch(e){arr[i]={};pa.querySelector('.elVis').innerHTML='<p style="padding:20px;color:#fff">Este equipo no pudo abrir el dibujo 3D.</p>';}}
+function abre(i){pes=i;[0,1,2,3].forEach(function(k){document.getElementById('elP'+k).classList.toggle('on',k==i);});[].forEach.call(SEC.querySelectorAll('.elPes button'),function(b){b.classList.toggle('on',b.dataset.p==i);});
+  if(i==3)return guias();if(arr[i])return arr[i].va&&arr[i].va();var pa=document.getElementById('elP'+i);if(window.THREE)try{arr[i]=crea({id:i,S:DAT[i],pa:pa});}catch(e){arr[i]={};pa.querySelector('.elVis').innerHTML='<p style="padding:20px;color:#fff">Este equipo no pudo abrir el dibujo 3D.</p>';}}
 window.abrirElec=function(){abre(pes);};
+// ===== ECM Y GUIAS
+var GP=document.getElementById('elP3'),gl=false;
+function irA(p,n){abre(p);var s=DAT[p].filter(function(o){return o.n==n;})[0];if(arr[p]&&arr[p].sel)arr[p].sel(s,'busca');setTimeout(function(){document.getElementById('elP'+p).querySelector(s.p?'.elVis':'.elFicha').scrollIntoView({block:'start'});},80);}
+function guias(){if(gl)return;gl=true;
+  var G=[['Solenoides',/solenoide|válvula de 4 vías/i],['Relés',/^relé/i],['Interruptores',/./]],ya={},h='';
+  G.forEach(function(g,k){h+='<h4>'+g[0]+'</h4>';DAT.forEach(function(D,p){D.forEach(function(s){var id=p+','+s.n;if(ya[id]||!g[1].test(s.t)||(k==2&&s.c!=VE&&!/interruptor/i.test(s.t)))return;if(k<2&&s.c==VE)return;ya[id]=1;h+='<button type="button" data-ir="'+id+'"><b>'+s.t+'</b><small>'+NOM[p]+' n.º '+s.n+' · '+s.pn+'</small><small>'+s.u+'</small><small>'+s.m+'</small></button>';});});});
+  document.getElementById('elLista').innerHTML=h;
+  var F=window.FMI_T||{},P=window.PASOS_T||{};document.getElementById('elFmi').innerHTML=Object.keys(F).sort(function(a,b){return a-b;}).map(function(k){return '<details><summary>FMI '+k+' · '+F[k][0]+'</summary><p>'+F[k][1]+'</p>'+(P[k]?'<ol>'+P[k].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>':'')+'</details>';}).join('');
+  [].forEach.call(GP.querySelectorAll('[data-ir]'),function(b){b.onclick=function(){var a=b.dataset.ir.split(',');irA(+a[0],+a[1]);};});}
+// guias que calzan con lo escrito en el buscador
+function buscaGuia(tx){guias();var pal=llano(tx).split(/\s+/).map(pega).filter(function(w){return w&&['de','del','la','el','los','las','y','en','un','una','como'].indexOf(w)<0;});if(!pal.length||pega(tx).length<2)return [];
+  return [].filter.call(GP.querySelectorAll('summary'),function(m){var t=llano(m.textContent),pt=t.split(/[^a-z0-9]+/);return pal.every(function(w){return /^\d{1,2}$/.test(w)?pt.indexOf(('0'+w).slice(-2))>=0:w.length<4?pt.indexOf(w)>=0:pega(t).indexOf(w)>=0;});});}
+function abreGuia(m){abre(3);for(var d=m.parentNode;d&&d!==GP;d=d.parentNode)if(d.tagName=='DETAILS')d.open=true;setTimeout(function(){m.scrollIntoView({block:'start'});},80);}
 [].forEach.call(SEC.querySelectorAll('.elPes button'),function(b){b.onclick=function(){abre(+b.dataset.p);};});
 // ===== BUSCADOR: por nombre, numero de parte (con o sin guion, tambien antiguos y reemplazos), codigo o conector
 function llano(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
@@ -18047,6 +18143,8 @@ function busca(){var tx=llano(Q.value).trim();RE.innerHTML='';if(pega(tx).length
     else if(pal.length&&pal.every(function(w){return pega(nom).indexOf(w)>=0||(w.length>=4&&num.indexOf(w)>=0);}))pu=pal.every(function(w){return pega(s.t).indexOf(w)>=0;})?4:2;
     if(pu)R.push([pu,i,s]);});});
   R.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]||a[2].n-b[2].n;});
+  var GG=buscaGuia(tx).slice(0,5);GG.forEach(function(m){var b=document.createElement('button');b.type='button';b.innerHTML='<b>'+m.textContent+'</b><small>ECM Y GUÍAS</small>';b.onclick=function(){RE.innerHTML='';Q.blur();abreGuia(m);};RE.appendChild(b);});
+  if(!R.length&&GG.length)return;
   if(!R.length){RE.innerHTML='<p>No está en ELÉCTRICO. Revisa el número o prueba con otra palabra.</p>';return;}
   R.slice(0,12).forEach(function(r){var s=r[2],b=document.createElement('button');b.type='button';b.innerHTML='<b>'+s.n+' · '+s.t+'</b><small>'+NOM[r[1]]+' · '+s.pn+'</small>';b.style.borderLeftColor=s.c;b.onclick=function(){RE.innerHTML='';Q.blur();abre(r[1]);if(arr[r[1]].sel)arr[r[1]].sel(s,'busca');document.getElementById('elP'+r[1]).querySelector(s.p?'.elVis':'.elFicha').scrollIntoView({behavior:'smooth',block:'start'});};RE.appendChild(b);});
   if(R.length>12){var p=document.createElement('p');p.textContent='Hay '+R.length+' resultados: escribe algo más para afinar.';RE.appendChild(p);}}
