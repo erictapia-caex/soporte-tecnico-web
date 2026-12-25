@@ -18401,10 +18401,12 @@ $('bTec7').onclick=function(){var o=$('tecDlg7');
   var v=Date.parse(document.lastModified)||0;
   if(!v || Math.abs(Date.now()-v)<10000) return; // sin fecha real del servidor: no hacer nada
   var antes=0; try{antes=+localStorage.getItem('stVersionVista')||0;}catch(e){}
-  try{localStorage.setItem('stVersionVista',String(v));}catch(e){}
-  if(!antes || v<=antes) return; // primera vez o misma version
+  function visto(){try{localStorage.setItem('stVersionVista',String(v));}catch(e){}}
+  if(!antes) return visto(); // primera vez
+  if(v<=antes) return; // misma version
   var a=document.getElementById('avisoActualizada');
   a.style.display='flex';
+  a.querySelector('button').addEventListener('click',visto); // queda visto solo al apretar ACEPTAR
 })();
 </script>
 <script>/*sw-registro*/(function(){if(!('serviceWorker' in navigator))return;navigator.serviceWorker.register('sw.js').then(function(r){r.update();setInterval(function(){r.update();},30*60*1000);
