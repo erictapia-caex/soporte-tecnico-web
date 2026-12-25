@@ -9,7 +9,7 @@ Orden de Eric (25-12-2026). Se cumple SIEMPRE, en cada sesión que trabaje en la
    "SOPORTE TÉCNICO CAT"): antes de actualizarla, leer la versión actual.
 
 2. **No borrar nunca los avisos de actualización** que están al final de `index.html`:
-   - `avisoVersionNueva`: cuadro rojo con borde verde y letras con contorno negro,
+   - `avisoVersionNueva`: cuadro VERDE con letras ROJAS de contorno negro,
      "ACEPTAR NUEVA ACTUALIZACIÓN". Sale con la app abierta cuando se sube un cambio.
    - `avisoActualizada`: recuadro verde "✅ App actualizada". Sale una vez al abrir
      la app después de un cambio.
