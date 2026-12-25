@@ -800,7 +800,7 @@ window.addEventListener('online',function(){ revisar(); });
     <button class="op" type="button" data-ir="repuestos"><div class="ic"><img src="img/ic_repuestos.jpg" alt="Repuestos"></div><div><b>REPUESTOS</b><span>Busca por nombre o número de parte, con despiece</span></div><div class="fl">›</div></button>
 <button class="op" type="button" data-ir="flexibles"><div class="ic"><svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true"><path d="M13 40C13 12 32 48 44 18" fill="none" stroke="#1e2024" stroke-width="9"/><path d="M8 47l9-9M40 20l8-10" stroke="#b8912a" stroke-width="13"/></svg></div><div><b>BUSCADOR DE FLEXIBLES</b><span>Dibujo, medidas, conectores y sellos por N° de parte</span></div><div class="fl">›</div></button>
     <button class="op" type="button" data-ir="pruebas"><div class="ic"><img src="img/ic_pruebas.jpg" alt="Manómetros de prueba"></div><div><b>PRUEBAS Y PRESIONES</b><span>Dónde medir, presiones y valores de cada sistema</span></div><div class="fl">›</div></button>
-    <button class="op" type="button" data-ir="electrico"><div class="ic"><svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true"><path d="M33 7L15 32h12l-4 19 20-27H30z" fill="#ffc400" stroke="#1e2024" stroke-width="3" stroke-linejoin="round"/></svg></div><div><b>ELÉCTRICO</b><span>Sensores del motor: dónde están, pines y qué deben medir</span></div><div class="fl">›</div></button>
+    <button class="op" type="button" data-ir="electrico"><div class="ic"><svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true"><path d="M33 7L15 32h12l-4 19 20-27H30z" fill="#ffc400" stroke="#1e2024" stroke-width="3" stroke-linejoin="round"/></svg></div><div><b>ELÉCTRICO</b><span>Motor, transmisión y chasis: ubicación, medidas y buscador</span></div><div class="fl">›</div></button>
     <button class="op" type="button" data-ir="torques"><div class="ic"><img src="img/ic_torque.jpg" alt="Llaves de torque"></div><div><b>TORQUES</b><span>Valores de apriete por componente y conversor</span></div><div class="fl">›</div></button>
     <button class="op" type="button" data-ir="tareas"><div class="ic"><img src="img/ic_calib.jpg" alt="Calibración"></div><div><b>CALIBRACIÓN</b><span>ET y VIMS: calibraciones, flasheo y tareas paso a paso</span></div><div class="fl">›</div></button>
   </div>
@@ -3296,6 +3296,7 @@ var DIG036={
   nota:'Un corto del +8 V a batería no daña el ECM: tiene protección interna.'}
 };
 window.pruebaElec=function(c,f){var h=ESP036[c]?htmlEsp036(c,f):DIG036[c]?htmlDig(DIG036[c]):EXT['036-'+c]?htmlExt('036-'+c):'';return h.replace(/<br>📍 Ubicación: [^<]*/,'');};
+window.prueba027=function(c,f){return TR027[c]?htmlTr027(c,f):c=='0701'?htmlVel027(f):TMP027[c]?htmlTmp027(c,f):LF027[c]?htmlLF027(c):EXT['027-'+c]?htmlExt('027-'+c):'';};
 function htmlDig(D){
  var h='<div class="sub" style="margin-bottom:8px"><b>'+D.tit+'</b> · pines del ECM de 40 pines de tu camión (SIS SENR1128 y plano RENR8122).</div>'+svgPrueba(D)+'<div class="tPr">';
  D.med.forEach(function(m){h+='<div class="fPr"><div class="nPr">'+m[0]+'</div><div><b>'+m[1]+'</b><div class="dPr">📍 '+m[2]+'</div><div class="vPr">✅ Debe dar: <b>'+m[3]+'</b></div><div class="xPr">⚠️ '+m[4]+'</div></div></div>';});
@@ -4099,7 +4100,7 @@ var PN={ // N° de parte del componente según el plano RENR8122 (serie 2BW659-1
  '027-0177':['Sensor de temperatura del aceite de la transmisión','100-3055'],'027-0701':['Sensor de velocidad de salida de la transmisión','144-0178'],'027-0672':['Sensor de velocidad de salida del convertidor','144-0178'],
  '027-0707':['Solenoide de cambios ascendentes','144-6292'],'027-0708':['Solenoide de cambios descendentes','144-6292'],'027-0709':['Solenoide de traba (lockup)','144-6292'],
  '027-0724':['Solenoide de levante de la tolva','112-5874'],'027-0725':['Solenoide de bajada de la tolva','112-5874'],'027-0773':['Sensor de la palanca de levante','219-2389'],'027-1175':['Sensor de posición de la tolva','198-8372'],
- '027-0702':['Interruptor de la palanca de cambios','126-7896'],'027-0627':['Interruptor del freno de estacionamiento','7N-9737'],'027-0704':['Interruptor de presión del freno de servicio','7N-9737'],'027-0378':['Solenoide de autolubricación','5T-4434'],
+ '027-0702':['Interruptor de la palanca de cambios','126-7896'],'027-0627':['Interruptor del freno de estacionamiento','160-2445'],'027-0704':['Interruptor de presión del freno de servicio','3E-2034'],'027-0378':['Solenoide de autolubricación','5T-4434'],
  '027-0190':['Sensor de velocidad del motor','189-5746'],'116-0190':['Sensor de velocidad del motor','189-5746'],
  '116-0607':['Sensor de velocidad de rueda izquierda','205-9874'],'116-0608':['Sensor de velocidad de rueda derecha','205-9874'],'116-0541':['Sensor de presión del diferencial','160-1582'],'116-0835':['Sensor de temperatura del aceite del diferencial','100-3055'],
  '116-0849':['Sensor de presión de aire de frenos','141-5746'],'116-0710':['Solenoide de suministro del ARC','184-0987'],'116-0711':['Solenoide de control del ARC','165-7083'],'116-0719':['Solenoide proporcional del TCS','3T-0062'],
@@ -17552,7 +17553,7 @@ $('fxm').textContent='Escribe el número de parte y sale el dibujo con sus medid
 })();
 // FLEXIBLES JS FIN
 </script>
-<!-- ELECTRICO: sensores del motor 3516B -->
+<!-- ELECTRICO: motor 3516B, transmision y chasis -->
 <style>
 #s-electrico{background:#14181d!important;color:#eef2f6;font:16px/1.45 Arial,sans-serif;padding-bottom:20px}
 #s-electrico .cab{position:relative;background:linear-gradient(135deg,#0d1b33 0%,#13284a 60%,#1c3b66 100%);border-bottom:3px solid #ff8c1a;padding:16px 84px 14px 14px}
@@ -17567,34 +17568,52 @@ $('fxm').textContent='Escribe el número de parte y sale el dibujo con sus medid
 #s-electrico .elBar button,#s-electrico .elPr button{background:#2a323b;color:#fff;border:1px solid #46525f;border-radius:8px;padding:10px 13px;min-height:44px;font:600 14px Arial;cursor:pointer}
 #s-electrico .elBar button.on,#s-electrico .elPr button.on{background:#ffcd11;color:#111}
 #s-electrico .elLey{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 14px 10px;font-size:13px}#s-electrico .elLey i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-2px}
-#s-electrico #elFicha{margin:0 14px 14px;padding:14px;background:#1e252c;border-radius:10px;border-left:5px solid #ffcd11}
-#s-electrico #elFicha h2{margin:0 0 8px;font-size:18px}#s-electrico #elFicha dl{display:grid;grid-template-columns:minmax(95px,150px) 1fr;gap:5px 12px}#s-electrico #elFicha dt{color:#a9b5c1}
+#s-electrico .elFicha{margin:0 14px 14px;padding:14px;background:#1e252c;border-radius:10px;border-left:5px solid #ffcd11}
+#s-electrico .elFicha h2{margin:0 0 8px;font-size:18px}#s-electrico .elFicha dl{display:grid;grid-template-columns:minmax(95px,150px) 1fr;gap:5px 12px}#s-electrico .elFicha dt{color:#a9b5c1}
 #s-electrico .elPr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}#s-electrico .elPr b{color:#ffcd11;font-size:14px}
 #s-electrico .elPrR:not(:empty){margin-top:12px;padding:12px;background:#fff;color:#1f2328;border-radius:8px;overflow-x:auto}
 #s-electrico .elLis{margin:0 14px 14px;overflow-x:auto}#s-electrico .elLis table{border-collapse:collapse;width:100%;font-size:14px}#s-electrico .elLis th,#s-electrico .elLis td{padding:8px;text-align:left;border-bottom:1px solid #333d47;background:none;color:#eef2f6}#s-electrico .elLis tbody tr{cursor:pointer}#s-electrico .elLis tbody tr.on{background:#3a3514}#s-electrico .elLis th{color:#ffcd11}
 #s-electrico .elNota{margin:0 14px;font-size:14px;color:#c9d2db}#s-electrico .elNota b{color:#ffcd11}
+#s-electrico .elPes{display:flex;gap:6px;padding:10px 14px 0}#s-electrico .elPes button{flex:1;background:#2a323b;color:#fff;border:1px solid #46525f;border-radius:8px;min-height:48px;padding:8px;font:700 14px/1.2 Arial;cursor:pointer}#s-electrico .elPes button.on{background:#ff8c1a;color:#111;border-color:#ff8c1a}
+#s-electrico .elBus{padding:12px 14px 4px}#s-electrico .elBus label{display:block;font-weight:700;font-size:14px;color:#ffcd11;margin-bottom:6px}#s-electrico .elBus input{width:100%;min-height:48px;border-radius:8px;border:2px solid #46525f;background:#fff;color:#111;font:16px Arial;padding:8px 12px}
+#s-electrico .elRes button{display:block;width:100%;text-align:left;background:#1e252c;color:#fff;border:1px solid #46525f;border-left:5px solid #ffcd11;border-radius:8px;margin-top:6px;padding:9px 12px;min-height:48px;font:15px/1.35 Arial;cursor:pointer}#s-electrico .elRes small{display:block;color:#a9b5c1;font-size:13px}#s-electrico .elRes p{margin-top:8px;font-size:14px;color:#ffcd11}
+#s-electrico .elPan{display:none;padding-top:10px}#s-electrico .elPan.on{display:block}
 </style>
 <section class="vista" id="s-electrico"><button class="volver" type="button">◀ MENÚ</button>
-<div class="cab"><h2>ELÉCTRICO CAT 789-C</h2><p>Sensores del motor 3516B · camión 2BW00723, motor 7TR01544</p><img class="logo" alt="Logo Eric Tapia Valenzuela"></div>
-<div class="elVis" id="elVis"></div>
-<div class="elBar" id="elBar"></div>
+<div class="cab"><h2>ELÉCTRICO CAT 789-C</h2><p>Motor 3516B, transmisión y chasis · camión 2BW00723, motor 7TR01544, transmisión 6LE01513</p><img class="logo" alt="Logo Eric Tapia Valenzuela"></div>
+<div class="elBus"><label for="elQ">🔎 Buscar por nombre, N° de parte o código</label><input id="elQ" type="search" autocomplete="off" placeholder="Ej: temperatura, 144-0178, 0707"><div class="elRes" id="elRes" aria-live="polite"></div></div>
+<div class="elPes"><button type="button" class="on" data-p="0">MOTOR 3516B</button><button type="button" data-p="1">TRANSMISIÓN Y CHASIS</button></div>
+<div class="elPan on" id="elP0">
+<div class="elVis"></div><div class="elBar"></div>
 <div class="elLey"><span><i style="background:#39c6f0"></i>5 V</span><span><i style="background:#ff9a2e"></i>8 V</span><span><i style="background:#ffe14a"></i>12 V</span><span><i style="background:#5fd66b"></i>Interruptor</span><span><i style="background:#e3a6ff"></i>Otro</span><span>Número transparente = está al otro lado del motor</span></div>
-<div id="elFicha"></div>
-<div class="elLis"><table><thead><tr><th>N°</th><th>Sensor</th><th>N° de parte</th><th>Señal en ECM</th><th>Código</th></tr></thead><tbody id="elTb"></tbody></table></div>
+<div class="elFicha"></div>
+<div class="elLis"><table><thead><tr><th>N°</th><th>Sensor</th><th>N° de parte</th><th>Señal en ECM</th><th>Código</th></tr></thead><tbody></tbody></table></div>
 <div class="elNota"><b>Izquierda y derecha</b> son las del camión, sentado en la cabina mirando adelante.<br>
 <b>De dónde sale:</b> plano eléctrico RENR8122 (2BW659 a 1846), manual RSNR2212, libro de partes SEBP2790 y medidas del 3D del SIS.<br>
 <b>Otro camión o motor:</b> los números de parte pueden cambiar según la serie. Compruébalos en el SIS con la serie del motor antes de pedir.<br>
 <b>Aproximado:</b> la posición del 15 y del 16 se sacó de la lámina, no del 3D. El motor está simplificado: sirve para ubicar los sensores, no para pedir repuestos. Los sensores se ven más grandes que lo real.<br>
 <b>No está en el motor:</b> sensor del acelerador 204-7949, en el pedal 137-0013 de la cabina. Alimentación 8 V, señal en P2-24, código 091.</div>
+</div>
+<div class="elPan" id="elP1">
+<div class="elVis"></div><div class="elBar"></div>
+<div class="elLey"><span><i style="background:#39c6f0"></i>10 V</span><span><i style="background:#ff9a2e"></i>8 V</span><span><i style="background:#ffe14a"></i>24 V</span><span><i style="background:#5fd66b"></i>Interruptor</span><span><i style="background:#ff7d7d"></i>Solenoide</span><span><i style="background:#e3a6ff"></i>Otro</span><span>Número transparente = está tapado por otra pieza</span></div>
+<div class="elFicha"></div>
+<div class="elLis"><table><thead><tr><th>N°</th><th>Componente</th><th>N° de parte</th><th>Señal en ECM</th><th>Código</th></tr></thead><tbody></tbody></table></div>
+<div class="elNota"><b>Izquierda y derecha</b> son las del camión, sentado en la cabina mirando adelante.<br>
+<b>Al tocar un número</b>, la vista se acerca y lo que tapa se pone transparente. Con "Vista general" vuelve el camión completo.<br>
+<b>De dónde sale:</b> plano eléctrico RENR8122 (2BW659 a 1846), manuales SENR1502, SENR1520, SENR1522 y SENR1532, libro de partes 174-0748 y medidas del 3D del SIS.<br>
+<b>Otro camión:</b> los números de parte pueden cambiar según la serie. Compruébalos en el SIS antes de pedir.<br>
+<b>El camión está simplificado:</b> sirve para ubicar los componentes, no para pedir repuestos. Los componentes se ven más grandes que lo real.<br>
+<b>Sin confirmar:</b> el lugar del 26, nivel de aceite de la transmisión. El SIS no lo muestra.</div>
+</div>
 </section>
 <script>
-// ELECTRICO JS: sensores del motor 3516B (plano RENR8122, RSNR2212, SEBP2790)
+// ELECTRICO JS: motor 3516B (plano RENR8122, RSNR2212, SEBP2790) y transmision/chasis (RENR8122, SENR1502/1520/1522/1532)
 (function(){
-var SEC=document.getElementById('s-electrico'),arr=null;
+var SEC=document.getElementById('s-electrico'),arr=[null,null],pes=0;
 // usa las mismas pruebas de CODIGOS VIMS, sin guardar nada en el historial
-function prueba(c,f){return window.pruebaElec?window.pruebaElec(c,f):'';}
 var PR={1:'0273',2:'0274',3:'0101',4:'0542',5:'0543',6:'0110',7:'0829',8:'0190',13:'0828',14:'0827',15:'0275',16:'0261'};
-function crea(){var T=THREE,AZ='#39c6f0',NA='#ff9a2e',AM='#ffe14a',VE='#5fd66b',MO='#e3a6ff';
+var AZ='#39c6f0',NA='#ff9a2e',AM='#ffe14a',VE='#5fd66b',MO='#e3a6ff',VA=AZ,SO='#ff7d7d',RJ=AM;
 var M5='A-B: 5,0 ± 0,2 V · señal C-B: 0,2 a 4,8 V',M8='A-B: 8,0 ± 0,4 V · señal en %: 16 a 21 bajo 49 °C, 22 a 88 entre 49 y 851 °C';
 // p = posición en mm (3D del SIS: +X adelante, +Y arriba, +Z derecha); d = hacia dónde sale el sensor
 var S=[
@@ -17615,8 +17634,41 @@ var S=[
 {n:15,t:'Presión de admisión del turbo derecho',pn:'161-9926',p:[7600,1000,440],d:[0,1,0],c:AZ,co:'J25/P25 (plano: A-C14)',e:'P2-2',w:'F714-PK',m:M5,k:'275',u:'Adelante, arriba, lado derecho. Lo marcado es el conector (posición aproximada). El izquierdo, J28 y P2-14, sale SIN USO en el plano de tu camión'},
 {n:16,t:'Toma de calibración de sincronización',pn:'Sin número en lo revisado',p:[4990,40,400],d:[0,0,1],c:MO,co:'J26/P26 (plano: A-C43), 2 pines',e:'P1-18 y P1-12',w:'F723-PK y F724-PU',m:'Sensor de calibración: 110 a 200 Ω entre 1 y 2 · más de 6,0 V CA en ralentí',k:'261',u:'Atrás, lado derecho, en la caja del volante (posición aproximada)'}];
 S.forEach(function(s){var c=PR[s.n];if(c)s.pr=s.c==AZ?[[c,'03','FMI 03'],[c,'04','FMI 04']]:[[c,'','VER PRUEBA']];});
-function q(p){return new T.Vector3((p[0]-6350)/100,p[1]/100,p[2]/100);}
-var el=document.getElementById('elVis'),r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;el.appendChild(r.domElement);
+// ===== TRANSMISIÓN Y CHASIS (MID 027). p = mm del 3D del SIS; x = números antiguos o de reemplazo, solo para el buscador; ap = posición aproximada
+var MV='A-B: unos 10 V · señal al girar la transmisión',MT='A-B: unos 8 V · señal C-B: unos 5 V promedio',MD='Contacto: debe cambiar al taparse el filtro',MF='Los 2 contactos deben cambiar entre abierto y cerrado al frenar y soltar';
+var SC=[
+{n:1,t:'Velocidad de salida de la transmisión',pn:'144-0178',p:[2456,-78,162],d:[0,.84,.54],c:VA,co:'K-C8',e:'J2-38',w:'710-GN',m:MV,k:'701',pr:'0701',u:'Caja de engranajes, extremo de entrada de la transmisión, arriba a la derecha'},
+{n:2,t:'Velocidad de salida del convertidor',pn:'144-0178',p:[4372,146,-97],d:[0,.8,-.6],c:VA,co:'A-C4',e:'J2-23',w:'452-PU',m:MV,k:'672',pr:'0672',u:'Atrás del convertidor, arriba, hacia la izquierda'},
+{n:3,t:'Temperatura del aceite de la transmisión',pn:'100-3055',p:[5292,233,1215],d:[0,1,0],c:NA,co:'M-C14',e:'J2-4',w:'428-OR',m:MT,k:'177',pr:'0177',ap:1,u:'Lado derecho, por fuera del bastidor, junto al filtro de carga de la transmisión'},
+{n:4,t:'Temperatura del aceite del convertidor',pn:'118-7226',p:[4480,236,-333],d:[0,.55,-.83],c:NA,co:'A-C3',e:'J2-6',w:'481-GN',m:MT,k:'826',pr:'0826',ap:1,u:'Atrás del convertidor, lado izquierdo'},
+{n:5,t:'Interruptor de marcha (marcha real)',pn:'338-1462 + arnés 324-0843 (de fábrica: 216-0280)',x:'338-1462 324-0843 216-0280',p:[1600,26,260],d:[0,0,1],k0:.7,c:VE,co:'J-C1 y K-C4',e:'J1-29 a J1-33',w:'721-BR, 722-WH, 723-OR, 724-YL y 725-GN',m:'Verificación de tierra en J1-36 (726-BU)',k:'700',pr:'0700',u:'En la transmisión, en el accionador giratorio del control hidráulico'},
+{n:6,t:'Sensor de la palanca de la tolva',pn:'266-1483 (de fábrica: 219-2389)',x:'266-1483 219-2389',p:[6640,2090,-2807],d:[0,1,0],c:MO,co:'CONN 15',e:'J2-11',w:'H710-PK',m:'Retorno J1-16: menos de 5 Ω',k:'773',pr:'0773',u:'Cabina, al lado izquierdo del asiento'},
+{n:7,t:'Sensor de posición de la tolva',pn:'266-2338 (de fábrica: 198-8372) + separador 170-7663',x:'266-2338 198-8372 170-7663',p:[12,880,-702],d:[0,0,1],c:RJ,co:'W-C2',e:'J2-18',w:'E750-PU',m:'A-B: 18 a 24 V · señal con la tolva abajo: menos de 98 %',k:'1175',pr:'1175',u:'Atrás, por dentro del bastidor izquierdo, junto al pivote de la tolva'},
+{n:8,t:'Palanca de cambios (interruptor)',pn:'126-7896',p:[6872,2431,-2133],d:[0,1,0],c:VE,co:'Conector de la palanca',e:'J1-14, J1-24, J1-35, J1-19 y J1-27',w:'711-BR, 712-WH, 713-OR, 714-YL y 715-GN',m:'Verificación de tierra en J1-23 (716-BU)',k:'702',pr:'0702',u:'Cabina, en la consola, al lado derecho del asiento'},
+{n:9,t:'Solenoide de cambio ascendente',pn:'302-3809 (de fábrica: 144-6292)',x:'302-3809 144-6292',p:[1478,113,215],d:[0,1,0],k0:.55,c:SO,co:'K-C7',e:'J1-12',w:'703-BU',m:'Arnés: menos de 5 Ω con puente · retorno K922-YL en J1-7',k:'707',pr:'0707',ap:2,u:'Encima del control hidráulico de la transmisión'},
+{n:10,t:'Solenoide de cambio descendente',pn:'302-3809 (de fábrica: 144-6292)',x:'302-3809 144-6292',p:[1563,113,215],d:[0,1,0],k0:.55,c:SO,co:'K-C6',e:'J1-18',w:'704-GY',m:'Arnés: menos de 5 Ω con puente · retorno K922-YL en J1-7',k:'708',pr:'0708',ap:2,u:'Encima del control hidráulico de la transmisión'},
+{n:11,t:'Solenoide de traba (lockup)',pn:'302-3809 (de fábrica: 144-6292)',x:'302-3809 144-6292',p:[1653,113,215],d:[0,1,0],k0:.55,c:SO,co:'K-C5',e:'J1-11',w:'705-PK',m:'Arnés: menos de 5 Ω con puente · retorno K922-YL en J1-7',k:'709',pr:'0709',ap:2,u:'Encima del control hidráulico de la transmisión'},
+{n:12,t:'Solenoide para levantar la tolva',pn:'112-5874',x:'148-2350',p:[3000,-230,500],d:[0,1,0],c:SO,co:'K-C2',e:'J2-13',w:'G704-YL',m:'Retorno E790-PK en J2-3',k:'724',pr:'0724',ap:2,u:'En la válvula de levante, por dentro del bastidor, hacia el lado derecho'},
+{n:13,t:'Solenoide para bajar la tolva',pn:'112-5874',x:'148-2350',p:[3540,-230,500],d:[0,1,0],c:SO,co:'K-C3',e:'J2-19',w:'G705-GN',m:'Retorno E790-PK en J2-3',k:'725',pr:'0725',ap:2,u:'En la válvula de levante, por dentro del bastidor, hacia el lado derecho'},
+{n:14,t:'Solenoide de autolubricación',pn:'5T-4434',p:[6700,2585,1700],d:[0,1,0],c:SO,co:'L-C4',e:'J2-8',w:'801-PK',m:'Bobina: unos pocos ohmios',k:'378',pr:'0378',ap:1,u:'Plataforma derecha, en la bomba de grasa'},
+{n:15,t:'Solenoide del freno de estacionamiento',pn:'188-2461',p:[5716,1935,-1520],d:[0,1,0],k0:.7,c:SO,co:'L-C5',e:'J2-7',w:'A958-WH',m:'Retorno E790-PK en J2-3',k:'681',pr:'0681',u:'Detrás de la cabina, zona de cañerías de freno'},
+{n:16,t:'Interruptor del freno secundario y estacionamiento',pn:'160-2445',p:[5730,2035,-1610],d:[0,1,0],k0:.6,c:VE,co:'L-C10',e:'J1-26',w:'720-PU',m:MF,k:'627',pr:'0627',ap:1,u:'Detrás de la cabina, zona de cañerías de freno'},
+{n:17,t:'Interruptor del freno de servicio y retardador',pn:'3E-2034',p:[5730,2035,-1690],d:[0,1,0],k0:.6,c:VE,co:'L-C9',e:'J1-25',w:'706-BR',m:MF,k:'704',pr:'0704',ap:1,u:'Detrás de la cabina, zona de cañerías de freno'},
+{n:18,t:'Interruptor de bloqueo del freno',pn:'242-8903',p:[5640,2060,-1490],d:[-1,0,0],k0:.7,c:VE,co:'L-C1',e:'J2-5',w:'R989-PU',m:'Contacto de 2 cables',k:'—',u:'Detrás de la cabina, zona de cañerías de freno'},
+{n:19,t:'Filtro de carga de la transmisión (derivación)',pn:'391-7125 (de fábrica: 164-7577)',x:'391-7125 164-7577',p:[5372,150,1310],d:[0,0,1],c:VE,co:'M-C12',e:'J1-13',w:'426-BR',m:MD,k:'—',ap:1,u:'Lado derecho, detrás de la rueda delantera, en la base del filtro de adelante'},
+{n:20,t:'Filtro de lubricación de la transmisión (derivación)',pn:'391-7125 (de fábrica: 164-7577)',x:'391-7125 164-7577',p:[5061,0,1170],d:[0,0,1],c:VE,co:'M-C6',e:'J1-20',w:'R971-YL',m:MD,k:'—',ap:1,u:'Lado derecho, detrás de la rueda delantera, en la base del filtro de atrás'},
+{n:21,t:'Filtro de entrada del convertidor (diferencial)',pn:'144-5661',p:[4366,370,1302],d:[0,0,1],c:VE,co:'M-C1',e:'No va al ECM de transmisión',w:'A491-WH',m:MD,k:'—',ap:1,u:'Lado derecho, junto al estanque hidráulico, en la base del filtro del convertidor'},
+{n:22,t:'Rejilla del convertidor y freno delantero (derivación)',pn:'391-7125 (de fábrica: 164-7577)',x:'391-7125 164-7577',p:[5155,-60,-1126],d:[0,0,-1],c:VE,co:'A-C2',e:'Va al VIMS',w:'A493-YL',m:MD,k:'—',ap:1,u:'Lado izquierdo, detrás de la rueda delantera, por fuera del bastidor'},
+{n:23,t:'Rejilla 1 del circuito de la tolva (derivación)',pn:'391-7125 (de fábrica: 164-7577)',x:'391-7125 164-7577',p:[3112,660,428],d:[-1,0,0],k0:.8,c:VE,co:'M-C19 o M-C20',e:'J1-39',w:'A492-OR',m:MD,k:'—',u:'Por dentro del bastidor, sobre la válvula de levante'},
+{n:24,t:'Rejilla 2 del circuito de la tolva (derivación)',pn:'391-7125 (de fábrica: 164-7577)',x:'391-7125 164-7577',p:[3112,660,597],d:[-1,0,0],k0:.8,c:VE,co:'M-C19 o M-C20',e:'J1-39',w:'A492-OR',m:MD,k:'—',u:'Por dentro del bastidor, sobre la válvula de levante, al lado de la otra'},
+{n:25,t:'ECM de transmisión y chasis',pn:'164-6901',p:[5752,2215,-1965],d:[-1,0,0],k0:.7,c:RJ,co:'J1 (L-C2) y J2 (L-C3), 40 pines cada uno',e:'—',w:'+24 V: 126-PK en J1-1 y J1-6 · tierra: 202-BK en J1-2 y J1-5',m:'+10 V en J2-15 · +8 V en J2-12',k:'MID 027',u:'Atrás de la cabina, por fuera'},
+{n:26,t:'Interruptor de nivel de aceite de la transmisión',pn:'Sin número en el plano',p:null,c:VE,co:'M-C5',e:'J2-10',w:'496-WH',m:'Contacto de 2 cables',k:'—',u:'Sin confirmar: el SIS no muestra el lugar. No se marcó en el dibujo'}];
+
+SC.forEach(function(s){s.pr=s.pr?[[s.pr,'','VER PRUEBA']]:null;});
+var DAT=[S,SC];
+function crea(M){var T=THREE,S=M.S,PA=M.pa;
+function q(p){return M.id?new T.Vector3((p[0]-3250)/400,p[1]/400,p[2]/400):new T.Vector3((p[0]-6350)/100,p[1]/100,p[2]/100);}
+var el=PA.querySelector('.elVis'),r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;el.appendChild(r.domElement);
 function ctx(w,h,f){var c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t;}
 function grad(st){return function(g,w,h){var a=g.createLinearGradient(0,0,0,h);st.forEach(function(s){a.addColorStop(s[0],s[1]);});g.fillStyle=a;g.fillRect(0,0,w,h);};}
 var sc=new T.Scene();sc.background=ctx(4,512,grad([[0,'#2c5785'],[.45,'#7f9cbb'],[.8,'#d5dfe8'],[1,'#eef2f6']]));
@@ -17624,8 +17676,10 @@ var ev=ctx(1024,512,function(g,w,h){grad([[0,'#9fb4c9'],[.5,'#5d6b78'],[1,'#2a30
 sc.add(new T.HemisphereLight(0xe8eef5,0x2a2520,.45));var kl=new T.DirectionalLight(0xffffff,2.2);kl.position.set(18,34,-24);kl.castShadow=true;kl.shadow.mapSize.set(2048,2048);kl.shadow.bias=-.0006;var sh=kl.shadow.camera;sh.left=sh.bottom=-22;sh.right=sh.top=22;sh.far=100;sc.add(kl);var fl=new T.DirectionalLight(0xdfe9ff,1.3);fl.position.set(-14,16,26);sc.add(fl);
 function mt(c,m,g){return new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),metalness:m,roughness:g,side:T.DoubleSide});}
 var YE=mt(0xe0a200,.1,.45),YD=mt(0xc78f00,.1,.5),FE=mt(0x6d6a66,.6,.6),AC=mt(0xb9bfc5,.9,.32),NG=mt(0x17191c,.1,.6),EX=mt(0x6b5446,.4,.7),BL=mt(0xe9e6dc,.05,.5);
-var mot=new T.Group();sc.add(mot);
-function add(g,m,x,y,z,rx,ry,rz){var o=new T.Mesh(g,m);o.position.set(x||0,y||0,z||0);o.rotation.set(rx||0,ry||0,rz||0);o.castShadow=o.receiveShadow=true;mot.add(o);return o;}
+var mot=new T.Group(),TAG='',CAPAS={};sc.add(mot);
+// cada capa del camion tiene sus propios materiales, para poder ponerla transparente sola
+function capa(m){if(!TAG)return m;var c=CAPAS[TAG]||(CAPAS[TAG]={ms:{},ob:[],f:false});return c.ms[m.uuid]||(c.ms[m.uuid]=m.clone());}
+function add(g,m,x,y,z,rx,ry,rz){var o=new T.Mesh(g,capa(m));if(TAG){o.userData.c=TAG;CAPAS[TAG].ob.push(o);}o.position.set(x||0,y||0,z||0);o.rotation.set(rx||0,ry||0,rz||0);o.castShadow=o.receiveShadow=true;mot.add(o);return o;}
 // caja con bordes redondeados, centrada
 function rb(w,h,d,b){b=b||.12;b=Math.min(b,w*.3,h*.3,d*.3);var s=new T.Shape(),x=w/2-b,y=h/2-b;s.moveTo(-x,-y);s.lineTo(x,-y);s.lineTo(x,y);s.lineTo(-x,y);s.closePath();var g=new T.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4});g.translate(0,0,-(d-2*b)/2);return g;}
 function cx(R,L,R2,s){var g=new T.CylinderGeometry(R,R2==null?R:R2,L,s||48);g.rotateZ(-Math.PI/2);return g;} // eje X; R adelante
@@ -17634,6 +17688,7 @@ function cy(R,L,R2,s){return new T.CylinderGeometry(R,R2==null?R:R2,L,s||40);}
 function perf(P,x0,x1,m){var s=new T.Shape();P.forEach(function(p,i){i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]);});s.closePath();var g=new T.ExtrudeGeometry(s,{depth:x1-x0-.2,bevelEnabled:true,bevelSize:.08,bevelThickness:.1,bevelSegments:3});var o=add(g,m,x1-.1,0,0,0,-Math.PI/2,0);return o;}
 function tubo(P,R,m,o){return add(new T.TubeGeometry(new T.CatmullRomCurve3(P.map(function(p){return new T.Vector3(p[0],p[1],p[2]);}),false,'catmullrom',.35),60,R,20,false),m);}
 function perno(x,y,z,ax,R){R=R||.13;var o=add(new T.CylinderGeometry(R,R,.14,6),AC,x,y,z);if(ax=='z')o.rotation.x=Math.PI/2;if(ax=='x')o.rotation.z=Math.PI/2;return o;}
+if(!M.id){
 // --- bloque en V (perfil z,y)
 (function(){var m=[[0,-2.1],[3.5,-2.1],[3.5,2.4],[5.1,2.7],[5.1,4.1],[4.73,4.25],[1.27,6.2],[0,4.6]],P=m.concat(m.slice(1,-1).reverse().map(function(p){return [-p[0],p[1]];}));perf(P,-10.5,11.5,YE);})();
 [1,-1].forEach(function(s){
@@ -17693,38 +17748,185 @@ add(rb(.7,.14,1.3,.03),FE,12.5,9.93,4.1);add(rb(.5,.5,.45,.08),AC,-1.72,3.17,5.4
   add(cx(.13,L*.72,null,16),RO,x0+L*.36,y,z);add(cx(0,L*.28,.36,24),RO,x0+L*.86,y,z);
   var t=ctx(512,128,function(g){g.font='900 104px Arial';g.textAlign='center';g.textBaseline='middle';g.lineWidth=12;g.strokeStyle='#fff';g.strokeText('FRONT',256,66);g.fillStyle='#d01010';g.fillText('FRONT',256,66);});
   var o=new T.Mesh(new T.PlaneGeometry(3.2,.8),new T.MeshBasicMaterial({map:t,transparent:true}));o.position.set(x0+L*.45,y-.72,z);if(s<0)o.rotation.y=Math.PI;mot.add(o);});
+}else{
+// --- CAMIÓN: todo en mm del 3D del SIS (+X adelante, +Y arriba, +Z derecha)
+mot.scale.setScalar(1/400);mot.position.set(-3250/400,0,0);
+var GO=mt(0x1b1c1e,.02,.92),GR=mt(0x4a4f55,.5,.55),VI=new T.MeshStandardMaterial({color:0x9cc4dc,metalness:.1,roughness:.08,transparent:true,opacity:.28,side:T.DoubleSide,depthWrite:false}),CR=mt(0xd9d6cc,.1,.6);
+function bx(m,x0,y0,z0,x1,y1,z1,b){return add(rb(x1-x0,y1-y0,z1-z0,b||25),m,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2);}
+// placa de contorno (x,y) con espesor en z
+function pl(P,z0,z1,m,b){b=b||8;var s=new T.Shape();P.forEach(function(p,i){i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]);});s.closePath();return add(new T.ExtrudeGeometry(s,{depth:z1-z0-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:2}),m,0,0,z0+b);}
+// cilindro entre dos puntos
+function ba(a,b,R,m,n){var A=new T.Vector3(a[0],a[1],a[2]),B=new T.Vector3(b[0],b[1],b[2]),d=B.clone().sub(A),o=add(new T.CylinderGeometry(R,R,d.length(),n||28),m);o.position.copy(A).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o;}
+var dos=[1,-1];
+// ruedas: 2 adelante y 4 atrás
+TAG='ruedas';
+(function(){
+  var R=1700,w=470,pr=[[830,-330],[900,-430],[1250,-w],[1480,-450],[1590,-400],[1600,0],[1590,400],[1480,450],[1250,w],[900,430],[830,330]].map(function(p){return new T.Vector2(p[0],p[1]);});
+  var la=new T.LatheGeometry(pr,72);la.rotateX(Math.PI/2);
+  function taco(s){var N=34,P=new T.Shape();for(var i=0;i<N;i++){var a=i/N*Math.PI*2,h=Math.PI*2/N;[[a,1585],[a+h*.12,R],[a+h*.66,R],[a+h*.78,1585]].forEach(function(p,j){var x=p[1]*Math.cos(p[0]),y=p[1]*Math.sin(p[0]);(i||j)?P.lineTo(x,y):P.moveTo(x,y);});}P.closePath();var H=new T.Path();H.absarc(0,0,1450,0,Math.PI*2,true);P.holes.push(H);var g=new T.ExtrudeGeometry(P,{depth:400,bevelEnabled:false,curveSegments:40});g.translate(0,0,s>0?20:-420);g.rotateZ(s>0?0:Math.PI/N);return g;}
+  var t1=taco(1),t2=taco(-1);
+  [[6293,2715],[6293,-2715],[593,1800],[593,2825],[593,-1800],[593,-2825]].forEach(function(p){var s=p[1]>0?1:-1;[la,t1,t2].forEach(function(g){add(g,GO,p[0],-457,p[1]);});
+    if(Math.abs(p[1])<2000)return;
+    var ar=new T.LatheGeometry([[840,s*300],[800,s*330],[760,s*250],[700,s*120],[430,s*60],[420,s*180],[330,s*250],[0,s*250]].map(function(a){return new T.Vector2(a[0],a[1]);}),60);ar.rotateX(Math.PI/2);add(ar,YE,p[0],-457,p[1]);
+    for(var i=0;i<16;i++)perno(p[0]+570*Math.cos(i*Math.PI/8),-457+570*Math.sin(i*Math.PI/8),p[1]+s*105,'z',26).scale.y=350;});
+})();
+// eje trasero y mandos finales
+TAG='eje';
+add(cz(560,2300,56),YE,593,-330,0);add(cz(430,5000,48),YE,593,-457,0);add(new T.SphereGeometry(640,40,28),YE,560,-330,0);add(cx(420,520),YE,1010,-330,0);
+dos.forEach(function(s){ba([-110,-640,s*930],[-110,-60,s*930],150,AC);ba([-110,-120,s*930],[-110,700,s*930],205,YE);});
+// bastidor
+TAG='bastidor';
+dos.forEach(function(s){
+  pl([[-250,1000],[330,1000],[760,520],[4700,430],[8800,430],[8800,-120],[4700,-120],[1700,-230],[900,60],[-60,430],[-250,520]],s>0?730:-930,s>0?930:-730,YE,14);
+  add(cz(130,260),FE,20,870,s*830);
+  bx(YE,5950,430,s>0?900:-1500,6550,1500,s>0?1500:-900,60);
+  ba([6293,-640,s*1750],[6293,250,s*1750],170,AC);ba([6293,100,s*1750],[6293,1500,s*1750],235,YE);add(cz(330,700,40),YE,6293,-457,s*2050);});
+bx(YE,8700,-420,-1839,9100,430,1839,60);bx(YE,-240,560,-730,20,860,730,30);bx(YE,3650,-120,-730,3850,300,730,30);bx(YE,2150,-900,-600,2300,-640,600,30);
+bx(YE,6080,-480,-1700,6500,-260,1700,50);
+dos.forEach(function(s){[1250,1600].forEach(function(z){add(cx(120,40),CR,9110,60,s*z);add(cx(135,30),NG,9095,60,s*z);});});
+// cilindros de levante
+TAG='levanteCil';
+dos.forEach(function(s){ba([2800,-800,s*1250],[2480,600,s*1250],190,YE);ba([2480,560,s*1250],[2320,1350,s*1250],120,AC);add(cz(150,300),YE,2800,-800,s*1250);});
+// transmisión, caja de engranajes, cardán y convertidor
+TAG='trans';
+add(cx(350,900,null,56),YE,1600,-250,0);add(cx(395,60,null,56),FE,1180,-250,0);add(cx(395,60,null,56),FE,2060,-250,0);
+for(var i=0;i<16;i++)[1215,2025].forEach(function(x){perno(x,-250+372*Math.sin(i*Math.PI/8),372*Math.cos(i*Math.PI/8),'x',20).scale.y=250;});
+add(rb(330,980,860,70),YE,2230,-290,0);add(cx(300,130,null,48),YE,2440,-330,0);add(cx(170,120),AC,2550,-330,0);
+bx(YE,1394,-80,-82,1858,110,260,25);bx(YD,1400,110,-82,1850,300,90,25);for(i=0;i<5;i++){perno(1430+98*i,118,235,'y',14).scale.y=160;perno(1430+98*i,308,5,'y',14).scale.y=160;}
+bx(FE,1475,-740,160,1776,-430,460,40);
+TAG='cardan';
+ba([2600,-325,0],[4210,-30,10],95,FE);[[2640,-318],[4180,-36]].forEach(function(p){add(new T.SphereGeometry(150,28,20),AC,p[0],p[1],5);});
+TAG='conv';
+add(cx(190,140),YE,4350,-6,17);add(cx(290,120,235),YE,4440,-6,17);add(cx(440,480,430,60),YE,4720,-6,17);add(cx(480,50,null,60),YE,4965,-6,17);
+for(i=0;i<20;i++)perno(4935,-6+462*Math.sin(i*Math.PI/10),17+462*Math.cos(i*Math.PI/10),'x',17).scale.y=250;
+[-60,60].forEach(function(z){bx(FE,4560,-560,z-45,4860,-430,z+45,15);});
+// motor simplificado
+TAG='motor';
+bx(YE,5050,-230,-420,7560,420,420,60);bx(YE,5300,-640,-330,7500,-230,330,60);add(cx(400,170,null,56),YE,5030,0,0);bx(YE,7500,-260,-480,7660,520,480,60);
+dos.forEach(function(s){for(var k=0;k<8;k++){var o=add(rb(230,430,330,40),YE,7270-262*k,640,s*330);o.rotation.x=s*Math.PI/6;}add(cx(65,2100),EX,6380,960,s*175);[6880,5920].forEach(function(x){add(new T.TorusGeometry(115,60,16,36),EX,x,1130,s*285,0,Math.PI/2,0);add(cx(100,260),AC,x+80,1130,s*285);});});
+bx(YE,5250,600,-120,7300,840,120,30);add(cx(290,120),NG,7730,0,0);
+// radiador, capó y parrilla
+TAG='capo';
+bx(NG,8230,-540,-1150,8600,1880,1150,30);bx(YE,8180,-560,-1250,8640,1920,-1120,25);bx(YE,8180,-560,1120,8640,1920,1250,25);bx(YE,8180,1860,-1250,8640,2000,1250,25);
+for(i=0;i<16;i++)bx(FE,8596,-440+145*i,-1110,8622,-400+145*i,1110,6);
+bx(YE,5900,1960,-1150,8620,2050,1150,30);bx(YE,8480,2040,-1000,8640,2420,1000,30);
+// estanques
+TAG='estanques';
+bx(YE,2800,-900,-2700,4260,930,-1000,170);bx(YD,2795,300,-2712,4265,345,-990,10);bx(YD,2795,-420,-2712,4265,-375,-990,10);add(cy(110,90),FE,3950,960,-2300);
+[[3140,240],[3330,-330]].forEach(function(p){});
+bx(YE,2990,-590,1030,4300,480,1890,200);bx(YD,2985,-120,1020,4305,-80,1900,10);[3300,3950].forEach(function(x){add(cy(85,80),FE,x,505,1450);});[-300,150].forEach(function(y){add(cz(55,30),CR,3350,y,1895);add(cz(70,18),AC,3350,y,1890);});
+// filtros del tren de fuerza, lado derecho, y rejilla del convertidor, lado izquierdo
+TAG='filtros';
+function filtro(x,z,y0,y1,R){add(cy(R,y1-y0-190),YE,x,(y0+y1-190)/2,z);add(new T.SphereGeometry(R,32,10,0,Math.PI*2,Math.PI/2,Math.PI/2),YE,x,y0,z).scale.y=.35;add(cy(R*1.14,34),AC,x,y1-180,z);bx(YE,x-R*1.12,y1-165,z-R*1.05,x+R*1.12,y1,z+R*1.05,24);add(cy(26,30,null,6),AC,x,y0-30,z);}
+filtro(5372,1195,-340,233,108);filtro(5061,1069,-270,77,96);filtro(4366,1214,-130,444,84);
+ba([5190,170,1195],[5180,20,1090],38,FE);ba([4366,330,1130],[4366,330,930],40,FE);ba([5372,150,1090],[5372,150,930],42,FE);
+add(cx(76,290),YE,5155,-60,-1050);add(cx(92,34),AC,5022,-60,-1050);add(cx(92,34),AC,5288,-60,-1050);ba([5155,0,-1050],[5155,135,-1050],46,YE);ba([5155,-130,-1050],[5155,-260,-1050],46,FE);
+// válvula de levante y rejillas del circuito de la tolva
+TAG='levante';
+bx(YE,2960,-560,320,3580,-230,680,40);[3060,3200,3340,3480].forEach(function(x){add(cy(52,90),AC,x,-600,500);});add(cx(120,110),YE,2905,-390,500);add(cx(120,110),YE,3635,-390,500);
+[3080,3270,3460].forEach(function(x){ba([x,-300,680],[x,-300,735],60,FE);});
+[428,597].forEach(function(z){add(cx(64,200),YE,3215,660,z);add(cx(76,26),AC,3125,660,z);ba([3215,600,z],[3215,430,z],42,FE);});
+bx(FE,3080,470,350,3340,500,680,8);
+// plataforma, bomba de grasa, escaleras y barandas
+TAG='plataforma';
+bx(GR,5600,1770,1250,8640,1830,3750,12);bx(GR,5400,1640,-3750,8640,1700,-1180,12);bx(YE,8560,1400,1250,8660,1850,3750,20);bx(YE,8560,1400,-3750,8660,1850,-1250,20);
+dos.forEach(function(s){[[6500,3700],[7550,3700],[8600,3700],[8600,2500],[8600,1400]].forEach(function(p){ba([p[0],1800,s*p[1]],[p[0],2850,s*p[1]],20,YE,10);});[2330,2850].forEach(function(y){ba([6500,y,s*3700],[8600,y,s*3700],18,YE,10);ba([8600,y,s*3700],[8600,y,s*1400],18,YE,10);});
+  [0,340].forEach(function(z){ba([8800,-900,s*(1950+z)],[8640,1780,s*(1950+z)],20,YE,10);});for(var k=0;k<9;k++)ba([8790-18*k,-760+290*k,s*1950],[8790-18*k,-760+290*k,s*2290],16,YE,10);});
+TAG='grasa';
+add(cy(235,520),YE,6700,2130,1700);add(cy(250,36),AC,6700,2400,1700);add(cy(110,170),FE,6700,2500,1700);bx(FE,6460,1830,1450,6950,1870,1960,12);
+// cabina, a la izquierda
+TAG='cabina';
+bx(YE,5830,1714,-2930,7820,1880,-1430,30);bx(YE,5810,3330,-2960,7880,3452,-1400,40);
+[[5880,-2890],[5880,-1470],[7770,-2890],[7770,-1470],[6850,-2890],[6850,-1470]].forEach(function(p){bx(YE,p[0]-50,1860,p[1]-40,p[0]+50,3350,p[1]+40,14);});
+bx(YE,5830,1860,-2900,5880,2620,-1460,14);bx(YE,7770,1860,-2900,7820,2350,-1460,14);
+bx(VI,5840,2620,-2860,5870,3340,-1500,4);bx(VI,7790,2350,-2860,7815,3340,-1500,4);dos.forEach(function(s){var z=s>0?-1460:-2900;bx(YE,5880,1860,z-12,7770,2330,z+12,8);bx(VI,5930,2330,z-8,7720,3340,z+8,4);});
+TAG='interior';
+bx(NG,6300,2120,-2640,6800,2240,-2180,50);bx(NG,6250,2200,-2620,6370,2850,-2200,50);bx(FE,6430,1870,-2520,6680,2130,-2300,20);bx(GR,6480,1870,-2170,7050,2190,-2040,20);bx(GR,6480,1870,-2870,6780,1965,-2740,20);
+bx(GR,7480,1870,-2850,7740,2400,-1520,40);ba([7450,2300,-2410],[7230,2470,-2410],28,NG);var vo=add(new T.TorusGeometry(210,20,14,44),NG,7230,2480,-2410);vo.rotation.y=Math.PI/2;vo.rotation.x=.9;
+ba([6872,2180,-2133],[6872,2400,-2133],14,AC,14);add(new T.SphereGeometry(32,20,14),NG,6872,2412,-2133);ba([6618,1960,-2807],[6640,2090,-2807],14,AC,14);
+// ECM y válvulas de freno, detrás de la cabina
+TAG='ecm';
+bx(CR,5752,2060,-2130,5812,2370,-1800,14);[2130,2300].forEach(function(y){bx(NG,5722,y-45,-2060,5756,y+45,-1870,10);});
+[-1690,-1610].forEach(function(z){add(cy(32,150,null,24),AC,5730,1960,z);});bx(FE,5630,1800,-1770,5805,1890,-1440,14);bx(FE,5650,1890,-1570,5790,1935,-1470,8);
+// tolva
+TAG='tolva';
+(function(){
+  var L=[[-3027,2150],[-1200,1560],[300,1330],[4250,1330],[5080,3860],[4700,3960],[-600,3560],[-2700,2900]];
+  dos.forEach(function(s){pl(L,s>0?3340:-3410,s>0?3410:-3340,YE,10);
+    [[-2100,1870,3080],[-1100,1560,3390],[-100,1400,3610],[900,1340,3690],[1900,1340,3770],[2900,1340,3850],[3900,1340,3920]].forEach(function(r){bx(YE,r[0]-75,r[1],s>0?3400:-3530,r[0]+75,r[2],s>0?3530:-3400,14);});
+    ba([-2700,2900,s*3440],[-600,3560,s*3440],85,YE,18);ba([-600,3560,s*3440],[4750,3960,s*3440],85,YE,18);});
+  function piso(P,e){var s=new T.Shape(),n=P.length;P.forEach(function(p,i){i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]);});for(var i=n-1;i>=0;i--)s.lineTo(P[i][0]+e[0],P[i][1]+e[1]);s.closePath();add(new T.ExtrudeGeometry(s,{depth:6700,bevelEnabled:false}),YE,0,0,-3350);}
+  piso([[-3027,2150],[-1200,1560],[300,1330],[4250,1330]],[0,70]);piso([[4250,1330],[5080,3860]],[-80,20]);
+  bx(YE,4950,3860,-3820,8647,3960,3820,30);for(var i=0;i<6;i++)bx(YE,5000,3960,-3300+1290*i,8600,4090,-3150+1290*i,18);bx(YE,8560,3800,-3820,8647,4106,3820,20);
+  dos.forEach(function(s){bx(YE,-150,960,s*830-90,4100,1330,s*830+90,24);});[600,1700,2800,3900].forEach(function(x){bx(YE,x-80,1180,-3330,x+80,1330,3330,16);});
+})();
+TAG='';
+// placa de FRENTE: flecha roja (14 % del largo) en el parachoques izquierdo y derecho del bastidor
+dos.forEach(function(s){var L=12500*.14,x0=2350,y=1720,z=s*3590,RO=new T.MeshStandardMaterial({color:0xd01010,roughness:.45,metalness:.1});TAG='tolva';
+  add(cx(48,L*.72,null,16),RO,x0+L*.36,y,z);add(cx(0,L*.28,135,24),RO,x0+L*.86,y,z);
+  var t=ctx(512,128,function(g){g.font='900 104px Arial';g.textAlign='center';g.textBaseline='middle';g.lineWidth=12;g.strokeStyle='#fff';g.strokeText('FRONT',256,66);g.fillStyle='#d01010';g.fillText('FRONT',256,66);});
+  var o=add(new T.PlaneGeometry(1300,325),new T.MeshBasicMaterial({map:t,transparent:true}),x0+L*.45,y+300,z);if(s<0)o.rotation.y=Math.PI;o.castShadow=false;TAG='';});
+
+}
 // --- sensores (agrandados), con su conector negro
-var sen=new T.Group(),K=1.5;sc.add(sen);
-S.forEach(function(s){var g=new T.Group(),d=new T.Vector3(s.d[0],s.d[1],s.d[2]).normalize(),c=new T.MeshStandardMaterial({color:new T.Color(s.c).convertSRGBToLinear(),roughness:.35,metalness:.15,emissive:new T.Color(s.c).convertSRGBToLinear(),emissiveIntensity:.3});s.mat=c;
+var sen=new T.Group(),K=M.id?1.1:1.5;sc.add(sen);
+S.filter(function(s){return s.p;}).forEach(function(s){var K0=K*(s.k0||1),g=new T.Group(),d=new T.Vector3(s.d[0],s.d[1],s.d[2]).normalize(),c=new T.MeshStandardMaterial({color:new T.Color(s.c).convertSRGBToLinear(),roughness:.35,metalness:.15,emissive:new T.Color(s.c).convertSRGBToLinear(),emissiveIntensity:.3});s.mat=c;
   [[cy(.13,.12,.13,6),AC,.06],[cy(.14,.3),c,.27],[cy(.08,.12),AC,.48],[rb(.2,.34,.18,.03),NG,.7]].forEach(function(a){var o=new T.Mesh(a[0],a[1]);o.position.y=a[2];o.castShadow=true;o.userData.s=s;g.add(o);});
-  g.scale.setScalar(K);g.position.copy(q(s.p));g.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);sen.add(g);s.g=g;s.a=q(s.p).addScaledVector(d,.42*K);s.lab=q(s.p).addScaledVector(d,1.5*K);
+  g.scale.setScalar(K0);g.position.copy(q(s.p));g.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);sen.add(g);s.g=g;s.a=q(s.p).addScaledVector(d,.42*K0);s.lab=q(s.p).addScaledVector(d,1.5*K0);s.dir=d;
   var b=document.createElement('button');b.type='button';b.className='num';b.textContent=s.n;b.style.background=s.c;b.title=s.t;b.onclick=function(){sel(s,true);};el.appendChild(b);s.b=b;});
 // piso
-var pi=new T.Mesh(new T.PlaneGeometry(200,200),new T.ShadowMaterial({opacity:.25}));pi.rotation.x=-Math.PI/2;pi.position.y=-6.6;pi.receiveShadow=true;sc.add(pi);
-var cam=new T.PerspectiveCamera(32,1,.5,400),ctl=new T.OrbitControls(cam,r.domElement),C=new T.Vector3(0,3,0),go=null;ctl.enableDamping=true;ctl.maxDistance=140;ctl.minDistance=6;
+var pi=new T.Mesh(new T.PlaneGeometry(200,200),new T.ShadowMaterial({opacity:.25}));pi.rotation.x=-Math.PI/2;pi.position.y=M.id?-2157/400:-6.6;pi.receiveShadow=true;sc.add(pi);
+var cam=new T.PerspectiveCamera(32,1,.5,400),ctl=new T.OrbitControls(cam,r.domElement),C=new T.Vector3(0,M.id?2.2:3,0),go=null;ctl.enableDamping=true;ctl.maxDistance=140;ctl.minDistance=M.id?2:6;
 var V={'3/4':[.62,.36,-1],Izquierda:[0,.08,-1],Derecha:[0,.08,1],Frente:[1,.08,.001],'Atrás':[-1,.12,.001],Arriba:[.001,1,-.02]};
-function dist(d){var w=Math.abs(d[2])>.5||d[1]>.9?16.5:9,t=Math.tan(16*Math.PI/180),h=d[1]>.9?9:10.5;return Math.max(h/t,w/t/cam.aspect)*1.04+(w<10?9:d[0]?7:4);}
-function vista(k,ya){var d=V[k],p=C.clone().addScaledVector(new T.Vector3(d[0],d[1],d[2]).normalize(),dist(d));if(ya){cam.position.copy(p);ctl.target.copy(C);go=null;}else go={p:p,t:C.clone()};[].forEach.call(bar.children,function(b){if(b.dataset.v)b.classList.toggle('on',b.dataset.v==k);});act=k;}
-var bar=document.getElementById('elBar'),act='3/4';Object.keys(V).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k=='3/4'?'Vista general':k;b.dataset.v=k;b.onclick=function(){vista(k);};bar.appendChild(b);});
-var rx=document.createElement('button');rx.type='button';rx.textContent='Ver a través';rx.onclick=function(){var on=rx.classList.toggle('on');[YE,YD,FE,AC,NG,EX,BL].forEach(function(m){m.transparent=on;m.opacity=on&&m!==AC&&m!==NG?.2:(on?.35:1);m.depthWrite=!on;m.needsUpdate=true;});};bar.appendChild(rx);
+function dist(d){if(M.id){var a=Math.abs(d[0]),W=d[1]>.9||Math.abs(d[2])>.5?17:11,H=d[1]>.9?11:9,g=Math.tan(16*Math.PI/180);return Math.max(H/g,W/g/cam.aspect)*1.04+(d[1]>.9?9:a>.9?14:a?13:8);}var w=Math.abs(d[2])>.5||d[1]>.9?16.5:9,t=Math.tan(16*Math.PI/180),h=d[1]>.9?9:10.5;return Math.max(h/t,w/t/cam.aspect)*1.04+(w<10?9:d[0]?7:4);}
+function vista(k,ya){velo([]);var d=V[k],p=C.clone().addScaledVector(new T.Vector3(d[0],d[1],d[2]).normalize(),dist(d));if(ya){cam.position.copy(p);ctl.target.copy(C);go=null;}else go={p:p,t:C.clone()};[].forEach.call(bar.children,function(b){if(b.dataset.v)b.classList.toggle('on',b.dataset.v==k);});act=k;}
+var bar=PA.querySelector('.elBar'),act='3/4';Object.keys(V).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k=='3/4'?'Vista general':k;b.dataset.v=k;b.onclick=function(){vista(k);};bar.appendChild(b);});
+var rx=document.createElement('button');rx.type='button';rx.textContent='Ver a través';rx.onclick=function(){var on=rx.classList.toggle('on');if(M.id){fijo=on?Object.keys(CAPAS).filter(function(c){return FIR.indexOf(c)<0;}):[];velo([]);return;}[YE,YD,FE,AC,NG,EX,BL].forEach(function(m){m.transparent=on;m.opacity=on&&m!==AC&&m!==NG?.2:(on?.35:1);m.depthWrite=!on;m.needsUpdate=true;});};bar.appendChild(rx);
+// capas transparentes: las que tapan al componente elegido
+var FIR=['trans','conv','filtros','levante','ecm','grasa','interior','cardan'],fijo=[],sinT=false;
+function velo(L){Object.keys(CAPAS).forEach(function(c){var K=CAPAS[c],f=L.indexOf(c)>=0||fijo.indexOf(c)>=0;if(c=='tolva'){K.ob.forEach(function(o){o.visible=!sinT;});}if(K.f===f)return;K.f=f;Object.keys(K.ms).forEach(function(u){var m=K.ms[u];if(m.op0==null){m.op0=m.opacity;m.tr0=m.transparent;m.dw0=m.depthWrite;}m.transparent=f||m.tr0;m.opacity=f?Math.min(m.op0,c=='ruedas'?.04:.11):m.op0;m.depthWrite=f?false:m.dw0;m.needsUpdate=true;});K.ob.forEach(function(o){o.castShadow=!f&&!o.material.map;});});}
+if(M.id){var qt=document.createElement('button');qt.type='button';qt.textContent='Quitar tolva';qt.onclick=function(){sinT=qt.classList.toggle('on');velo(Object.keys(CAPAS).filter(function(c){return CAPAS[c].f;}));};bar.appendChild(qt);}
+function libres(){return mot.children.filter(function(o){return o.visible&&!(o.userData.c&&CAPAS[o.userData.c].f);});}
+// acerca la vista a un componente del camion y pone transparente lo que tapa
+function enfoca(s){var P=q(s.p),d=s.dir.clone().multiplyScalar(.9).add(new T.Vector3(-.35,.75,s.p[2]<0?-.8:.8)).normalize(),D=cam.aspect<.8?13:10,L=[];
+  var a=new T.Vector3(0,1,0).cross(d).normalize(),b=d.clone().cross(a),ob=mot.children.filter(function(o){return o.visible;});
+  [[0,0],[1,0],[-1,0],[0,1],[0,-1],[2,1],[-2,1],[2,-1],[-2,-1]].forEach(function(k){var O=P.clone().addScaledVector(d,D+6).addScaledVector(a,k[0]*.8).addScaledVector(b,k[1]*.8);ray.set(O,d.clone().negate());ray.far=D+6-.35;ray.intersectObjects(ob,true).forEach(function(h){var c=h.object.userData.c;if(c&&FIR.indexOf(c)<0&&L.indexOf(c)<0)L.push(c);});});ray.far=Infinity;
+  velo(L);go={p:P.clone().addScaledVector(d,D),t:P};[].forEach.call(bar.children,function(b){if(b.dataset.v)b.classList.remove('on');});}
 r.domElement.addEventListener('pointerdown',function(e){go=null;dn=[e.clientX,e.clientY];});var dn=null;
 r.domElement.addEventListener('pointerup',function(e){if(!dn||Math.abs(e.clientX-dn[0])+Math.abs(e.clientY-dn[1])>6)return;var c=r.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-c.left)/c.width*2-1,1-(e.clientY-c.top)/c.height*2),cam);var h=ray.intersectObjects(sen.children,true)[0];if(h)sel(h.object.userData.s);});
-var ray=new T.Raycaster(),F=document.getElementById('elFicha'),tb=document.getElementById('elTb'),cur=null;
+var ray=new T.Raycaster(),F=PA.querySelector('.elFicha'),tb=PA.querySelector('tbody'),cur=null;
 S.forEach(function(s){var t=document.createElement('tr');t.innerHTML='<td>'+s.n+'</td><td>'+s.t+'</td><td>'+s.pn+'</td><td>'+s.e+'</td><td>'+s.k+'</td>';t.onclick=function(){sel(s,true);el.scrollIntoView({behavior:'smooth',block:'start'});};tb.appendChild(t);s.tr=t;});
-function sel(s,mueve){cur=s;S.forEach(function(o){var y=o===s;o.b.classList.toggle('on',y);o.tr.classList.toggle('on',y);o.mat.emissiveIntensity=y?1:.3;});F.style.borderColor=s.c;
-  F.innerHTML='<h2>'+s.n+' · '+s.t+'</h2><dl><dt>Dónde está</dt><dd>'+s.u+'</dd><dt>N° de parte</dt><dd>'+s.pn+'</dd><dt>Conector</dt><dd>'+s.co+'</dd><dt>Señal en ECM</dt><dd>'+s.e+' · cable '+s.w+'</dd><dt>Debe medir</dt><dd>'+s.m+'</dd><dt>Código</dt><dd>'+s.k+'</dd></dl>'+(s.pr?'<div class="elPr"><b>PRUEBA GUIADA</b>'+s.pr.map(function(x){return '<button type="button" data-c="'+x[0]+'" data-f="'+x[1]+'">'+x[2]+'</button>';}).join('')+'</div><div class="elPrR"></div>':'');[].forEach.call(F.querySelectorAll('.elPr button'),function(b){b.onclick=function(){var on=b.classList.contains('on');[].forEach.call(F.querySelectorAll('.elPr button'),function(o){o.classList.remove('on');});var R=F.querySelector('.elPrR');if(on){R.innerHTML='';return;}b.classList.add('on');R.innerHTML=prueba(b.dataset.c,b.dataset.f);};});
-  if(mueve&&s.tap){var b=[['Izquierda',-s.g.position.z/5],['Derecha',s.g.position.z/5],['Frente',s.g.position.x/13],['Atrás',-s.g.position.x/13]].sort(function(a,c){return c[1]-a[1];})[0][0];vista(b);}}
+function sel(s,mueve){cur=s;S.forEach(function(o){var y=o===s;o.tr.classList.toggle('on',y);if(!o.b)return;o.b.classList.toggle('on',y);o.mat.emissiveIntensity=y?(M.id?.45:1):(M.id?.12:.3);});F.style.borderColor=s.c;
+  F.innerHTML='<h2>'+s.n+' · '+s.t+'</h2><dl><dt>Dónde está</dt><dd>'+s.u+(s.ap==1?' (posición aproximada)':s.ap==2?'. Cuál es cada uno: confírmalo por el color del cable':'')+'</dd><dt>N° de parte</dt><dd>'+s.pn+'</dd><dt>Conector</dt><dd>'+s.co+'</dd><dt>Señal en ECM</dt><dd>'+s.e+' · cable '+s.w+'</dd><dt>Debe medir</dt><dd>'+s.m+'</dd><dt>Código</dt><dd>'+s.k+'</dd></dl>'+(s.pr&&s.pr.map?'<div class="elPr"><b>PRUEBA GUIADA</b>'+s.pr.map(function(x){return '<button type="button" data-c="'+x[0]+'" data-f="'+x[1]+'">'+x[2]+'</button>';}).join('')+'</div><div class="elPrR"></div>':'');[].forEach.call(F.querySelectorAll('.elPr button'),function(b){b.onclick=function(){var on=b.classList.contains('on');[].forEach.call(F.querySelectorAll('.elPr button'),function(o){o.classList.remove('on');});var R=F.querySelector('.elPrR');if(on){R.innerHTML='';return;}b.classList.add('on');R.innerHTML=(M.id?window.prueba027:window.pruebaElec)?(M.id?window.prueba027:window.pruebaElec)(b.dataset.c,b.dataset.f):'';};});
+  if(M.id){if(mueve&&s.p)enfoca(s);return;}if(mueve&&(s.tap||mueve=='busca')){var b=[['Izquierda',-s.g.position.z/5],['Derecha',s.g.position.z/5],['Frente',s.g.position.x/13],['Atrás',-s.g.position.x/13]].sort(function(a,c){return c[1]-a[1];})[0][0];vista(b);}}
 function size(){var w=el.clientWidth,h=el.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
-window.addEventListener('resize',function(){if(!el.clientWidth)return;size();vista(act,true);});size();vista('3/4',true);sel(S[0]);
+window.addEventListener('resize',function(){if(!el.clientWidth)return;size();if(!M.id||!cur||bar.querySelector('.on[data-v]'))vista(act,true);});size();vista('3/4',true);sel(S[0]);
 var v=new T.Vector3(),fr=0;
 function cuadro(){if(go){cam.position.lerp(go.p,.14);ctl.target.lerp(go.t,.14);if(cam.position.distanceTo(go.p)<.05)go=null;}ctl.update();r.render(sc,cam);
-  var W=el.clientWidth,H=el.clientHeight,A=[];if(fr++%8==0)S.forEach(function(s){v.copy(s.a).sub(cam.position);var L=v.length();ray.set(cam.position,v.normalize());ray.far=L-.35;s.tap=ray.intersectObjects(mot.children,true).length>0;ray.far=Infinity;s.b.classList.toggle('tapado',s.tap);});
-  S.forEach(function(s){v.copy(s.lab).project(cam);A.push({s:s,x:(v.x*.5+.5)*W,y:(-v.y*.5+.5)*H});});
+  var W=el.clientWidth,H=el.clientHeight,A=[];if(fr++%8==0){var Li=libres();S.forEach(function(s){if(!s.b)return;v.copy(s.a).sub(cam.position);var L=v.length();ray.set(cam.position,v.normalize());ray.far=L-.35;s.tap=ray.intersectObjects(Li,true).length>0;ray.far=Infinity;s.b.classList.toggle('tapado',s.tap);});}
+  S.forEach(function(s){if(!s.b)return;v.copy(s.lab).project(cam);var fu=Math.abs(v.x)>1.02||Math.abs(v.y)>1.02||v.z>1;s.b.style.display=fu?'none':'';if(!fu)A.push({s:s,x:(v.x*.5+.5)*W,y:(-v.y*.5+.5)*H});});
   for(var k=0;k<6;k++)for(var i=0;i<A.length;i++)for(var j=i+1;j<A.length;j++){var dx=A[j].x-A[i].x,dy=A[j].y-A[i].y,e=Math.hypot(dx,dy);if(e<30){var f=(30-e)/2,ux=e?dx/e:1,uy=e?dy/e:0;A[i].x-=ux*f;A[i].y-=uy*f;A[j].x+=ux*f;A[j].y+=uy*f;}}
   A.forEach(function(a){a.s.b.style.transform='translate('+Math.round(Math.max(16,Math.min(W-16,a.x)))+'px,'+Math.round(Math.max(16,Math.min(H-16,a.y)))+'px)';});}
-var viva=false;function loop(){if(!SEC.classList.contains('ver')){viva=false;return;}requestAnimationFrame(loop);cuadro();}function arranca(){if(viva)return;viva=true;size();loop();}arranca();return arranca;
+var viva=false;function loop(){if(!SEC.classList.contains('ver')||!PA.classList.contains('on')){viva=false;return;}requestAnimationFrame(loop);cuadro();}function arranca(){if(viva)return;viva=true;size();loop();}arranca();return {va:arranca,sel:sel};
 }
-window.abrirElec=function(){if(arr)return arr();if(window.THREE)try{arr=crea();}catch(e){document.getElementById('elVis').innerHTML='<p style="padding:20px;color:#fff">Este equipo no pudo abrir el dibujo 3D.</p>';}};
+function abre(i){pes=i;[0,1].forEach(function(k){document.getElementById('elP'+k).classList.toggle('on',k==i);});[].forEach.call(SEC.querySelectorAll('.elPes button'),function(b){b.classList.toggle('on',b.dataset.p==i);});
+  if(arr[i])return arr[i].va&&arr[i].va();var pa=document.getElementById('elP'+i);if(window.THREE)try{arr[i]=crea({id:i,S:DAT[i],pa:pa});}catch(e){arr[i]={};pa.querySelector('.elVis').innerHTML='<p style="padding:20px;color:#fff">Este equipo no pudo abrir el dibujo 3D.</p>';}}
+window.abrirElec=function(){abre(pes);};
+[].forEach.call(SEC.querySelectorAll('.elPes button'),function(b){b.onclick=function(){abre(+b.dataset.p);};});
+// ===== BUSCADOR: por nombre, numero de parte (con o sin guion, tambien antiguos y reemplazos), codigo o conector
+function llano(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function pega(x){return llano(x).replace(/[^a-z0-9]/g,'');}
+var Q=document.getElementById('elQ'),RE=document.getElementById('elRes');
+function busca(){var tx=llano(Q.value).trim();RE.innerHTML='';if(pega(tx).length<2)return;var pal=tx.split(/\s+/).map(pega).filter(function(w){return w&&['de','del','la','el','los','las','y','en'].indexOf(w)<0;}),jun=pega(tx),R=[];
+  DAT.forEach(function(D,i){D.forEach(function(s){var nom=llano(s.t+' '+s.u+(/solenoide/i.test(s.t)?' electrovalvula':'')+(/velocidad/i.test(s.t)?' rpm':'')),num=[s.pn,s.x,s.co,s.w].map(pega).join(' '),cod=llano(s.k).split(/[^a-z0-9]+/),pu=0;
+    if(/[a-z]/.test(jun)&&/^[a-z]{1,2}c\d+$/.test(jun)&&[s.co].join().toLowerCase().split(/[^a-z0-9-]+/).map(pega).indexOf(jun)>=0)pu=7;else if(/\d/.test(jun)&&jun.length>=4&&num.indexOf(jun)>=0)pu=5;else if(/^\d+$/.test(jun)&&cod.indexOf(jun.replace(/^0+/,''))>=0)pu=6;
+    else if(pal.length&&pal.every(function(w){return pega(nom).indexOf(w)>=0||(w.length>=4&&num.indexOf(w)>=0);}))pu=pal.every(function(w){return pega(s.t).indexOf(w)>=0;})?4:2;
+    if(pu)R.push([pu,i,s]);});});
+  R.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]||a[2].n-b[2].n;});
+  if(!R.length){RE.innerHTML='<p>No está en ELÉCTRICO. Revisa el número o prueba con otra palabra.</p>';return;}
+  R.slice(0,12).forEach(function(r){var s=r[2],b=document.createElement('button');b.type='button';b.innerHTML='<b>'+s.n+' · '+s.t+'</b><small>'+(r[1]?'TRANSMISIÓN Y CHASIS':'MOTOR 3516B')+' · '+s.pn+'</small>';b.style.borderLeftColor=s.c;b.onclick=function(){RE.innerHTML='';Q.blur();abre(r[1]);if(arr[r[1]].sel)arr[r[1]].sel(s,'busca');document.getElementById('elP'+r[1]).querySelector(s.p?'.elVis':'.elFicha').scrollIntoView({behavior:'smooth',block:'start'});};RE.appendChild(b);});
+  if(R.length>12){var p=document.createElement('p');p.textContent='Hay '+R.length+' resultados: escribe algo más para afinar.';RE.appendChild(p);}}
+Q.addEventListener('input',busca);Q.addEventListener('keydown',function(e){if(e.key=='Enter'){busca();var b=RE.querySelector('button');if(b)b.click();}});
 })();
 // ELECTRICO JS FIN
 </script>
