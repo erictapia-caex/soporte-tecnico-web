@@ -797,8 +797,8 @@ window.addEventListener('online',function(){ revisar(); });
   </div>
   <div class="menu" id="m793" style="display:none">
     <button class="op" type="button" data-ir="cod793"><div class="ic"><img src="img/ic_vims.jpg" alt="Pantalla VIMS"></div><div><b>CÓDIGOS VIMS</b><span>MID · CID · FMI y eventos del 793F (serie SSP00943)</span></div><div class="fl">›</div></button>
-    <button class="op" type="button" data-ir="elec793"><div class="ic"><svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true"><rect width="58" height="58" rx="12" fill="#10233d"/><path d="M33 7 15 33h12l-3 18 19-27H31z" fill="#ffd000" stroke="#ff8c1a" stroke-width="2" stroke-linejoin="round"/></svg></div><div><b>ELÉCTRICO</b><span>Motor C175-16: sensores, conectores, cables y pines del ECM</span></div><div class="fl">›</div></button>
-    <div class="prep">🚧 CAEX 793F: eléctrico del chasis, repuestos, flexibles, filtros, pruebas, torques y calibración en preparación.</div>
+    <button class="op" type="button" data-ir="elec793"><div class="ic"><svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true"><rect width="58" height="58" rx="12" fill="#10233d"/><path d="M33 7 15 33h12l-3 18 19-27H31z" fill="#ffd000" stroke="#ff8c1a" stroke-width="2" stroke-linejoin="round"/></svg></div><div><b>ELÉCTRICO</b><span>Motor, chasis y frenos: sensores, conectores, cables y pines de los ECM</span></div><div class="fl">›</div></button>
+    <div class="prep">🚧 CAEX 793F: eléctrico de transmisión y cabina, repuestos, flexibles, filtros, pruebas, torques y calibración en preparación.</div>
   </div>
   <div class="menu" id="m789">
     <button class="op" type="button" data-ir="codigos"><div class="ic"><img src="img/ic_vims.jpg" alt="Pantalla VIMS"></div><div><b>CÓDIGOS VIMS</b><span>MID · CID · FMI y eventos: qué significa y qué hacer</span></div><div class="fl">›</div></button>
@@ -1407,6 +1407,8 @@ window.addEventListener('online',function(){ revisar(); });
 #s-elec793 .e7tab{display:flex;gap:6px;padding:10px 14px 0}
 #s-elec793 .e7tab button{flex:1;background:#2a323b;color:#fff;border:1px solid #46525f;border-radius:8px;min-height:48px;padding:8px 4px;font:700 14px/1.2 Arial;cursor:pointer}
 #s-elec793 .e7tab button.on{background:#ff8c1a;color:#111;border-color:#ff8c1a}
+#s-elec793 .e7zz{flex-wrap:wrap}
+#s-elec793 .e7zz button{flex:1 0 30%;font-size:13px}
 #s-elec793 .e7vis{margin:10px 14px 0;border-radius:10px;overflow:hidden;background:#dfe8f1}
 #s-elec793 .e7vis svg{display:block;width:100%;height:auto}
 #s-elec793 .e7g{cursor:pointer}
@@ -1432,12 +1434,13 @@ window.addEventListener('online',function(){ revisar(); });
 #s-elec793 .e7lis tr[data-n]{cursor:pointer}
 #s-elec793 .e7not{margin:0 14px;font-size:14px;line-height:1.5;color:#c9d2db}
 #s-elec793 .e7not b{color:#ffcd11}
+#s-elec793 .e7ln{background:#16233f;color:#9cc8ff;border:1px solid #3d8bff;border-radius:7px;min-height:36px;padding:4px 9px;margin:3px 0 3px 5px;font:700 14px Arial;cursor:pointer}
 </style>
 <section class="vista" id="s-elec793"><button class="volver" type="button">◀ MENÚ</button>
 <div class="e7">
-<div class="e7cab"><h2>ELÉCTRICO CAT 793F</h2><p>Motor C175-16 · camión SSP00943 · sensores, conectores, cables y pines del ECM</p></div>
-<div class="e7bus"><label for="e7q">🔎 Buscar por nombre, N° de parte, cable o código</label><input id="e7q" type="search" autocomplete="off" placeholder="Ej: temperatura, 238-0112, R997, 1797"><div class="e7res" id="e7res" aria-live="polite"></div></div>
-<div class="e7tab" id="e7tab"><button type="button" class="on" data-t="0">MOTOR C175-16</button><button type="button" data-t="1">PINES DEL ECM</button></div>
+<div class="e7cab"><h2>ELÉCTRICO CAT 793F</h2><p>Camión SSP00943 · motor, chasis y frenos: sensores, conectores, cables y pines de los ECM</p></div>
+<div class="e7bus"><label for="e7q">🔎 Buscar por nombre, N° de parte, cable o código</label><input id="e7q" type="search" autocomplete="off" placeholder="Ej: suspensión, 221-3405, J765, 1961"><div class="e7res" id="e7res" aria-live="polite"></div></div>
+<div class="e7tab" id="e7tab"><button type="button" class="on" data-t="0">MOTOR</button><button type="button" data-t="2">CHASIS</button><button type="button" data-t="3">FRENOS</button><button type="button" data-t="1">PINES ECM</button></div>
 <div id="e7p0">
 <div class="e7tab" id="e7vt"><button type="button" class="on" data-v="F">FRENTE</button><button type="button" data-v="I">LADO IZQUIERDO</button><button type="button" data-v="D">LADO DERECHO</button></div>
 <div class="e7vis" id="e7vis"></div>
@@ -1445,16 +1448,23 @@ window.addEventListener('online',function(){ revisar(); });
 <div class="e7fic" id="e7fic"><p>Toca un número del dibujo o una fila de la lista.</p></div>
 <div class="e7lis"><table><thead><tr><th>N°</th><th>Componente</th><th>N° de parte</th><th>Pin en ECM</th></tr></thead><tbody id="e7tb"></tbody></table></div>
 </div>
+<div id="e7p2" style="display:none">
+<div class="e7tab e7zz" id="e7z2"></div>
+<div class="e7vis" id="e7v2"></div>
+<div class="e7ley" id="e7i2"></div>
+<div class="e7fic" id="e7f2"><p>Toca un número del dibujo o una fila de la lista.</p></div>
+<div class="e7lis"><table><thead><tr><th>N°</th><th>Componente</th><th>N° de parte</th><th>Pin en ECM</th></tr></thead><tbody id="e7b2"></tbody></table></div>
+</div>
 <div id="e7p1" style="display:none">
-<div class="e7fic"><h3>ECM del motor 272-3357</h3><p>Va adelante, arriba, en el lado izquierdo del motor (N° 281 del dibujo). Tiene 2 conectores: <b>J1</b> de 70 pines, enchufe 160-7689, y <b>J2</b> de 120 pines, enchufe 264-5732.</p><p>El color es el que se ve en la punta del sensor. En el enchufe del ECM casi todos los cables son blancos: ahí guíate por el <b>número impreso en el cable</b>. Los pines que no salen en la lista no se usan o no tienen función en el plano.</p></div>
-<div class="e7tab" id="e7jt"><button type="button" class="on" data-j="J1">J1 · 70 PINES</button><button type="button" data-j="J2">J2 · 120 PINES</button></div>
+<div class="e7tab e7zz" id="e7jt"><button type="button" class="on" data-j="J1">MOTOR J1</button><button type="button" data-j="J2">MOTOR J2</button><button type="button" data-j="CJ1">CHASIS J1</button><button type="button" data-j="CJ2">CHASIS J2</button><button type="button" data-j="FJ1">FRENO J1</button><button type="button" data-j="FJ2">FRENO J2</button></div>
+<div class="e7fic" id="e7ei"></div><div id="e7em" hidden><h3>ECM del motor 272-3357</h3><p>Va adelante, arriba, en el lado izquierdo del motor (N° 281 del dibujo). Tiene 2 conectores: <b>J1</b> de 70 pines, enchufe 160-7689, y <b>J2</b> de 120 pines, enchufe 264-5732.</p><p>El color es el que se ve en la punta del sensor. En el enchufe del ECM casi todos los cables son blancos: ahí guíate por el <b>número impreso en el cable</b>. Los pines que no salen en la lista no se usan o no tienen función en el plano.</p></div>
 <div class="e7lis" style="margin-top:10px"><table><thead><tr><th>Pin</th><th>Cable</th><th>Para qué es</th></tr></thead><tbody id="e7jb"></tbody></table></div>
 </div>
 <div class="e7not"><b>Izquierda y derecha</b> son las del camión, sentado en la cabina mirando adelante.<br>
-<b>De dónde sale:</b> plano eléctrico UENR2573-08 (series SSP509 a 999, arnés de motor 330-0122-02) y manual de pruebas del motor M0075101 del SIS.<br>
+<b>De dónde sale:</b> plano eléctrico UENR2573-08 (series SSP509 a 999, arnés de motor 330-0122-02) y manuales de pruebas del SIS: motor M0075101, chasis KENR8396 y frenos KENR8395.<br>
 <b>Motor remanufacturado:</b> los números de parte son los del plano del camión. Antes de pedir, compruébalos en el SIS con la serie de tu motor.<br>
-<b>El dibujo es simple:</b> sirve para ubicar cada pieza, no para pedir repuestos.<br>
-<b>En preparación:</b> chasis, frenos, transmisión y cabina.</div>
+<b>El dibujo es simple:</b> sirve para ubicar cada pieza, no para pedir repuestos. En chasis y frenos el punto muestra el lugar aproximado.<br>
+<b>En preparación:</b> transmisión y cabina.</div>
 </div></section>
 <script>
 (function(){
@@ -1604,25 +1614,289 @@ function ficha(n){var d=D[n],h='<h3>'+n+' · '+d[0]+'</h3><dl><dt>N° de parte</
  return h}
 function sel(n,ir){act=+n;var v=VI[vis][n]?vis:Object.keys(VI).filter(function(k){return VI[k][n]})[0];vis=v;dib();$('e7fic').innerHTML=ficha(n);
  $('e7tb').querySelectorAll('tr').forEach(function(t){t.classList.toggle('sel',t.dataset.n==n)});if(ir)$(ir).scrollIntoView({behavior:'smooth',block:'start'})}
-function tab(t){[0,1].forEach(function(k){$('e7p'+k).style.display=k==t?'':'none'});$('e7tab').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t==t)})}
-function pinJ(j){$('e7jt').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.j==j)});$('e7jb').innerHTML=(j=='J1'?J1:J2).map(function(q){return '<tr'+(q[3]?' data-n="'+q[3]+'"':'')+'><td><b>'+j+'-'+q[0]+'</b></td><td>'+q[1]+'</td><td>'+q[2]+(q[3]?' <b style="color:#7fb8ff">ver '+q[3]+' ›</b>':'')+'</td></tr>'}).join('')}
+function tab(t){t=+t;[0,1,2].forEach(function(k){$('e7p'+k).style.display=k==(t==3?2:t)?'':'none'});if(t>1&&g2!=(t==2?'C':'F')){ac2=0;gru(t==2?'C':'F');$('e7f2').innerHTML='<p>Toca un número del dibujo o una fila de la lista.</p>'}$('e7tab').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t==t)})}
+function pinJ(j){$('e7jt').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.j==j)});$('e7ei').innerHTML=j.length==2?$('e7em').innerHTML:TX[j[0]];if(j.length==3){$('e7jb').innerHTML=EC[j].map(function(q){return '<tr><td><b>'+j.slice(1)+'-'+q[0]+'</b></td><td>'+q[1]+'</td><td>'+q[2]+q[3].map(function(n){return ' <button type="button" class="e7ln" data-n="'+n+'">'+n+' ›</button>'}).join('')+'</td></tr>'}).join('');return}$('e7jb').innerHTML=(j=='J1'?J1:J2).map(function(q){return '<tr'+(q[3]?' data-n="'+q[3]+'"':'')+'><td><b>'+j+'-'+q[0]+'</b></td><td>'+q[1]+'</td><td>'+q[2]+(q[3]?' <b style="color:#7fb8ff">ver '+q[3]+' ›</b>':'')+'</td></tr>'}).join('')}
+// ===== CHASIS Y FRENOS 793F · plano UENR2573-08, hojas 6, 7, 13, 14, 15 y 24 a 36 =====
+var CO={OR:'naranjo',BK:'negro',RD:'rojo',YL:'amarillo',GY:'gris',BU:'azul',PU:'morado',PK:'rosado',BR:'cafe',GN:'verde',WH:'blanco',SH:'malla'};
+var FU={P24:'Corriente 24 V',P8:'Corriente 8 V',P5:'Corriente 5 V',P10:'Corriente 10 V',PX:'Corriente',T:'Tierra',R:'Retorno',S:'Señal',I:'Interruptor',SO:'Corriente de la bobina',SR:'Retorno de la bobina',HI:'CAN +',LO:'CAN −',SH:'Malla',L:'Corriente de la luz'};
+var EN={C:'ECM chasis J',F:'ECM freno J',M:'ECM motor J',V:'VIMS B, pin '};
+function ecm(c){return c?(c[0]=='V'?EN.V+c.slice(1):EN[c[0]]?EN[c[0]]+c.slice(1):c):''}
+function pin(s){return s?s.split(';').map(function(x){var a=x.split(':');return [a[0],a[1],CO[a[2]]||'negro',FU[a[3]]||a[3],a[4]||'']}):[]}
+var P113='A:113:OR:P24;',P3='155-2267',P2='155-2269',PF='3E-3370';
+function fre(c,col,e){return P113+'B:J765:BU:T:F2-63;C:'+c+':'+col+':S:'+e}
+function tem(c,col,e){return 'A:A700:OR:P8:F1-44;B:C243:BK:R:F1-45;C:'+c+':'+col+':S:'+e}
+function rad(e5,e6,n){return '1:C234:BK:T;2:'+(n?'F711':'L854')+':YL:HI;3:'+(n?'F712':'L855')+':GN:LO;4:C569:YL:Corriente 12 V'+(e5?';5:C234:BK:Código de posición':'')+(e6?';6:C234:BK:Código de posición':'')}
+var ALZ='El plano marca + y − en los bornes. ';
+// n:[nombre,parte,prueba,conector,enchufe,pines,[[MID,CID]],lugar,nota,grupo,zona,x,y]
+var D2={
+112:['Alarma de retroceso','213-9100','','CV-C9',P2,'1:612:GY:PX;2:200:BK:T',[[87,144]],'Atrás, al centro de la cola del bastidor','El ECM del chasis no la alimenta directo: manda el relé por el pin J2-13 (cable 321).','C','CO',880,420],
+113:['Alarma de la escalera','289-8427','','AX-C7',P2,'1:745:GY:PX;2:200:BK:T',[],'En la plataforma de la escalera de acceso, adelante','','C','ES',104,350],
+115:['Batería 1','153-5720','B','','','',[],'Parachoques, lado izquierdo del camión',ALZ+'Va en serie con la batería 2.','C','BA',640,300],
+116:['Batería 2','153-5720','B','','','',[],'Parachoques, lado izquierdo del camión',ALZ+'Va en serie con la batería 1.','C','BA',585,320],
+117:['Batería 3','153-5720','B','','','',[],'Parachoques, al centro',ALZ+'Va en serie con la batería 4.','C','BA',455,340],
+118:['Batería 4','153-5720','B','','','',[],'Parachoques, lado derecho del camión',ALZ+'Va en serie con la batería 3.','C','BA',400,350],
+119:['Batería 5','115-2422','B','','','',[],'Parachoques, lado derecho del camión','Es de otro modelo que las cuatro primeras. Va en serie con la batería 6.','C','BA',335,360],
+120:['Batería 6','115-2422','B','','','',[],'Parachoques, al centro','Es de otro modelo que las cuatro primeras. Va en serie con la batería 5.','C','BA',515,330],
+121:['Bloque de unión de la escalera','272-7239','','','','',[],'En la plataforma de la escalera','','C','ES',84,380],
+122:['Bloque de unión 1','328-3585','','','','',[],'Junto a la caja de baterías','Une el positivo de las baterías.','C','BA',700,280],
+123:['Bloque de unión 2','328-3585','','','','',[],'Bastidor izquierdo, junto a los cortacircuitos','','C','PA',230,520],
+124:['Bloque de unión 3','328-3585','','','','',[],'Bastidor izquierdo, cerca de los motores de arranque','Reparte la corriente a los dos motores de arranque.','C','PA',300,515],
+125:['Bloque de unión 4','8C-6358','','','','',[],'Detrás de la caja de control del parachoques','Une el receptáculo de carga con las baterías.','C','CA',640,250],
+126:['Cortacircuito del alternador, 150 A','171-2215','','','','',[],'Bastidor izquierdo, junto al cortacircuito principal','El plano no trae su foto de ubicación: está en el mismo circuito del cortacircuito 127.','C','PA',255,510],
+127:['Cortacircuito principal, 150 A','171-2215','','','','',[],'Bastidor izquierdo, junto al acumulador de dirección','','C','PA',242,505],
+128:['Cortacircuito 1 de la escalera, 105 A','171-2212','','','','',[],'En la plataforma de la escalera','','C','ES',96,395],
+129:['Cortacircuito 2 de la escalera, 10 A','6T-3642','','','','',[],'En la plataforma de la escalera','Protege el relé de la escalera.','C','ES',90,365],
+130:['Barra del cortacorriente','337-8177','','','','',[],'Dentro de la caja de control del parachoques','Une los negativos con el cortacorriente (cinta 337-8175).','C','CA',420,240],
+131:['Diodo 1, luz de servicio','123-0316','DI','AW-C3','155-2272','1:676:PU:I;2:676:PU:I;3:G430:YL:Luz de nivel de refrigerante;4:802:YL:Luz de grasa',[],'Centro de servicio del parachoques','Sirve para probar las luces con el interruptor 259 sin mezclar los circuitos.','C','BA',745,440],
+132:['Diodo 2, luz de servicio','123-0316','DI','AW-C4','155-2272','1:676:PU:I;2:676:PU:I;3:483:BR:Luz de aceite hidráulico caliente;4:F483:WH:Luz de aceite hidráulico frío',[],'Centro de servicio del parachoques','','C','BA',765,435],
+133:['Diodo 3, luz de servicio','123-0316','DI','AW-C5','155-2272','1:676:PU:I;2:676:PU:I;3:425:PK:Luz de aceite de transmisión caliente;4:F425:PU:Luz de aceite de transmisión frío',[],'Centro de servicio del parachoques','','C','BA',785,430],
+134:['Diodo 4, luz de servicio','123-0316','DI','AW-C6','155-2272','1:676:PU:I;2:676:PU:I;3:674:BU:T;4:F416:BR:Luz de aceite de dirección (Wiggins)',[],'Centro de servicio del parachoques','','C','BA',805,425],
+135:['Pantalla de carga útil derecha (opcional)','220-8650','','VM-C2','155-2252','1:113:OR:P24;2:251:BK:T;5:875:BU:S',[],'Plataforma derecha, arriba','','C','RA',215,290],
+136:['Secador de aire','165-5648','','CJ-C2','156-5011','1:122:BU:PX;2:200:BK:T',[],'Bastidor derecho, por dentro, abajo','Los dos cables alimentan su calefactor.','C','BS',300,360],
+138:['Tierra del motor de retracción de frenos','','','','','—:200:BK:T',[],'Al lado del motor de retracción','','F','EN',560,405],
+139:['Tierra del chasis','','','','','',[],'Bastidor del camión','El plano la nombra, pero no trae foto de su lugar.','C','BS',620,470],
+140:['Tierra del motor','','','','','',[],'En el motor, junto a los motores de arranque','El plano no trae foto de su lugar.','C','PA',360,470],
+141:['Tierra del bastidor 1','','','','','',[],'Base de la escalera, contra el parachoques','','C','ES',112,520],
+142:['Tierra del bastidor 2','','','','','',[],'Bastidor, unida a la tierra del motor','El plano no trae foto de su lugar.','C','PA',385,480],
+143:['Tierra del bastidor 3','','','','','—:200:BK:T',[],'Detrás de la caja de control del parachoques','','C','CA',560,200],
+144:['Tierra del bastidor 4','','','','','—:200:BK:T',[],'Pedestal izquierdo, bajo la plataforma','','C','BS',235,540],
+145:['Tierra del bastidor 5','','','','','—:200:BK:T',[],'Bastidor, arnés que va a la cabina','El plano no trae foto de su lugar.','C','BS',275,500],
+146:['Tierra del chasis de la escalera','','','','','',[],'En la plataforma de la escalera','','C','ES',108,430],
+147:['Tierra de la prelubricación','','','','','',[],'Bastidor izquierdo, al lado del motor de prelubricación','Cinta 170-9328.','C','PA',205,505],
+148:['Tierra del bastidor trasero','','','CONN 26','','—:200:BK:T',[],'Cola del bastidor, lado izquierdo, arriba','Es la tierra de todas las luces y la alarma traseras: si está suelta fallan todas juntas.','C','CO',845,470],
+149:['Tierra del motor de la escalera','','','','','',[],'Al lado del motor de la escalera','','C','ES',78,450],
+150:['Bocina eléctrica','146-5804','','','','',[],'Arriba, a un costado del radiador','Tiene dos cables negros. El plano no nombra su enchufe.','C','RA',168,520],
+151:['Motor de la autolubricación','228-5112','','AC-C7',P2,'1:801:PK:PX;2:200:BK:T',[[87,378]],'Sobre el depósito de grasa, parachoques, lado izquierdo del camión','En la foto del plano aparece marcado por error con el N° 161. Lo manda el relé de autolubricación, pin J2-3 del ECM del chasis (cable R816).','C','BA',850,200],
+152:['Motor de retracción de frenos','8C-9514','','CONN 40','129-7163','—:777:PU:PX;—:200:BK:T',[],'Al medio del bastidor, arnés del tubo de torsión','Suelta el freno de estacionamiento para remolcar el camión con el motor apagado.','F','EN',575,395],
+153:['Motor de prelubricación','228-5112','','','','',[[36,338]],'Bastidor izquierdo, adelante, abajo','Lo conecta el relé 264.','C','PA',190,490],
+154:['Motor de la bomba de la escalera','293-3902','','','','',[],'En la plataforma de la escalera','','C','ES',88,440],
+155:['Motor de arranque 1','276-8900','','','','S:304:BK:Partida (viene del relé 167);BAT:—:RD:Corriente de baterías',[[87,444]],'Lado izquierdo, junto al bastidor','','C','PA',330,500],
+156:['Motor de arranque 2','276-8901','','','','S:314:BK:Partida (viene del relé 168);BAT:—:RD:Corriente de baterías',[[87,444]],'Lado izquierdo, junto al bastidor','','C','PA',345,485],
+157:['Radar izquierdo','365-1271','','AL-C15','230-5010',rad(0,0,1),[],'Tapabarro delantero izquierdo','La hoja del plano dice "tapabarro derecho", pero el nombre y el arnés son del lado izquierdo.','C','RA',150,590],
+158:['Radar delantero izquierdo','365-1271','','F-C1','230-5010',rad(0,1,1),[],'Parachoques, al centro','','C','BA',560,490],
+159:['Radar trasero izquierdo inferior','365-1271','','CV-C18','230-5010',rad(0,1),[],'Cola del bastidor, lado izquierdo','','C','CO',885,500],
+160:['Radar trasero izquierdo superior','365-1271','','CV-C20','230-5010',rad(),[],'Cola del bastidor, lado izquierdo, arriba','','C','CO',875,480],
+161:['Radar derecho','365-1271','','AP-C10','230-5010',rad(1,1,1),[],'Plataforma derecha, adelante','','C','RA',145,285],
+162:['Radar delantero derecho','365-1271','','F-C2','230-5010',rad(1,0,1),[],'Parachoques, al centro','','C','BA',430,510],
+163:['Radar trasero derecho inferior','365-1271','','CV-C19','230-5010',rad(1,0),[],'Cola del bastidor, lado derecho','','C','CO',885,370],
+164:['Radar trasero derecho superior','365-1271','','CV-C21','230-5010',rad(1,1),[],'Cola del bastidor, lado derecho, arriba','','C','CO',875,390],
+165:['Receptáculo de carga (partida con ayuda)','328-3573','','YN-C1','','1:CBL-YN1:BK:T;2:CBL-YN2:RD:Corriente de baterías',[],'Parachoques, al costado de la caja de control','','C','CA',165,430],
+166:['Relé de la escalera','3E-5239','','AX-C6','3E-5519','1:145:RD:Corriente (30);2:A789:GN:Bobina (85):F2-13;3:142:RD:Salida (87);5:113:OR:Bobina (86)',[],'En la plataforma de la escalera','El ECM del freno lo bloquea para que la escalera no se mueva cuando no corresponde.','C','ES',100,470],
+167:['Relé de arranque 1','118-3534','','AM-C3',P2,'1:301:BU:SO;2:200:BK:T',[[87,444]],'Junto a los motores de arranque','El ECM del chasis pide la partida por el pin J2-7 (cable P989).','C','PA',315,480],
+168:['Relé de arranque 2','118-3534','','AM-C2',P2,'1:301:BU:SO;2:200:BK:T',[[87,444]],'Junto a los motores de arranque','El ECM del chasis pide la partida por el pin J2-7 (cable P989).','C','PA',325,465],
+169:['Resistencia','337-0860','','AE-C9',P2,'1:J842:BK:R:M1-18 o J2-92;2:N789:YL:S',[],'Detrás de la caja de control del parachoques','Comparte los cables J842 y N789 con el sensor de temperatura ambiente 174.','C','CA',640,320],
+170:['Resistencia del CAN 1 de radares','174-3016','','F-C6',PF,'A:F711:YL:HI;B:F712:GN:LO',[],'Parachoques, al centro, entre los dos radares','','C','BA',495,470],
+171:['Resistencia A del CAN 2 de radares','174-3016','','CV-C5',PF,'A:L854:YL:HI;B:L855:GN:LO',[],'Cola del bastidor, lado derecho','','C','CO',895,350],
+172:['Resistencia B del CAN 2 de radares','174-3016','','AP-C12',PF,'A:F711:YL:HI;B:F712:GN:LO',[],'Plataforma derecha, arriba','El plano la nombra del CAN 2, pero sus cables son los del CAN 1 (F711 y F712).','C','RA',170,300],
+173:['Resistencia del CAN, termostato','174-3016','','AR-C12','174-0502','A:Y956:YL:HI;B:Y957:GN:LO;C:Y958:SH:SH',[],'Detrás del radiador, junto al termostato electrónico','Va en la unión en Y 133-0970.','C','RA',190,385],
+174:['Sensor de temperatura ambiente','134-2252','W','AE-C17',P3,'A:R800:OR:P8:M2-29;B:J842:BK:R:M1-18 o J2-92;C:N789:YL:S',[[49,171]],'Sobre la caja de control del parachoques','','C','CA',500,130],
+175:['Sensor de presión de la autolubricación','221-3404','F','CV-C8',PF,P113+'B:J879:GN:T:C2-63;C:E456:WH:S:C2-51',[[87,379]],'Cola del bastidor, abajo','','C','CO',860,450],
+176:['Sensor de posición de la tolva','266-2338','F','CV-C3','169-8670',P113+'B:J879:GN:T:C2-63;C:J822:WH:S:C2-16',[[87,1175]],'Cola del bastidor, lado izquierdo, en el pivote de la tolva','','C','CO',835,500],
+177:['Sensor de velocidad, bomba de enfriamiento de frenos','186-0131','V2','CH-C4','5S-7433','1:J818:OR:Señal +:F1-4;2:J819:BR:Señal −:F1-5',[[116,1229]],'En la bomba de enfriamiento, junto al estanque hidráulico','','F','EN',470,370],
+178:['Sensor de presión de la bomba de frenos','221-3405','F','CP-C14',PF,fre('E566','PU','F2-32'),[[116,1962]],'Placa de válvulas de freno, bastidor izquierdo, al medio','','F','VA',430,470],
+179:['Sensor de velocidad del ventilador','186-0131','V2','AR-C4','5S-7433','1:J803:BR:Señal +:F1-6;2:J804:WH:Señal −:F1-7',[[116,544]],'Al centro del ventilador del radiador','','F','EN',185,435],
+180:['Sensor de presión de aceite del diferencial','221-3415','F','XG-C8',PF,fre('C473','GN','F2-43'),[[116,766],[116,541]],'Diferencial, lado izquierdo','','F','RU',680,455],
+181:['Sensor de temperatura de aceite del diferencial','134-2252','W','XG-C7',P3,tem('C429','GY','F2-49'),[[116,835]],'Diferencial, lado derecho, abajo','','F','RU',690,410],
+183:['Sensor de nivel de combustible','124-9325','N','CR-C2','155-2272','1:113:OR:P24;2:A274:BK:T:C1-13, 23 o 57;4:447:PK:S:C2-48',[[87,96]],'Estanque de combustible','El pin 3 (programación) no se usa. El enchufe del lado del sensor es CR-C4, 3E-3376.','C','BS',500,560],
+184:['Sensor de agua en el combustible','178-2345','','CR-C3','155-2272','1:R800:OR:P8:M2-29;2:J842:BK:R:M1-18 o J2-92;3:H451:GN:S:M1-54',[],'En el separador de agua, bastidor izquierdo','','C','BS',440,500],
+185:['Sensor de presión de entrada de aire 1','161-9926','A2','AH-C2',PF,'A:R997:OR:P5:M2-72, 80, 81 u 82;B:J843:BK:R:M2-17 o 30;C:U794:BU:S',[],'Pedestal izquierdo, junto a los filtros de aire','En los pines del ECM del motor no aparece el cable U794: la presión de entrada de los turbos llega con los cables R779, R780, R772 y R773.','C','RA',255,570],
+186:['Sensor de presión de entrada de aire 2','161-9926','A2','AC-C9',PF,'A:R997:OR:P5:M2-72, 80, 81 u 82;B:J843:BK:R:M2-17 o 30;C:U795:YL:S',[],'Pedestal izquierdo, junto a los filtros de aire','En los pines del ECM del motor no aparece el cable U795: la presión de entrada de los turbos llega con los cables R779, R780, R772 y R773.','C','RA',275,585],
+187:['Sensor de presión de entrada de aire 3','161-9926','A2','AE-C10',PF,'A:R997:OR:P5:M2-72, 80, 81 u 82;B:J843:BK:R:M2-17 o 30;C:U796:GN:S',[],'Pedestal derecho, junto a los filtros de aire','En los pines del ECM del motor no aparece el cable U796: la presión de entrada de los turbos llega con los cables R779, R780, R772 y R773.','C','RA',255,310],
+188:['Sensor de presión de entrada de aire 4','161-9926','A2','AE-C11 (CONN 59)',P3,'A:R997:OR:P5:M2-72, 80, 81 u 82;B:J843:BK:R:M2-17 o 30;C:U797:OR:S',[],'Pedestal derecho, junto a los filtros de aire','En los pines del ECM del motor no aparece el cable U797: la presión de entrada de los turbos llega con los cables R779, R780, R772 y R773.','C','RA',275,295],
+189:['Sensor de nivel de refrigerante','239-9957','S2','AR-C3',P3,'A:R800:OR:P8:M2-29;B:J842:BK:R:M1-18 o J2-92;C:E452:WH:S:M1-44',[],'Detrás del radiador, arriba','','C','RA',178,430],
+190:['Sensor de temperatura del freno delantero izquierdo','134-2252','W','CA-C1',P3,tem('C466','YL','F2-41'),[[116,853]],'Bastidor izquierdo, por dentro, cerca de la suspensión delantera','','F','RU',290,540],
+191:['Sensor de presión de la suspensión delantera izquierda','221-3417','F2','AA-C9',PF,P113+'B:J849:WH:R:V69;C:859:YL:S:V46',[[49,838]],'Suspensión delantera izquierda','','C','RA',300,555],
+192:['Sensor de temperatura del freno trasero izquierdo','134-2252','W','XG-C11',P3,tem('C467','BU','F2-40'),[[116,855]],'Caja del diferencial, lado izquierdo','','F','RU',715,520],
+193:['Sensor de presión del freno de estacionamiento trasero izquierdo','221-3410','E','CA-C18',PF,fre('H428','BK','F2-16'),[[116,1225]],'Bastidor izquierdo, al medio','','F','VA',500,460],
+194:['Sensor de presión de la suspensión trasera izquierda','221-3417','F2','CV-C6',PF,P113+'B:J849:WH:R:V69;C:861:PU:S:V47',[[49,840]],'Cola del bastidor, lado izquierdo, abajo','','C','CO',860,530],
+195:['Sensor de velocidad de la rueda trasera izquierda','205-9874','Y','XG-C14','9D-3955','A:799:WH:P10:F1-69;B:J765:BU:T:F2-63;C:769:BU:S:F2-34',[[116,607],[116,608]],'Rueda trasera izquierda','El plano marca +12 V en el sensor, pero en el ECM la salida es de 10 V. El SIS nombra los códigos como rueda N° 3 y N° 4, sin decir cuál es la izquierda.','F','RU',745,600],
+196:['Sensor de presión del acumulador del freno de estacionamiento','221-3405','F','CP-C7',PF,fre('F502','YL','F2-35'),[[116,2813]],'Placa de válvulas de freno, bastidor izquierdo, al medio','En el ECM y en el código se llama "acumulador del freno <b>secundario</b>".','F','VA',455,480],
+197:['Sensor de temperatura del freno delantero derecho','134-2252','W','AA-C16',P3,tem('F433','PU','F2-42'),[[116,852]],'Bastidor derecho, cerca de la suspensión delantera','','F','RU',290,330],
+198:['Sensor de presión de la suspensión delantera derecha','221-3417','F2','AA-C17',PF,P113+'B:J849:WH:R:V69;C:858:GY:S:V45',[[49,839]],'Suspensión delantera derecha','','C','RA',300,320],
+199:['Sensor de temperatura del freno trasero derecho','134-2252','W','XG-C10',P3,tem('429','YL','F2-27'),[[116,854]],'Caja del diferencial, lado derecho','','F','RU',715,350],
+200:['Sensor de presión del freno de estacionamiento trasero derecho','221-3410','E','CA-C19',PF,fre('H429','BK','F2-17'),[[116,1226]],'Bastidor izquierdo, al medio, hacia atrás','','F','VA',560,470],
+201:['Sensor de presión de la suspensión trasera derecha','221-3417','F2','CV-C11',PF,P113+'B:J849:WH:R:V69;C:860:PK:S:V55',[[49,841]],'Cola del bastidor, lado derecho, abajo','','C','CO',860,340],
+202:['Sensor de velocidad de la rueda trasera derecha','205-9874','Y','XG-C15','9D-3955','A:799:WH:P10:F1-69;B:J765:BU:T:F2-63;C:770:GN:S:F2-33',[[116,607],[116,608]],'Rueda trasera derecha','El plano marca +12 V en el sensor, pero en el ECM la salida es de 10 V. El SIS nombra los códigos como rueda N° 3 y N° 4, sin decir cuál es la derecha.','F','RU',745,270],
+203:['Sensor de presión del acumulador del freno de servicio','221-3405','F','CP-C6',PF,fre('E569','WH','F2-50'),[[116,1961]],'Placa de válvulas de freno, bastidor izquierdo, al medio','El plano lo dibuja en el arnés de la placa de freno, pero no lo marca en la foto.','F','VA',480,490],
+204:['Sensor de presión del acumulador de dirección','221-3405','F','AC-C17',PF,P113+'B:J879:GN:T:C2-63;C:C450:YL:S:C2-41',[[87,1494]],'Bastidor izquierdo, junto a los acumuladores de dirección','Aviso de presión baja: <b>22.060 kPa</b> (3.200 psi). Muy baja: <b>20.680 kPa</b> (3.000 psi).','C','BS',255,515],
+205:['Sensor de temperatura de aceite de dirección','134-2252','W','CH-C3','169-8670','A:T800:OR:P8:C1-44;B:C242:BK:R:C1-45;C:A451:WH:S:C2-24',[[87,75]],'Estanque hidráulico','','C','HI',455,325],
+206:['Sensor de presión de la bomba de dirección','221-3405','F','CF-C11',PF,P113+'B:J879:GN:T:C2-63;C:C462:PK:S:C2-42',[[87,429]],'Al medio del bastidor, arnés del tubo de torsión, sector de las bombas','','C','HI',560,395],
+207:['Sensor de presión de aire del sistema','141-5746','W','AN-C4','8T-8732','A:T800:OR:P8:C1-44;B:C242:BK:R:C1-45;C:M914:WH:S:C2-32',[[87,849]],'Bastidor derecho, por dentro','','C','BS',365,370],
+215:['Solenoide de frenos traseros del TCS (AETA)','3E-8575','K','CA-C9','155-2272','1:774:YL:Bobina izquierda:F1-58;2:J808:BK:SR:F1-60;3:J808:BK:SR:F1-60;4:775:BR:Bobina derecha:F1-62',[[116,689],[116,690]],'Bastidor izquierdo, al medio','Tiene dos bobinas: pines 1 y 2 para el lado izquierdo, pines 3 y 4 para el derecho. Es el control de tracción.','F','VA',515,470],
+216:['Solenoide proporcional del TCS (AETA)','','K','CA-C10',P3,'B:J807:BK:SR:F1-50;C:773:GY:SO:F1-48',[[116,719]],'Bastidor izquierdo, al medio, junto al solenoide 215','','F','VA',530,480],
+217:['Solenoide de arranque por aire','221-9576','K','AN-C5',P2,'1:301:BU:SO;2:200:BK:T',[],'Bastidor derecho, por dentro','','C','BS',375,355],
+218:['Solenoide del ARC, frenos traseros','279-6527','K','CP-C5',P2,'1:K988:WH:SO:F1-67;2:J815:BK:SR:F1-54',[[116,1608]],'Placa de válvulas de freno, bastidor izquierdo, al medio','ARC es el control del retardador automático.','F','VA',500,495],
+219:['Solenoide de la autolubricación','221-9576','K','AC-C20',P2,'1:801:PK:SO;2:200:BK:T',[[87,378]],'Sobre el depósito de grasa, parachoques, lado izquierdo del camión','Comparte el cable 801 con el motor 151. Lo manda el relé, pin J2-3 del ECM del chasis (cable R816).','C','BA',800,190],
+220:['Solenoide de purga del acumulador de freno','249-0981','K','CP-C10',P2,'1:U771:PK:SO:C1-12;2:H868:WH:SR:C2-8',[[87,2250]],'Placa de válvulas de freno, bastidor izquierdo, al medio','Lo maneja el ECM del <b>chasis</b>, no el del freno.','F','VA',470,505],
+221:['Solenoide de la bomba de enfriamiento de frenos','216-1397','K','CH-C17',P2,'1:J817:WH:SO:F1-49;2:J807:BK:SR:F1-50',[[116,1230]],'En la bomba de enfriamiento, junto al estanque hidráulico','','F','EN',490,360],
+222:['Solenoide de descarga de la bomba de frenos','249-0981','K','CP-C8',P2,'1:R735:YL:SO:F2-3;2:P997:BR:SR:F2-8',[[116,1963]],'Placa de válvulas de freno, bastidor izquierdo, al medio','','F','VA',445,460],
+223:['Solenoide del ARC, frenos delanteros','279-6527','K','CP-C16',P2,'1:F792:WH:SO:F1-68;2:J815:BK:SR:F1-54',[[116,1607]],'Placa de válvulas de freno, bastidor izquierdo, al medio','','F','VA',515,500],
+224:['Solenoide de bajar la tolva','326-5212','K','CF-C2',P2,'1:F919:GY:SO:C1-65;2:H862:GY:SR:C1-60',[[87,725]],'Válvula de levante, al medio del bastidor','Los dos cables son grises: guíate por el número.','C','HI',590,420],
+225:['Solenoide de subir la tolva','326-5212','K','CF-C9',P2,'1:F918:WH:SO:C1-62;2:H862:GY:SR:C1-60',[[87,724]],'Válvula de levante, al medio del bastidor','','C','HI',600,440],
+226:['Solenoide de la bocina','185-0008','K','AR-C7',P2,'1:322:GY:SO;2:200:BK:T',[],'Arriba, a un costado del radiador','','C','RA',175,505],
+227:['Solenoide de la válvula del freno de estacionamiento','279-6527','K','CP-C12',P2,'1:A958:WH:SO:F1-61;2:J808:BK:SR:F1-60',[[116,681]],'Placa de válvulas de freno, bastidor izquierdo, al medio','En los pines del ECM se llama "solenoide del freno secundario".','F','VA',485,475],
+228:['Solenoide de mando del ventilador del radiador','216-1397','K','CF-C3',P2,'1:J816:GN:SO:F1-51;2:J807:BK:SR:F1-50',[[116,291]],'Al medio del bastidor, arnés del tubo de torsión, sector de las bombas','','F','EN',610,390],
+229:['Solenoide del ventilador, enfriador del eje trasero (opcional)','211-2095','K','CV-C2',P2,'1:G736:PK:SO:F1-59;2:P997:BR:SR:F2-8',[[116,796]],'Cola del bastidor, en la caja del enfriador','','F','RU',870,430],
+230:['Solenoide desviador, bomba del eje trasero','254-0072','K','CF-C4',P2,'1:K878:WH:SO:F2-5;2:P997:BR:SR:F2-8',[[116,1437]],'Al medio del bastidor, arnés del tubo de torsión, sector de las bombas','','F','EN',590,380],
+231:['Solenoide de la escalera','Viene en el motor 293-3902','K','AX-C3','3E-3364','1:744:BU:SO;2:200:BK:T',[],'En la plataforma de la escalera, junto al motor','','C','ES',75,410],
+232:['Solenoide de ayuda de arranque 1 (éter)','271-0164','K','AA-C13',P2,'1:F710:GY:SO;2:T971:OR:SR:M2-14',[],'Travesaño de la plataforma derecha','El ECM del motor manda el éter por el pin J1-20 con el cable F762; el F710 es la salida hacia los solenoides.','C','RA',235,365],
+233:['Solenoide de ayuda de arranque 2 (éter)','271-0164','K','AA-C12',P2,'1:F710:GY:SO;2:T971:OR:SR:M2-14',[],'Travesaño de la plataforma derecha','El ECM del motor manda el éter por el pin J1-20 con el cable F762; el F710 es la salida hacia los solenoides.','C','RA',255,365],
+234:['Solenoide de purga del acumulador de dirección','149-2610','K','AC-C14',P2,'1:U772:YL:SO:C2-6;2:H868:WH:SR:C2-8',[[87,2249]],'Bastidor izquierdo, junto a los acumuladores de dirección','Al cortar el contacto descarga el acumulador de dirección.','C','BS',240,500],
+242:['Interruptor del filtro de accionamiento de frenos','156-1382','Q','CA-C17',P2,'1:J765:BU:T:F2-63;2:J805:YL:S:F2-53',[],'Bajo el tubo de torsión, lado izquierdo','','F','VA',540,515],
+243:['Interruptor del filtro de enfriamiento de frenos','253-2673','Q','CA-C11',P2,'1:C428:GN:S:F2-23;2:J765:BU:T:F2-63',[],'Junto al tubo de torsión, al medio','','F','VA',575,500],
+244:['Interruptor del filtro de drenaje de caja','253-2673','Q','CH-C6',P2,'1:J879:GN:T:C2-63;2:E453:WH:S:C1-34',[],'Costado del estanque hidráulico','','C','HI',430,300],
+245:['Interruptor de nivel, aceite hidráulico frío','172-8660','L','CH-C8',P2,'1:F483:WH:Luz del centro de servicio;2:674:BU:T',[],'Estanque hidráulico, el de abajo','','C','HI',470,290],
+247:['Interruptor del filtro del diferencial','164-7577','Q','XG-C4',P2,'1:C484:YL:S:F1-35;2:J765:BU:T:F2-63',[],'Diferencial, lado izquierdo','','F','RU',665,470],
+248:['Cortacorriente general','292-0362','','','','',[],'Caja de control del parachoques, la perilla grande','Corta el <b>negativo</b> de las baterías.','C','CA',330,370],
+249:['Interruptor de la luz del motor','139-2118','Q','A-C8',P2,'1:149:PU:I;2:620:WH:Luz del motor',[],'Caja de control del parachoques','','C','CA',300,520],
+250:['Interruptor del filtro del mando del ventilador','253-2673','Q','CH-C5',P2,'1:J765:BU:T:F2-63;2:J812:PK:S:F2-29',[],'Costado del estanque hidráulico','','F','EN',430,330],
+251:['Interruptor de grasa','6G-4195','Q','','','1:802:YL:Luz del centro de servicio;2:674:BU:T',[],'Sobre el depósito de grasa, parachoques, lado izquierdo del camión','Los cables van directo al interruptor.','C','BA',815,215],
+252:['Interruptor de parada a nivel de piso','139-2116','Q','A-C5',P3,'A:F715:PU:Contacto abierto (NO):M1-23;B:998:BR:I;C:F716:WH:Contacto cerrado (NC):M1-40',[],'Caja de control del parachoques, bajo la tapa roja','Apaga el motor desde abajo.','C','CA',560,490],
+253:['Interruptor de la rejilla de levante 2','164-7577','Q','CF-C6',P2,'1:G427:BU:Unión con el interruptor 254;2:J879:GN:T:C2-63',[],'Al medio del bastidor, sector de las bombas','Va en serie con el interruptor 254: el ECM ve los dos como uno solo.','C','HI',570,370],
+254:['Interruptor de la rejilla de levante 1','164-7577','Q','CF-C5',P2,'1:A492:OR:S:C2-53;2:G427:BU:Unión con el interruptor 253',[],'Al medio del bastidor, sector de las bombas','Va en serie con el interruptor 253: el ECM ve los dos como uno solo.','C','HI',545,370],
+255:['Interruptor de nivel, aceite hidráulico caliente','172-8660','L','CH-C7',P2,'1:483:BR:Luz del centro de servicio;2:674:BU:T',[],'Estanque hidráulico, el de arriba','','C','HI',490,300],
+257:['Interruptor de nivel lleno de refrigerante','172-8660','L','AR-C9',P2,'1:G430:YL:Luz del centro de servicio;2:674:BU:T',[],'Detrás del radiador, arriba','','C','RA',182,455],
+258:['Interruptor de nivel de aceite del diferencial, izquierdo','172-8660','Q','XG-C13',P2,'1:X743:GY:S:C2-23;2:J765:BU:T:F2-63',[],'Diferencial, atrás, lado izquierdo','Los dos interruptores del diferencial usan el mismo cable X743.','C','CO',760,455],
+259:['Interruptor de corriente y prueba de luces','213-0455','Q','AW-C2','155-2273','1:674:BU:I;2:149:PU:P24;3:676:PU:Prueba de luces;5:200:BK:T;6:C468:BU:Luz de aceite del motor',[],'Centro de servicio del parachoques','','C','BA',830,480],
+261:['Interruptor 1 de la escalera (arriba)','157-1364','Q','CC-C2','155-2273','1:744:BU:I;2:142:RD:PX;4:745:GY:I;5:142:RD:PX;6:745:GY:I',[],'Arriba de la escalera','','C','ES',72,480],
+262:['Interruptor 2 de la escalera (escalera arriba)','189-0135','Q','AX-C8',P3,'A:J879:GN:T:C2-63;B:H847:GN:S:C2-62;C:H848:WH:I',[],'En la plataforma de la escalera','Le avisa al ECM del chasis que la escalera está arriba.','C','ES',104,500],
+263:['Interruptor 3 de la escalera (desde el piso)','157-1364','Q','A-C6','155-2273','1:744:BU:I;2:142:RD:PX;4:745:GY:I;5:142:RD:PX;6:745:GY:I',[],'Caja de control del parachoques','','C','CA',465,520],
+264:['Relé de prelubricación (opcional)','179-0006','','','','',[[36,338]],'Bastidor izquierdo, bajo el motor de prelubricación','Los cables de mando están en la pestaña MOTOR, N° 287.','C','PA',205,475],
+265:['Interruptor de nivel de aceite del diferencial, derecho','172-8660','Q','XG-C6',P2,'1:X743:GY:S:C2-23;2:J765:BU:T:F2-63',[],'Diferencial, lado derecho','Los dos interruptores del diferencial usan el mismo cable X743.','C','CO',690,405],
+266:['Interruptor de presión del freno de servicio','128-5091','Q','CA-C8',P3,'A:J765:BU:T:F2-63;C:706:BR:S:F1-63',[[116,704]],'Bastidor izquierdo, al medio, hacia atrás','','F','VA',590,480],
+267:['Interruptor de la luz de la escalera','139-2116','Q','A-C7',P3,'A:623:BU:I;B:607:PK:Luz de la escalera;C:622:PU:I',[],'Caja de control del parachoques','','C','CA',385,520],
+268:['Interruptor de bloqueo del arranque','292-0358','Q','A-C4','155-2273','2:105:RD:PX;3:308:YL:Llave;4:J879:GN:T:C2-63;5:J725:GN:S:C2-47',[],'Caja de control del parachoques','Su luz de aviso la enciende el ECM del chasis por el pin J2-12 (cable G798).','C','CA',700,470],
+269:['Interruptor de nivel de aceite de dirección','172-8660','Q','CH-C2',P2,'1:G439:YL:S:C2-27;2:J879:GN:T:C2-63',[],'Estanque hidráulico','','C','HI',505,330],
+272:['Interruptor de bloqueo de la transmisión','292-0358','Q','A-C3','155-2273','1:R988:PK:S:C2-59;2:J879:GN:T:C2-63',[],'Caja de control del parachoques','Su luz de aviso la enciende el ECM del chasis por el pin J2-10 (cable G797).','C','CA',700,370],
+273:['Interruptor de nivel de aceite de dirección, relleno Wiggins','172-8660','L','CH-C9',P2,'1:F416:BR:Luz del centro de servicio;2:674:BU:T',[],'Estanque hidráulico','','C','HI',525,310],
+274:['Termostato electrónico','286-4571','','AR-C8','155-2252','1:152:BU:PX;3:N941:YL:S;4:Y956:YL:HI;5:200:BK:T;6:Y957:GN:LO;8:113:OR:P24;9:Y958:SH:SH;10:R995:BU:S',[],'Detrás del radiador, en la válvula de agua','Se comunica por el CAN con los otros módulos.','C','RA',205,405],
+275:['Solenoide desviador de aceite de mandos finales','','K','XG-C9',P2,'1:J845:PU:SO:F1-12;2:P997:BR:SR:F2-8',[[116,1232]],'Diferencial, lado izquierdo','El plano no trae su N° de parte.','F','RU',660,490],
+L1:['Faros de luz alta','164-7599','','Izq. AL-C4 · der. AP-C5',P2,'1:611:PU:L;2:200:BK:T',[],'Adelante, izquierda y derecha','','C','LU',125,560,[[125,310]]],
+L2:['Faros de luz baja','164-7595','','Izq. AL-C5 y AC-C11 · der. AP-C4 y AE-C5',P2,'1:619:GN:L;2:200:BK:T',[],'Adelante, dos por lado','','C','LU',125,535,[[125,335]]],
+L3:['Neblineros','164-7595','','Izq. AC-C10 · der. AE-C4',P2,'1:631:GY:L;2:200:BK:T',[],'Adelante, izquierda y derecha','','C','LU',125,510,[[125,360]]],
+L4:['Luces de viraje y estacionamiento, delanteras','334-5409','','Izq. AL-C2, C3 y C14 · der. AP-C2, C3 y C14',P3,'A:605 izq. · 606 der.:YL:Viraje;B:200:BK:T;C:614:PU:Estacionamiento',[],'Adelante, tres por lado','El cable de viraje es amarillo (605) en el lado izquierdo y gris (606) en el derecho.','C','LU',150,590,[[150,280]]],
+L5:['Luces del motor','219-6485','','Izq. AC-C4 · der. AE-C7',P2,'1:620:WH:L;2:200:BK:T',[],'Pedestales, alumbran el motor','Se encienden desde abajo con el interruptor 249.','C','LU',290,520,[[290,350]]],
+L6:['Luces de trabajo delanteras','254-8155','','Izq. AU-C2 · der. AT-C2',P2,'1:630:GY:L;2:200:BK:T',[],'Adelante, arriba','','C','LU',190,575,[[190,295]]],
+L7:['Luces de las cámaras','219-6485','','Izq. AL-C11 · der. AP-C13',P2,'1:651:PK:L;2:200:BK:T',[],'Plataformas, izquierda y derecha','','C','LU',225,600,[[225,270]]],
+L8:['Luz de la escalera 2','219-6485','','AR-C6',P2,'1:607:PK:L;2:200:BK:T',[],'Radiador, alumbra la escalera','Se enciende desde abajo con el interruptor 267.','C','LU',165,440],
+L9:['Luces traseras: cola, freno y viraje','232-6136','','Izq. CV-C7 · der. CV-C10','155-2272','1:614:PU:Luz de cola;2:200:BK:T;3:604:OR:Luz de freno;4:605 izq. · 606 der.:YL:Viraje',[[116,742]],'Cola del bastidor, izquierda y derecha','El cable de viraje es amarillo (605) en el lado izquierdo y gris (606) en el derecho. La luz de freno la manda el ECM del freno por su relé, pin J2-9 (cable 958).','C','LU',890,490,[[890,380]]],
+L10:['Luces de retroceso','164-7600','','Izq. CV-C4 · der. CV-C13',P2,'1:650:OR:L;2:200:BK:T',[],'Cola del bastidor','El ECM del chasis las pide por el pin J2-11 (cable U773).','C','LU',885,455,[[885,415]]],
+L11:['Luces de trabajo traseras','272-6641','','CV-C16 y CV-C17',P2,'1:653:GN:L;2:200:BK:T',[],'Cola del bastidor','','C','LU',870,470,[[870,400]]],
+L12:['Espejos con calefacción','Izq. 311-7059 · der. 221-9264 · escalera 277-3431','','Izq. FC-C2 · der. FA-C2 · escalera FA-C3',P2,'1:F503 izq. · F504 der.:WH:Calefactor;2:200:BK:T',[],'Adelante, izquierda y derecha','El cable es blanco (F503) en el lado izquierdo y amarillo (F504) en el derecho y en el de la escalera.','C','LU',160,625,[[160,245]]]
+};
+Object.keys(D2).forEach(function(n){D2[n][5]=pin(D2[n][5])});
+var BAS='<b>Prueba básica de taller</b> (el SIS no me mostró un valor propio para esta pieza): ';
+var PR2={
+F:['Desconecta el sensor. Con contacto, mide en el enchufe del arnés entre A y B: debe marcar el <b>voltaje de baterías (unos 24 V)</b>.','Si no hay corriente, revisa el cable 113. Si no hay tierra, revisa el cable del pin B hasta el ECM.','Con el sensor conectado, la señal del pin C es una frecuencia. Mira el dato en Cat ET y compáralo con un manómetro.','Revisa el cable de señal entre el pin C y el pin del ECM: no debe estar cortado ni tocar tierra.'],
+E:['Desconecta el sensor. Con contacto, mide en el enchufe del arnés entre A y B: debe marcar el <b>voltaje de baterías (unos 24 V)</b>.','La señal del pin C va de <b>200 a 1.600 Hz</b>.','Freno de estacionamiento puesto: menos de <b>250 kPa</b> (36 psi). Suelto: más de <b>3.447 kPa</b> (500 psi).','Compara los dos lados en Cat ET: si uno queda con presión distinta, mide con manómetro antes de cambiar el sensor.'],
+F2:['Desconecta el sensor. Con contacto, mide en el enchufe del arnés entre A y B: debe marcar el <b>voltaje de baterías (unos 24 V)</b>.','La señal va al módulo <b>VIMS B</b>, no a los ECM del chasis ni del freno. Mira la presión de las cuatro suspensiones en el VIMS y compáralas.','Revisa el cable de señal desde el pin C hasta el pin del VIMS.'],
+W:['Desconecta el sensor. Con contacto, mide en el enchufe del arnés entre A y B: debe marcar <b>unos 8 V</b>.','Si no hay 8 V, desconecta los otros sensores que usan el mismo cable de corriente: uno en corto los bota a todos.','Con todo conectado, mira el dato en Cat ET y compáralo con los otros sensores con el camión frío: deben marcar parecido.'],
+A2:['Desconecta el sensor. Con contacto, mide en el enchufe del arnés entre A y B: debe marcar <b>unos 5 V</b>.','Con el motor detenido, los cuatro sensores deben leer lo mismo (la presión del aire de afuera). El que marque distinto es el sospechoso.'],
+S2:['Desconecta el sensor. Con contacto, mide en el enchufe del arnés entre A y B: debe marcar <b>unos 8 V</b>.','Revisa que haya refrigerante antes de cambiar el sensor.'],
+Y:['Desconecta el sensor. Con contacto, mide en el enchufe del arnés entre A y B: el ECM del freno entrega <b>10 V</b>.','Levanta y gira la rueda, y mira la velocidad en Cat ET.','Los dos sensores usan la misma corriente (cable 799): si fallan juntos, revisa ese cable.'],
+V2:[BAS+'mide resistencia entre el pin 1 y el 2 del sensor. No debe estar abierto ni en corto.','Mide cada pin del sensor contra el cuerpo metálico: no debe haber continuidad.','Es el mismo N° de parte que usan la bomba de enfriamiento y el ventilador: puedes comparar uno con otro.'],
+K:[BAS+'con el contacto cortado, desconecta el solenoide y mide su resistencia. No debe estar abierto ni en corto; compáralo con otro del mismo N° de parte.','Mide cada pin del solenoide contra el cuerpo: no debe haber continuidad.','Con el solenoide bueno, revisa los dos cables hasta el ECM. Un cable de retorno compartido cortado hace fallar varios solenoides a la vez.','Actívalo con Cat ET si la pieza aparece en la lista de pruebas.'],
+Q:[BAS+'desconecta el interruptor y mide continuidad entre sus pines. Debe cambiar al accionarlo (o al subir la presión o el nivel).','En el arnés, une el cable de señal con su tierra: el estado debe cambiar en Cat ET. Si cambia, el cable está bueno y el malo es el interruptor.'],
+L:['Este interruptor no va a un ECM: prende una luz en el centro de servicio del parachoques, para el que rellena.','Prueba las luces con el interruptor 259. Si la luz prende en la prueba pero no con el nivel, revisa el interruptor y el cable 674 (tierra).'],
+N:['Mide la resistencia del circuito del sensor: estanque <b>vacío 92 ± 6 Ω</b>, estanque <b>lleno 0 ± 3 Ω</b>.','Revisa el cable 447 desde el pin 4 hasta el pin J2-48 del ECM del chasis.'],
+DI:[BAS+'mide cada diodo con el tester en prueba de diodo: debe marcar en un sentido y no en el otro.'],
+B:['Corta el cortacorriente 248 y espera antes de soltar cables.','Mide cada batería por separado: cargada y en reposo marca unos <b>12,6 V</b>. Las dos de la misma serie deben marcar parecido.','Suelta primero el negativo y conéctalo al último.']};
+// pines ECM: [pin, cable, función]
+function lis(s){return s.split(';').map(function(x){var a=x.split('|');return [+a[0],a[1],a[2]]})}
+var EC={
+CJ1:lis('1|308|Llave de contacto;10|893|Enlace de datos CAT +;12|U771|Purga del acumulador de freno;13|A274|Batería − (tierra);14|326|Contacto cortado;20|892|Enlace de datos CAT −;23|A274|Batería − (tierra);25|614|Interruptor de faros;26|J878|Código de ubicación 0;31|173|Batería + 24 V;32|J878|Habilita código de ubicación;34|E453|Filtro de drenaje de caja;35|332|Temporizador de parada en vacío;38|173|Batería + 24 V;39|173|Batería + 24 V;41|K743|Límite de marcha, bajar;42|K742|Límite de marcha, subir;43|U730|Interruptor del cinturón;44|T800|Corriente 8 V a sensores;45|C242|Retorno de sensores de 8 V;48|J829|Derivación de bomba de levante 1 *;49|J830|Derivación de bomba de levante 2 *;50|H861|Retorno de solenoides 1 a 4;51|J824|Levante, extremo de cabeza a tanque *;52|J827|Levante, extremo de vástago a tanque *;54|F488|Retorno de la alarma del cinturón;57|A274|Batería − (tierra);58|J825|Levante, bomba a extremo de cabeza *;59|J828|Levante, bomba a extremo de vástago *;60|H862|Retorno de solenoides 5 a 8;61|X755|Carga del acumulador de dirección *;62|F918|Solenoide de subir la tolva;65|F919|Solenoide de bajar la tolva;66|J826|Habilita el piloto de levante *;68|E419|Alarma del cinturón'),
+CJ2:lis('1|307|Llave en partida;2|U738|Relé de dirección secundaria *;3|R816|Relé de autolubricación;4|H867|Retorno de cargas 1;5|K953|Relé de parada en vacío;6|U772|Purga del acumulador de dirección;7|P989|Relé de arranque;8|H868|Retorno de cargas 2;9|L952|Relé del cinturón;10|G797|Luz de bloqueo de la máquina;11|U773|Luces de retroceso;12|G798|Luz de bloqueo del arranque;13|321|Relé de la alarma de retroceso;14|403|Terminal R del alternador;15|M996|Sensor de la palanca de levante;16|J822|Posición de la tolva;18|J881|Estado de operación de la máquina;19|J882|Orden de marcha solicitada;21|R982|Intensidad de la luz de fondo;22|J878|Tierra;23|X743|Nivel de aceite del diferencial;24|A451|Temperatura de aceite de dirección;27|G439|Nivel de aceite de dirección;32|M914|Presión de aire del sistema;33|J821|Cilindro de levante, extremo de vástago *;34|J820|Cilindro de levante, extremo de cabeza *;35|M997|Sensor de la palanca de cambios;41|C450|Presión del acumulador de dirección;42|C462|Presión de la bomba de dirección;46|393|Bajar luz de fondo;47|J725|Interruptor de bloqueo del arranque;48|447|Nivel de combustible;50|T749|Presión de dirección secundaria *;51|E456|Presión de autolubricación;52|P910|Prueba de dirección secundaria *;53|A492|Rejilla de levante;56|Y956|CAN +;57|Y958|Malla del CAN;59|R988|Interruptor de bloqueo de la máquina;60|692|Subir luz de fondo;62|H847|Escalera arriba;63|J879|Tierra de sensores;67|Y956|CAN +;68|Y957|CAN −;69|Y958|Malla del CAN;70|Y957|CAN −'),
+FJ1:lis('1|308|Llave de contacto;2|450|Velocidad del motor +;3|451|Velocidad del motor −;4|J818|Velocidad bomba de enfriamiento de frenos +;5|J819|Velocidad bomba de enfriamiento de frenos −;6|J803|Velocidad del ventilador +;7|J804|Velocidad del ventilador −;10|893|Enlace de datos CAT +;12|J845|Desviador de aceite de mandos finales;13|A252|Batería − (tierra);14|C539|A/C en manual;20|892|Enlace de datos CAT −;22|E558|Temperatura de salida de aire de la cabina;23|A252|Batería − (tierra);24|522|Baja presión de A/C;25|C540|A/C en automático;27|J764|Código de ubicación 1;29|C552|Temperatura de la cabina;31|176|Batería + 24 V;32|J764|Habilita código de ubicación;33|K986|Interruptor del ARC, encendido;35|C484|Filtro del diferencial tapado;36|A524|Control de temperatura del operador;38|176|Batería + 24 V;39|176|Batería + 24 V;40|K985|Interruptor del ARC, apagado;42|J806|Filtro de mandos finales tapado;43|700|Prueba del TCS;44|A700|Corriente 8 V a sensores;45|C243|Retorno de sensores de 8 V;48|773|Solenoide proporcional del TCS;49|J817|Bomba de enfriamiento de frenos;50|J807|Retorno de solenoides 1 a 4;51|J816|Solenoide del ventilador;54|J815|Retorno de solenoides 11 y 12;57|A252|Batería − (tierra);58|774|Freno trasero izquierdo (TCS);59|G736|Ventilador del enfriador del eje;60|J808|Retorno de solenoides 5 a 8;61|A958|Solenoide del freno de estacionamiento (secundario);62|775|Freno trasero derecho (TCS);63|706|Interruptor de presión del freno de servicio;67|K988|Solenoide del ARC trasero;68|F792|Solenoide del ARC delantero;69|799|Corriente 10 V a sensores de rueda'),
+FJ2:lis('2|987|Desviador de enfriamiento de frenos *;3|R735|Descarga de la bomba de frenos;5|K878|Desviador de la bomba del eje trasero;8|P997|Retorno de solenoides;9|958|Relé de la luz de freno;10|C510|Relé del embrague del compresor de A/C;13|A789|Bloqueo de la escalera;15|E824|Sensor de posición de dirección;16|H428|Presión freno de estacionamiento izquierdo;17|H429|Presión freno de estacionamiento derecho;18|G745|Pedal del freno secundario;21|A526|Válvula de agua de la calefacción;22|J764|Tierra;23|C428|Filtro de enfriamiento de frenos;24|K992|Palanca del retardador;26|J881|Estado de operación de la máquina;27|429|Temperatura freno trasero derecho;28|J810|Filtro de enfriamiento de frenos izquierdo *;29|J812|Filtro del mando del ventilador;30|E717|Velocidad del retardador, subir;31|E716|Velocidad del retardador, bajar;32|E566|Presión de la bomba de frenos;33|770|Velocidad rueda trasera derecha;34|769|Velocidad rueda trasera izquierda;35|F502|Presión acumulador del freno de estacionamiento (secundario);40|C467|Temperatura freno trasero izquierdo;41|C466|Temperatura freno delantero izquierdo;42|F433|Temperatura freno delantero derecho;43|C473|Presión de lubricación del diferencial;48|J802|Presión de mandos finales *;49|C429|Temperatura del diferencial;50|E569|Presión acumulador del freno de servicio;51|F790|Pedal del freno de servicio;53|J805|Filtro de accionamiento de frenos;56|Y956|CAN +;57|Y958|Malla del CAN;63|J765|Tierra de sensores;67|Y956|CAN +;68|Y957|CAN −;69|Y958|Malla del CAN;70|Y957|CAN −')};
+Object.keys(EC).forEach(function(k){var cod=k[0]+k[2];EC[k].forEach(function(q){q[3]=Object.keys(D2).filter(function(n){return D2[n][5].some(function(z){return z[4]==cod+'-'+q[0]&&z[1]==q[1]})});if(q[3].length>6)q[3]=[]})});
+// zonas: [grupo, nombre, dibujo, recuadro]
+var ZO={CA:['C','CAJA DE CONTROL','K'],BA:['C','BATERÍAS Y SERVICIO','B'],RA:['C','RADIADOR Y PLATAFORMA','T',[128,236,186,392],1.4],PA:['C','PARTIDA','T',[172,452,232,84],2.7],BS:['C','BASTIDOR','T',[222,340,420,236],1.7],ES:['C','ESCALERA','T',[58,330,64,206],2.2],HI:['C','HIDRÁULICO Y LEVANTE','T',[416,276,204,182],2.4],CO:['C','COLA Y DIFERENCIAL','T',[660,322,250,226],2.1],LU:['C','LUCES','T',null],VA:['F','VÁLVULAS DE FRENO','T',[416,448,196,86],3.2],RU:['F','RUEDAS Y DIFERENCIAL','T',null],EN:['F','ENFRIAMIENTO','T',null]};
+var CT={};
+(function(){var s='',i;
+ function ru(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="14" fill="url(#e7k)" stroke="#0b0d10" stroke-width="2"/><path d="M'+(x+w*.25)+' '+(y+4)+'v'+(h-8)+'M'+(x+w*.5)+' '+(y+4)+'v'+(h-8)+'M'+(x+w*.75)+' '+(y+4)+'v'+(h-8)+'" stroke="#6a747e" stroke-width="3"/>'}
+ function g(x,y,t,c,z){return '<text x="'+x+'" y="'+y+'" font-size="'+(z||17)+'" font-weight="700" font-family="Arial" text-anchor="middle" fill="'+(c||'#3a2a03')+'">'+t+'</text>'}
+ // planta: frente a la izquierda, lado izquierdo del camión abajo
+ s+='<path d="M300 236H846L905 262V608L846 634H300Z" fill="#f4d679" fill-opacity=".45" stroke="#b08a1c" stroke-width="2" stroke-dasharray="10 7"/>';
+ s+=ru(244,214,112,62)+ru(244,594,112,62)+ru(690,196,116,50)+ru(690,250,116,50)+ru(690,570,116,50)+ru(690,624,116,50);
+ s+=r(356,300,8,30,2)+r(716,300,56,270,20,'e7c')+r(290,276,24,318,8,'e7c');
+ s+=r(170,392,700,20,4,'e7b')+r(170,458,700,20,4,'e7b')+r(410,384,26,102,5,'e7b')+r(612,384,26,102,5,'e7b')+r(846,340,54,190,10,'e7a');
+ s+=r(118,262,34,346,8,'e7a')+'<rect x="156" y="350" width="22" height="170" rx="3" fill="url(#e7k)" stroke="#0b0d10" stroke-width="2"/>';
+ s+=r(196,396,194,78,10,'e7c')+r(470,406,120,58,14,'e7c')+el(738,435,46,44,'e7b');
+ s+=r(420,284,120,80,8,'e7a')+r(430,520,120,84,14,'e7a');
+ s+='<rect x="180" y="536" width="100" height="78" rx="6" fill="#ffd95c" stroke="#6b4a05" stroke-width="2"/><rect x="186" y="544" width="24" height="62" rx="3" fill="#7fa3bd" stroke="#33505f" stroke-width="2"/>';
+ s+='<path d="M64 534V336H114V534Z" fill="#39424b" stroke="#0b0d10" stroke-width="2"/>';for(i=0;i<9;i++)s+='<path d="M66 '+(352+i*21)+'H112" stroke="#7c8791" stroke-width="3"/>';
+ s+=g(292,441,'MOTOR')+g(530,441,'TRANSM.','',15)+g(480,358,'HIDRÁULICO','',15)+g(490,596,'COMBUSTIBLE','',14)+g(245,582,'CABINA','',15)+g(560,258,'TOLVA','#7d6212',16);
+ CT.T=s;
+ // parachoques visto de frente
+ s='<path d="M60 560L110 470H900L950 560V640H60Z" fill="url(#e7a)" stroke="#6b4a05" stroke-width="2"/>'+r(90,330,650,150,8,'e7c');
+ for(i=0;i<6;i++){var x=305+i*63;s+='<rect x="'+x+'" y="290" width="56" height="84" rx="5" fill="url(#e7k)" stroke="#0b0d10" stroke-width="2"/><circle cx="'+(x+14)+'" cy="298" r="5" fill="#d8232a"/><circle cx="'+(x+42)+'" cy="298" r="5" fill="#9aa4ad"/>'}
+ s+=r(100,380,170,92,6,'e7b')+el(150,424,17,17,'e7k')+g(185,462,'CAJA DE CONTROL','',14);
+ s+='<path d="M370 480H490V535H370Z" fill="url(#e7b)" stroke="#6b4a05" stroke-width="2"/><path d="M505 480H625V535H505Z" fill="url(#e7b)" stroke="#6b4a05" stroke-width="2"/><rect x="392" y="498" width="76" height="22" fill="#c8d0d7" stroke="#59636c"/><rect x="527" y="498" width="76" height="22" fill="#c8d0d7" stroke="#59636c"/>';
+ s+=r(715,415,150,95,6,'e7c');for(i=0;i<4;i++)s+='<circle cx="'+(738+i*28)+'" cy="482" r="9" fill="#d8232a" stroke="#6d0c10" stroke-width="2"/>';
+ s+=r(790,245,90,175,12,'e7a')+el(835,247,45,12,'e7b')+'<rect x="818" y="186" width="64" height="48" rx="8" fill="#1d4f91" stroke="#0c2748" stroke-width="2"/>'+g(835,350,'GRASA');
+ s+=g(790,535,'CENTRO DE SERVICIO','',14)+g(500,600,'PARACHOQUES DELANTERO','',20);
+ CT.B=s;
+ // caja de control
+ s='<path d="M50 560H960V640H50Z" fill="url(#e7a)" stroke="#6b4a05" stroke-width="2"/>'+r(235,190,560,60,8,'e7c')+r(225,240,580,330,14,'e7a');
+ s+='<circle cx="330" cy="370" r="62" fill="#d8232a" stroke="#6d0c10" stroke-width="3"/><rect x="318" y="318" width="24" height="104" rx="8" fill="#8e1218" stroke="#4d080b" stroke-width="2"/>'+el(505,370,42,42,'e7k');
+ [[300,520],[385,520],[465,520],[700,370],[700,470]].forEach(function(a){s+=el(a[0],a[1],22,22,'e7k')+'<path d="M'+a[0]+' '+(a[1]+8)+'V'+(a[1]-24)+'" stroke="#c9d2da" stroke-width="8" stroke-linecap="round"/>'});
+ s+='<rect x="538" y="440" width="44" height="80" rx="6" fill="#d8232a" stroke="#6d0c10" stroke-width="2"/><circle cx="762" cy="370" r="10" fill="#ff5b4d" stroke="#6d0c10" stroke-width="2"/><circle cx="762" cy="470" r="10" fill="#ff5b4d" stroke="#6d0c10" stroke-width="2"/>';
+ s+=r(110,385,105,90,8,'e7b')+el(165,430,30,30,'e7k')+el(500,150,14,20,'e7b')+g(505,378,'VIMS','#ffd447',16);
+ CT.K=s;
+})();
+var g2='C',z2='CA',ac2=0;
+function etq(n){return String(n)}
+function dib2(){var z=ZO[z2],ks=Object.keys(D2).filter(function(n){return D2[n][10]==z2}),s='<svg viewBox="40 90 930 690" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ubicación: '+z[1]+'">'+G+'<rect x="40" y="90" width="930" height="690" fill="#dfe8f1"/>',K=z[4]||1,cx=z[3]?z[3][0]+z[3][2]/2:505,cy=z[3]?z[3][1]+z[3][3]/2:435,X=function(x){return K==1?x:+(505+(x-cx)*K).toFixed(1)},Y=function(y){return K==1?y:+(435+(y-cy)*K).toFixed(1)};
+ s+=K==1?CT[z[2]]:'<g transform="translate('+(505-cx*K)+' '+(435-cy*K)+') scale('+K+')">'+CT[z[2]]+'</g>';
+ 
+ var por=ks.slice().sort(function(a,b){return D2[a][12]-D2[b][12]}),m=Math.ceil(por.length/2),et={},fil=[por.slice(0,m),por.slice(m)];
+ fil.forEach(function(f,i){f.sort(function(a,b){return D2[a][11]-D2[b][11]||(i?-1:1)*(D2[b][12]-D2[a][12])});
+  var S=Math.min(96,860/Math.max(1,f.length-1)),x=f.map(function(n){return X(D2[n][11])}),q,k;
+  for(q=0;q<60;q++)for(k=1;k<f.length;k++)if(x[k]-x[k-1]<S){var e=(S-x[k]+x[k-1])/2;x[k]+=e;x[k-1]-=e}
+  x[0]=Math.max(76,x[0]);for(k=1;k<f.length;k++)x[k]=Math.max(x[k],x[k-1]+S);k=f.length-1;x[k]=Math.min(936,x[k]);for(k--;k>=0;k--)x[k]=Math.min(x[k],x[k+1]-S);
+  f.forEach(function(n,k){et[n]=[x[k],i?742:134]})});
+ function ln(n){var a=D2[n],on=n==ac2;return [[a[11],a[12]]].concat(on&&a[13]||[]).map(function(q){q=[X(q[0]),Y(q[1])];return '<path d="M'+et[n][0].toFixed(0)+' '+et[n][1]+'L'+q[0]+' '+q[1]+'" stroke="#fff" stroke-width="'+(on?9:5)+'"/><path d="M'+et[n][0].toFixed(0)+' '+et[n][1]+'L'+q[0]+' '+q[1]+'" stroke="'+(on?'#d8232a':'#10233d')+'" stroke-width="'+(on?5:2.2)+'"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(on?11:6)+'" fill="'+(on?'#d8232a':'#1d6fd1')+'" stroke="#fff" stroke-width="2.5"/>'}).join('')}
+ ks.filter(function(n){return n!=ac2}).forEach(function(n){s+=ln(n)});if(ac2&&et[ac2])s+=ln(ac2);
+ ks.forEach(function(n){var on=n==ac2,q=et[n];s+='<g class="e7g" data-n="'+n+'"><circle cx="'+q[0].toFixed(0)+'" cy="'+q[1]+'" r="32" fill="'+(on?'#d8232a':'#fff')+'" stroke="#10233d" stroke-width="3"/><text x="'+q[0].toFixed(0)+'" y="'+(q[1]+10)+'" font-size="28" font-weight="800" font-family="Arial" text-anchor="middle" fill="'+(on?'#fff':'#10233d')+'">'+etq(n)+'</text></g>'});
+ var T=z[2]=='T'?[['◀ FRENTE',52,192,'start'],['LADO DERECHO',958,192,'end'],['LADO IZQUIERDO',958,700,'end']]:[['LADO DERECHO DEL CAMIÓN',52,692,'start'],['LADO IZQUIERDO DEL CAMIÓN',958,692,'end']];
+ T.forEach(function(t){s+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="21" font-weight="800" font-family="Arial" fill="#a3121a" stroke="#dfe8f1" stroke-width="5" paint-order="stroke" text-anchor="'+t[3]+'">'+t[0]+'</text>'});
+ $('e7v2').innerHTML=s+'</svg>';
+ $('e7z2').innerHTML=Object.keys(ZO).filter(function(k){return ZO[k][0]==g2}).map(function(k){return '<button type="button" data-z="'+k+'"'+(k==z2?' class="on"':'')+'>'+ZO[k][1]+'</button>'}).join('');
+ $('e7b2').innerHTML=ks.map(function(n){var d=D2[n],e=d[5].filter(function(q){return q[4]&&!/^(Tierra|Retorno|Corriente \d)/.test(q[3])}).map(function(q){return ecm(q[4])}).filter(function(x,i,a){return a.indexOf(x)==i}).join(', ')||'—';return '<tr data-n="'+n+'"'+(n==ac2?' class="sel"':'')+'><td><b>'+n+'</b></td><td>'+d[0]+'</td><td>'+(d[1]||'—')+'</td><td>'+e+'</td></tr>'}).join('')}
+function botM(m,c){var f=[];(window.C793R||[]).forEach(function(x){if(x[0]==m&&x[1]=='c'&&x[2]==c&&f.indexOf(x[3])<0)f.push(x[3])});return f.sort(function(a,b){return a-b}).map(function(k){return '<button type="button" data-m="'+m+'" data-c="'+c+'" data-f="'+k+'">'+('00'+m).slice(-3)+' · '+('000'+c).slice(-4)+' · '+('0'+k).slice(-2)+'</button>'}).join('')}
+function ficha2(n){var d=D2[n],h='<h3>'+n+' · '+d[0]+'</h3><dl><dt>N° de parte</dt><dd><b>'+(d[1]||'No sale en el plano')+'</b></dd><dt>Dónde está</dt><dd>'+d[7]+'</dd>'+(d[3]?'<dt>Conector</dt><dd>'+d[3]+(d[4]?' · enchufe '+d[4]:'')+'</dd>':'')+'</dl>';
+ if(d[5].length)h+='<h4>CONECTOR Y CABLES</h4>'+cnx(d[5])+'<table style="margin-top:8px"><thead><tr><th>Pin</th><th>Cable</th><th>Llega a</th></tr></thead><tbody>'+d[5].map(function(q){return '<tr><td><b>'+q[0]+'</b></td><td>'+(/izq/.test(q[1])?q[1]:q[1]+' '+(NC[q[2]]||q[2]))+'</td><td>'+(ecm(q[4])||'No entra al ECM del chasis ni al del freno')+'</td></tr>'}).join('')+'</tbody></table><p>El color es el del arnés, junto al componente. Los pines van en orden, no en la posición real del enchufe.</p>';
+ if(d[8])h+='<div class="e7ojo">'+d[8]+'</div>';
+ if(PR2[d[2]])h+='<h4>CÓMO PROBARLO</h4><ol>'+PR2[d[2]].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>';
+ var b=d[6].map(function(c){return botM(c[0],c[1])}).join('');if(b)h+='<h4>CÓDIGOS DE ESTE COMPONENTE</h4><p>Toca uno para ver qué significa.</p><div class="e7cod">'+b+'</div>';
+ return h}
+var INT={C:'Toca una zona y después un número. Son los mismos números del plano del SIS; las luces llevan L porque el plano no las numera.',F:'Aquí están las piezas de frenos, enfriamiento y diferencial que maneja el ECM del freno. Toca una zona y después un número.'};
+function gru(g,z){g2=g;z2=z||(g=='C'?'CA':'VA');$('e7i2').textContent=INT[g];dib2()}
+function sel2(n,ir){var d=D2[n];ac2=n;gru(d[9],d[10]);$('e7f2').innerHTML=ficha2(n);if(ir)$(ir).scrollIntoView({behavior:'smooth',block:'start'})}
+function ir2(n,a){tab(D2[n][9]=='C'?2:3);sel2(n,a)}
+$('e7z2').onclick=function(e){var b=e.target.closest('button');if(b){z2=b.dataset.z;dib2()}};
+$('e7v2').onclick=function(e){var g=e.target.closest('.e7g');if(g)sel2(g.dataset.n,'e7f2')};
+$('e7b2').onclick=function(e){var g=e.target.closest('tr');if(g)sel2(g.dataset.n,'e7v2')};
+$('e7f2').onclick=function(e){var b=e.target.closest('button[data-c]');if(b&&window.ver793)window.ver793(+b.dataset.m,+b.dataset.c,+b.dataset.f)};
+var TX={C:'<h3>ECM del chasis 304-5687</h3><p>Va en el compartimiento delantero de la cabina, se abre por fuera. J1 tiene el enchufe <b>338-8860</b> (N-C1) y J2 el <b>309-6831</b> (N-C3), de 70 pines cada uno.</p><p>Las funciones con <b>*</b> salen en el ECM, pero el plano del 793F no muestra su componente. Los pines que no salen en la lista no llevan cable.</p>',F:'<h3>ECM del freno 304-5687</h3><p>Va en el compartimiento delantero de la cabina, se abre por fuera. J1 tiene el enchufe <b>338-8860</b> (N-C5) y J2 el <b>309-6831</b> (N-C6), de 70 pines cada uno.</p><p>El N° de parte es el mismo del ECM del chasis y de la transmisión: cada uno se reconoce por el <b>código de ubicación</b> del arnés y lleva su propio programa.</p><p>Las funciones con <b>*</b> salen en el ECM, pero el plano del 793F no muestra su componente.</p>'};
 var nor=function(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};
 var BUS=Object.keys(D).map(function(n){var d=D[n],c=d[5].map(function(q){return q[1]});if(d[2]=='I')d[6].forEach(function(k){c.push(INY[k][0],INY[k][2],'cilindro '+k)});return {n:n,t:nor([n,d[0],d[1],d[1].replace('-',''),d[3],d[4],d[7],c.join(' '),d[6].join(' '),(d[8].match(/\d{3}-\d{4}/g)||[]).join(' '),d[6].map(function(k){return ('000'+k).slice(-4)}).join(' ')].join(' '))}});
+Object.keys(D2).forEach(function(n){var d=D2[n];BUS.push({n:n,z:1,t:nor([n,d[0],d[1],d[1].replace(/-/g,''),d[3],d[4],d[7],d[5].map(function(q){return q[1]+' '+ecm(q[4])}).join(' '),d[6].map(function(c){return c[1]+' '+('000'+c[1]).slice(-4)}).join(' ')].join(' '))})});
 $('e7q').oninput=function(){var q=nor(this.value).trim(),o=$('e7res');if(q.length<2){o.innerHTML='';return}var w=q.split(/\s+/),h='';
- BUS.filter(function(b){return w.every(function(x){return b.t.indexOf(x)>=0})}).forEach(function(b){h+='<button type="button" data-n="'+b.n+'"><b>'+b.n+'</b> · '+D[b.n][0]+(D[b.n][1]?' · '+D[b.n][1]:'')+'</button>'});
- [['J1',J1],['J2',J2]].forEach(function(a){a[1].forEach(function(p){if(!p[3]&&w.every(function(x){return nor(a[0]+'-'+p[0]+' '+p[1]+' '+p[2]).indexOf(x)>=0}))h+='<button type="button" data-jj="'+a[0]+'"><b>ECM '+a[0]+'-'+p[0]+'</b> · cable '+p[1]+' · '+p[2]+'</button>'})});
- o.innerHTML=h||'<p>No encontré nada con eso en el motor. El chasis y la transmisión están en preparación.</p>'};
-$('e7res').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('e7res').innerHTML='';if(b.dataset.n){tab(0);sel(b.dataset.n,'e7vis')}else{tab(1);pinJ(b.dataset.jj);$('e7jt').scrollIntoView({block:'start'})}};
+ BUS.filter(function(b){return w.every(function(x){return b.t.indexOf(x)>=0})}).forEach(function(b){var d=(b.z?D2:D)[b.n];h+='<button type="button" data-n="'+b.n+'"><b>'+b.n+'</b> · '+d[0]+(d[1]?' · '+d[1]:'')+(b.z?' · '+(d[9]=='C'?'chasis':'frenos'):' · motor')+'</button>'});
+ [['J1',J1],['J2',J2]].forEach(function(a){a[1].forEach(function(p){if(!p[3]&&w.every(function(x){return nor(a[0]+'-'+p[0]+' '+p[1]+' '+p[2]).indexOf(x)>=0}))h+='<button type="button" data-jj="'+a[0]+'"><b>ECM '+a[0]+'-'+p[0]+'</b> · cable '+p[1]+' · '+p[2]+'</button>'})});Object.keys(EC).forEach(function(j){var N=j[0]=='C'?'chasis':'freno';EC[j].forEach(function(p){if(!p[3].length&&w.every(function(x){return nor('ecm '+N+' '+j.slice(1)+'-'+p[0]+' '+p[1]+' '+p[2]).indexOf(x)>=0}))h+='<button type="button" data-jj="'+j+'"><b>ECM '+N+' '+j.slice(1)+'-'+p[0]+'</b> · cable '+p[1]+' · '+p[2]+'</button>'})});
+ o.innerHTML=h||'<p>No encontré nada con eso en motor, chasis ni frenos. La transmisión y la cabina están en preparación.</p>'};
+$('e7res').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('e7res').innerHTML='';if(b.dataset.n&&D2[b.dataset.n])ir2(b.dataset.n,'e7v2');else if(b.dataset.n){tab(0);sel(b.dataset.n,'e7vis')}else{tab(1);pinJ(b.dataset.jj);$('e7jt').scrollIntoView({block:'start'})}};
 $('e7tab').onclick=function(e){var b=e.target.closest('button');if(b)tab(b.dataset.t)};
 $('e7jt').onclick=function(e){var b=e.target.closest('button');if(b)pinJ(b.dataset.j)};
 $('e7vt').onclick=function(e){var b=e.target.closest('button');if(b){vis=b.dataset.v;dib()}};
 $('e7vis').onclick=function(e){var g=e.target.closest('.e7g');if(g)sel(g.dataset.n,'e7fic')};
 $('e7tb').onclick=function(e){var g=e.target.closest('tr');if(g)sel(g.dataset.n,'e7vis')};
-$('e7jb').onclick=function(e){var g=e.target.closest('tr[data-n]');if(g){tab(0);sel(g.dataset.n,'e7vis')}};
+$('e7jb').onclick=function(e){var l=e.target.closest('.e7ln');if(l){ir2(l.dataset.n,'e7v2');return}var g=e.target.closest('tr[data-n]');if(g){tab(0);sel(g.dataset.n,'e7vis')}};
 $('e7fic').onclick=function(e){var b=e.target.closest('button[data-c]');if(b&&window.ver793)window.ver793(36,+b.dataset.c,+b.dataset.f)};
 $('e7tb').innerHTML=Object.keys(D).map(function(n){var d=D[n],s=d[2]=='I'?'Ver ficha':(d[5].filter(function(q){return /Señal|Corriente del ECM|Contacto/.test(q[3])&&q[4]}).map(function(q){return q[4]}).filter(function(x,i,a){return a.indexOf(x)==i}).join(', ')||'—');return '<tr data-n="'+n+'"><td><b>'+n+'</b></td><td>'+d[0]+'</td><td style="white-space:nowrap">'+(d[1]||'—')+'</td><td>'+s+'</td></tr>'}).join('');
-pinJ('J1');dib();
-window.E793={D:D,J1:J1,J2:J2,INY:INY,VI:VI,sel:sel};
+pinJ('J1');dib();gru('C');
+window.E793={D:D,J1:J1,J2:J2,INY:INY,VI:VI,sel:sel,D2:D2,EC:EC,ZO:ZO,sel2:sel2,ir2:ir2,tab:tab};
 })();
 </script>
 <!-- E793 FIN -->
