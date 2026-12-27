@@ -21853,7 +21853,7 @@ function mostrar(){var h=(location.hash||'').slice(1);if(V.indexOf(h)<0)h='inici
  window.scrollTo(0,0);
  if(h=='inicio')ajustarH();
  if(h=='electrico'&&window.abrirElec)window.abrirElec();
- if(h=='repuestos'&&window.camRep){var ek='';try{ek=sessionStorage.getItem('eq')||''}catch(e){}window.camRep(ek);}
+ if(h=='repuestos'&&window.camRep){var ek='';try{ek=sessionStorage.getItem('eq')||localStorage.getItem('eq')||'';sessionStorage.removeItem('eq')}catch(e){}window.camRep(ek);}
  if(h=='repuestos'&&window.ajustarRep)window.ajustarRep();}
 document.querySelectorAll('[data-ir]').forEach(function(b){b.onclick=function(){location.hash=b.dataset.ir}});
 (function(){var b=document.getElementById('eqBtn'),L=document.getElementById('eqL'),N=document.getElementById('eqNom'),F=document.getElementById('eqF');
