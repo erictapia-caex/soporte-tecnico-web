@@ -2580,7 +2580,7 @@ function camion3d(){
  r.domElement.addEventListener('pointerup',function(e){if(!dn||Math.abs(e.clientX-dn[0])+Math.abs(e.clientY-dn[1])>6)return;var c=r.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-c.left)/c.width*2-1,1-(e.clientY-c.top)/c.height*2),cam);ray.far=Infinity;var h=ray.intersectObjects(sen.children,true)[0];if(h)return sel2(h.object.userData.n);
   var L=[];solidos().forEach(function(g){L=L.concat(ray.intersectObjects(g,false))});if(!L.length)Object.keys(capas).forEach(function(k){if(capas[k].g.visible)L=L.concat(ray.intersectObjects(capas[k].g.children,false))});L.sort(function(a,b){return a.distance-b.distance});dice(L[0]?L[0].object.userData.t:'')});
  // marca el elegido; si está tapado, gira a la vista donde sí se ve
- function marca(n){var antes=nA;nA=String(n);var s=null;S.forEach(function(o){var y=o.n==nA;if(y)s=o;o.b.classList.toggle('on',y);o.m.emissiveIntensity=y?1:.3});if(!s){return}dice(s.n+' · '+D2[s.n][0]+(aprox(s.n)?' (lugar aproximado)':''));if(antes==nA)return;
+ function marca(n){var antes=nA;nA=String(n);var s=null;S.forEach(function(o){var y=o.n==nA;if(y)s=o;o.b.classList.toggle('on',y);o.m.emissiveIntensity=y?1:.3});if(!s){return}dice(aprox(s.n)?'Lugar aproximado':'');if(antes==nA)return;
   var Z=Z3[zA],R=cam.position.distanceTo(ctl.target);if(!choca(go?go.p:cam.position,s.a[0]))return;var k=Object.keys(V).filter(function(k){var d=V[k]||Z.d;return !choca(q(Z.c).addScaledVector(new T.Vector3(d[0],d[1],d[2]).normalize(),R),s.a[0])})[0];if(k)vista(k);else{ray.set(cam.position,s.a[0].clone().sub(cam.position).normalize());ray.far=Infinity;var h=[];solidos().forEach(function(g){h=h.concat(ray.intersectObjects(g,false))});h.sort(function(a,b){return a.distance-b.distance});if(h[0]){ext=h[0].object.userData.k;pinta()}}}
  function size(){var w=el.clientWidth,h=el.clientHeight;if(!w)return;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();hil.setAttribute('viewBox','0 0 '+w+' '+h)}
  window.addEventListener('resize',function(){if(!el.clientWidth||!zA)return;size();vista(actv,true)});
@@ -3220,7 +3220,7 @@ var i,dos=[1,-1];
  r.domElement.addEventListener('pointerup',function(e){if(!dn||Math.abs(e.clientX-dn[0])+Math.abs(e.clientY-dn[1])>6)return;var c=r.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-c.left)/c.width*2-1,1-(e.clientY-c.top)/c.height*2),cam);ray.far=Infinity;var h=ray.intersectObjects(sen.children,true)[0];if(h)return sel2(h.object.userData.n);
   var L=[];solidos().forEach(function(g){L=L.concat(ray.intersectObjects(g,false))});if(!L.length)Object.keys(capas).forEach(function(k){if(capas[k].g.visible)L=L.concat(ray.intersectObjects(capas[k].g.children,false))});L.sort(function(a,b){return a.distance-b.distance});dice(L[0]?L[0].object.userData.t:'')});
  // marca el elegido; si está tapado, gira a la vista donde sí se ve
- function marca(n){var antes=nA;nA=String(n);var s=null;S.forEach(function(o){var y=o.n==nA;if(y)s=o;o.b.classList.toggle('on',y);o.m.emissiveIntensity=y?1:.3});if(!s){return}dice(s.n+' · '+D2[s.n][0]+(aprox(s.n)?' (lugar aproximado)':''));if(antes==nA)return;
+ function marca(n){var antes=nA;nA=String(n);var s=null;S.forEach(function(o){var y=o.n==nA;if(y)s=o;o.b.classList.toggle('on',y);o.m.emissiveIntensity=y?1:.3});if(!s){return}dice(aprox(s.n)?'Lugar aproximado':'');if(antes==nA)return;
   var Z=Z3[zA],R=cam.position.distanceTo(ctl.target);if(!choca(go?go.p:cam.position,s.a[0]))return;var k=Object.keys(V).filter(function(k){var d=V[k]||Z.d;return !choca(q(Z.c).addScaledVector(new T.Vector3(d[0],d[1],d[2]).normalize(),R),s.a[0])})[0];if(k)vista(k);else{ray.set(cam.position,s.a[0].clone().sub(cam.position).normalize());ray.far=Infinity;var h=[];solidos().forEach(function(g){h=h.concat(ray.intersectObjects(g,false))});h.sort(function(a,b){return a.distance-b.distance});if(h[0]){ext=h[0].object.userData.k;pinta()}}}
  function size(){var w=el.clientWidth,h=el.clientHeight;if(!w)return;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();hil.setAttribute('viewBox','0 0 '+w+' '+h)}
  window.addEventListener('resize',function(){if(!el.clientWidth||!zA)return;size();vista(actv,true)});
@@ -25858,6 +25858,36 @@ window.ver793=function(m,c,f){location.hash='cod793';setTimeout(function(){$('mi
   setInterval(revisar,2*60*1000);
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') revisar(); });
   window.addEventListener('online',revisar);
+})();
+</script>
+<!-- CUADRITO CON EL NOMBRE DEL SENSOR (27-12-2026): sale al lado del numero rojo en los tres ELECTRICOS. NO BORRAR -->
+<style>
+#s-electrico .num.on,#s-elec793 .num.on,#s-elec773 .num.on{background:#d8232a!important;color:#fff!important;opacity:1!important;border-style:solid!important;z-index:6}
+.numNom{position:absolute;left:0;top:0;z-index:7;display:none;width:max-content;max-width:190px;padding:7px 10px;border:2px solid #d8232a;border-radius:8px;background:#fff;color:#111;font:700 13px/1.25 Arial,sans-serif;text-align:left;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.45);margin:0}
+.numVa{background:#ffcd11!important;color:#111!important;border-radius:4px;box-shadow:0 0 0 4px #ffcd11}
+</style>
+<script>
+(function(){
+ var SE=['s-electrico','s-elec793','s-elec773'];
+ // lleva a la ficha, justo al numero de parte
+ function alParte(el){var p=el,f=null;while(p&&!(f=p.querySelector('.elFicha,.e7fic')))p=p.parentElement;if(!f)return;
+  var d=[].filter.call(f.querySelectorAll('dt'),function(x){return /de parte/i.test(x.textContent)})[0],v=d&&d.nextElementSibling;
+  (d||f).scrollIntoView({behavior:'smooth',block:'center'});if(v){v.classList.add('numVa');setTimeout(function(){v.classList.remove('numVa')},2500)}}
+ // tocar otra vez el numero que ya esta rojo tambien lleva al numero de parte
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.num.on');if(b&&SE.some(function(i){var s=document.getElementById(i);return s&&s.contains(b)})){var q=b.parentNode;setTimeout(function(){alParte(q)},60)}},true); // espera a que la ficha se arme de nuevo
+ function pone(b){var el=b.parentNode,c=el._nom;if(!c){c=el._nom=document.createElement('button');c.type='button';c.className='numNom';c.onclick=function(e){e.stopPropagation();alParte(el)}}
+  if(c.parentNode!==el)el.appendChild(c);
+  if(c._b!==b){c._b=b;if(c._o)c._o.disconnect();c._o=new MutationObserver(function(){if(b.classList.contains('on'))pone(b)});c._o.observe(b,{attributes:true,attributeFilter:['style']})} // se mueve junto con el numero
+  if(c._t!==b.title){c._t=b.title;c.textContent=b.title;c.setAttribute('aria-label',b.title+'. Ver número de parte')}
+  var m=/translate\((-?[\d.]+)px, ?(-?[\d.]+)px\)/.exec(b.style.transform);if(!m||b.style.display==='none'){c.style.display='none';return}
+  c.style.display='block';var x=+m[1],y=+m[2],W=el.clientWidth,H=el.clientHeight,w=c.offsetWidth,h=c.offsetHeight,R=b.offsetWidth/2+6,l,t=y-h/2;
+  if(x+R+w<=W-4)l=x+R;else if(x-R-w>=4)l=x-R-w;else{l=Math.max(4,Math.min(W-w-4,x-w/2));t=y+R+h<=H-4?y+R:y-R-h}
+  t=Math.max(4,Math.min(H-h-4,t));c.style.transform='translate('+Math.round(l)+'px,'+Math.round(t)+'px)'}
+ function ciclo(){var vivo=false;SE.forEach(function(i){var s=document.getElementById(i);if(!s||!s.offsetParent&&!s.offsetWidth)return;vivo=true;
+   [].forEach.call(s.querySelectorAll('.numNom'),function(c){if(!c.parentNode.querySelector('.num.on'))c.style.display='none'});
+   [].forEach.call(s.querySelectorAll('.num.on'),function(b){if(b.parentNode.offsetWidth)pone(b)})});
+  if(vivo)requestAnimationFrame(ciclo);else setTimeout(ciclo,300)}
+ ciclo();
 })();
 </script>
 <!-- AVISO "APP ACTUALIZADA": sale una vez al abrir la app despues de un cambio. NO BORRAR al subir una version nueva -->
