@@ -26645,10 +26645,11 @@ window.ver793=function(m,c,f){location.hash='cod793';setTimeout(function(){$('mi
     if(mostrado || !navigator.onLine) return;
     fetch(location.pathname+'?v='+Date.now(),{method:'HEAD',cache:'no-store'}).then(function(r){
       if(!r.ok) return;
-      var et=r.headers.get('ETag')||'', lm=Date.parse(r.headers.get('Last-Modified')||'')||0;
-      if(lm && cargada && lm>cargada+60000) return mostrar();
-      if(base===null){ base=et; return; }
-      if(et && base && et!==base) mostrar();
+      var lm=Date.parse(r.headers.get('Last-Modified')||'')||0;
+      // solo avisa si lo publicado es MAS NUEVO que lo que se esta viendo (la etiqueta ETag cambia sola y avisaba de mas)
+      if(!lm) return;
+      if(base===null) base=(cargada && cargada<Date.now()-10000 && cargada<=lm)?cargada:lm;
+      if(lm>base+60000) mostrar();
     }).catch(function(){});
   }
   setTimeout(revisar,4000);
@@ -26739,7 +26740,7 @@ var rec=false;navigator.serviceWorker.addEventListener('controllerchange',functi
     try{ ok=document.execCommand('copy'); }catch(e){} t.remove(); listo(ok);
   }
   /* APK: el link de WhatsApp dentro de la app deja la pantalla en negro; se usa el compartir propio del telefono */
-  function apk(){ return !!window.AppNativa || !!(window.flutter_inappwebview && window.flutter_inappwebview.callHandler) || /; wv\)/.test(navigator.userAgent); }
+  function apk(){ return !!window.AppNativa || !!(window.flutter_inappwebview && window.flutter_inappwebview.callHandler); } // la APK de soporte abre los links de WhatsApp por fuera
   function tarjeta(){
     return new Promise(function(ok){
       var im=new Image(), hecho=false;
