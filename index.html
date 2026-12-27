@@ -22353,12 +22353,15 @@ window.ver793=function(m,c,f){location.hash='cod793';setTimeout(function(){$('mi
 <!-- AVISO DE VERSION NUEVA (27-11-2026, igual que la app de mantenimiento) -->
 <!-- AVISO "ACEPTAR NUEVA ACTUALIZACION": orden de Eric, NO BORRAR. Antes de subir, tomar la version actual de GitHub (ver CLAUDE.md) -->
 <div id="avisoVersionNueva" style="display:none;position:fixed;left:0;right:0;top:0;z-index:2147483500;padding:12px 10px;text-align:center;pointer-events:none">
-  <button type="button" onclick="location.reload()" style="pointer-events:auto;display:inline-block;max-width:94%;background:#12a33a;border:3px solid #000;border-radius:14px;padding:16px 22px;box-shadow:0 4px 16px rgba(0,0,0,.55);font-family:Arial,sans-serif;font-size:22px;font-weight:900;line-height:1.25;letter-spacing:.5px;color:#e01010;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 2px 0 #000,2px 0 0 #000,0 -2px 0 #000,-2px 0 0 #000;cursor:pointer">ACEPTAR NUEVA<br>ACTUALIZACIÓN</button>
+  <button type="button" onclick="bajarNueva(this)" style="pointer-events:auto;display:inline-block;max-width:94%;background:#12a33a;border:3px solid #000;border-radius:14px;padding:16px 22px;box-shadow:0 4px 16px rgba(0,0,0,.55);font-family:Arial,sans-serif;font-size:22px;font-weight:900;line-height:1.25;letter-spacing:.5px;color:#e01010;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 2px 0 #000,2px 0 0 #000,0 -2px 0 #000,-2px 0 0 #000;cursor:pointer">ACEPTAR NUEVA<br>ACTUALIZACIÓN</button>
 </div>
 <script>
 (function(){
   if(location.protocol.indexOf('http')!==0 || location.hostname.indexOf('github.io')<0) return;
   var base=null, mostrado=false;
+  // al ACEPTAR: baja entera la version nueva (aunque la señal sea lenta) y recien ahi recarga
+  window.bajarNueva=function(b){ if(b.disabled) return; b.disabled=true; b.innerHTML='DESCARGANDO…<br>ESPERA UN POCO';
+    fetch('./?nueva='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(){ location.reload(); }).catch(function(){ b.disabled=false; b.innerHTML='SIN SEÑAL<br>APRIETA DE NUEVO'; }); };
   var cargada=Date.parse(document.lastModified)||0;
   function mostrar(){ if(mostrado) return; mostrado=true; document.getElementById('avisoVersionNueva').style.display='block'; }
   function revisar(){
