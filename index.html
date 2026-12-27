@@ -25055,6 +25055,9 @@ var CAM='789';function deCam(C){return (C.el.dataset.cam||'789')==CAM;}
 window.camRep=function(k){k=k=='773'?'773':'789';if(k!=CAM){REP.classList.remove('pantalla');CONJ.forEach(function(C){if(C.el.classList.contains('ver')){C.el.classList.remove('ver');marcar(C,null);}});q.value='';document.getElementById('rres').textContent='';var sg=REP.querySelector('.sug');if(sg)sg.style.display='none';}
   CAM=k;REP.querySelector('.placa h1').textContent='COMPONENTES CAT '+(k=='773'?'773-F':'789-C');
   REP.querySelectorAll('.chips button').forEach(function(b){b.style.display=(b.dataset.cam||'789')==k?'':'none';});};
+// ORDEN ALFABETICO: pedido de Eric (27-12-2026). Se ordena solo; lo nuevo puede agregarse en cualquier lugar de la lista
+function abc(a,b){return a.localeCompare(b,'es',{sensitivity:'base',numeric:true});}
+(function(){var ch=REP.querySelector('.chips');[].slice.call(ch.querySelectorAll('button')).sort(function(a,b){return abc(a.textContent.trim(),b.textContent.trim());}).forEach(function(b){ch.appendChild(b);});})();
 window.camRep('789');
 var bAtras=document.createElement('button');bAtras.type='button';bAtras.className='atras';bAtras.innerHTML='&#10094; VOLVER';REP.appendChild(bAtras);
 bAtras.onclick=function(){REP.classList.remove('pantalla');CONJ.forEach(function(C){C.el.classList.remove('ver');marcar(C,null);});
@@ -25105,6 +25108,7 @@ document.getElementById('rf').onsubmit=function(e){e.preventDefault();var q=docu
     var comp=L.filter(function(x){return !x.n;}),piez=L.filter(function(x){return x.n;});
     CONJ.forEach(function(C){if(!comp.some(function(x){return x.C===C;})&&piez.some(function(x){return x.C===C;}))comp.push(IDX.filter(function(x){return x.C===C&&!x.n;})[0]);});
     if(!L.length){box.innerHTML='<div class="sv">Sin resultados para "'+inp.value+'"</div>';box.style.display='block';return;}
+    comp.sort(function(a,b){return abc(a.t,b.t);});
     var html='';if(comp.length)html+='<div class="sh">COMPONENTES ('+comp.length+')</div>'+comp.map(function(x){return '<button type="button" class="si co" data-i="'+IDX.indexOf(x)+'"><b>'+x.t+'</b><span>'+x.s+'</span></button>';}).join('');
     if(piez.length)html+='<div class="sh">PIEZAS RELACIONADAS ('+piez.length+')</div>'+piez.slice(0,40).map(function(x){return '<button type="button" class="si" data-i="'+IDX.indexOf(x)+'"><b>'+x.t+'</b><span>'+x.s+'</span></button>';}).join('')+(piez.length>40?'<div class="sv">… y '+(piez.length-40)+' más. Escribe otra palabra para afinar.</div>':'');
     box.innerHTML=html;box.style.display='block';
