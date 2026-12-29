@@ -25732,8 +25732,15 @@ $('fxm').textContent='Escribe el número de parte y sale el dibujo con sus medid
 #elP4 .acPin u{height:14px;border:1px solid #fff;border-radius:4px}
 #elP4 .elFicha h4{color:#ffcd11;margin:12px 0 4px;font-size:15px}#elP4 .elFicha ol,#elP4 .elGu ol{padding-left:22px}#elP4 .elFicha li,#elP4 .elGu li{margin:5px 0}
 #elP4 .nc{color:#ffb0a8}
+#elP4 .acG{margin:0 14px 12px;background:#17395f;border-radius:10px;padding:8px}#elP4 .acG h3{color:#fff;font:700 17px Arial;margin:4px 6px 8px}
+#elP4 .acG svg{display:block;width:100%;max-width:640px;margin:0 auto;height:auto}#elP4 .acD{cursor:pointer}#elP4 .acD.on{filter:drop-shadow(0 0 5px #ffcd11) drop-shadow(0 0 5px #ffcd11)}
+#elP4 .gb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}#elP4 .gb button{flex:1 0 44%;min-height:46px;background:#2a323b;color:#fff;border:1px solid #6b7783;border-radius:8px;font:700 14px Arial;cursor:pointer}
+#elP4 .gb button.on{background:#ffcd11;color:#111}#elP4 .gb .si{background:#14803a}#elP4 .gb .no{background:#b3261e}
+#elP4 #acGx{background:#0f151b;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:15px;line-height:1.4}#elP4 #acGx p{margin:7px 0}#elP4 .gt{color:#ffcd11;font-weight:700}#elP4 .gk{color:#7fe3ff;font-size:14px}#elP4 .gv{color:#7dff9b;font-size:18px}#elP4 .gr{font-size:17px;font-weight:700}
+#elP4 .acHal{animation:acH 1s ease-in-out infinite alternate}@keyframes acH{to{opacity:.25}}
 </style>
 <div class="acIn"><b>Cómo funciona en tu 789-C:</b> es un sistema sin ECM. La corriente pasa por el interruptor del ventilador, después por la tecla de A/C y llega al módulo de protección. El módulo solo conecta el embrague si los dos interruptores de presión y el termostato están cerrados a tierra. Si uno se abre, corta el compresor.</div>
+<div class="acG" id="acG"><h3>DIBUJO CON TESTER: elige la falla o toca una pieza</h3><div class="gb"><button type="button" data-g="m4">Compresor no engancha</button><button type="button" data-g="bo">No llega corriente al módulo</button><button type="button" data-g="fo">Ventilador no anda</button><button type="button" data-g="r6">Falla alguna velocidad</button></div><div id="acGd"></div><div id="acGx" aria-live="polite"></div></div>
 <div class="acSim"><b>Prueba cómo circula la corriente (llave en contacto)</b>
 <div>Ventilador</div><div class="acBt" id="acV"><button type="button" data-v="0">OFF</button><button type="button" data-v="1">1 baja</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4 alta</button></div>
 <div>Tecla de A/C</div><div class="acBt" id="acT"><button type="button" data-t="0">APAGADA</button><button type="button" data-t="1">PUESTA</button></div>
@@ -25869,6 +25876,97 @@ P.addEventListener('click',function(e){var g=e.target.closest('.acC,[data-l]'),b
 P.addEventListener('keydown',function(e){var g=e.target.closest('.acC');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();ver(+g.dataset.c,true);}});
 document.getElementById('acL').innerHTML=Object.keys(C).sort(function(a,b){return C[a][0].localeCompare(C[b][0],'es');}).map(function(n){return '<tr data-l="'+n+'"><td>'+n+'</td><td>'+C[n][0]+'</td><td>'+C[n][1]+'</td><td>'+C[n][2]+'</td></tr>';}).join('');
 pinta();ver(4);
+/* EACGUIA INI: dibujo con tester paso a paso */
+(function(){
+var Z={bo:[105,85],B:[175,85],s1:[265,85],t2:[330,85],t3:[390,85],m4:[520,430],m1:[350,510],m2:[420,510],m3:[500,510],k1:[500,632],k2:[540,632],l1:[290,620],l2:[200,620],h1:[200,700],h2:[290,700],c6:[60,205],c4:[110,205],c3:[160,205],c1:[220,205],c2:[290,205],c5:[372,205],o1:[220,294],o2:[269,325],G:[232,540]};
+var ON='Llave en contacto · ventilador puesto · A/C puesto',OFF='Llave cortada',V4='Llave en contacto · ventilador en 4';
+// pieza, preparación, qué hacer, punta roja, punta negra, modo, debe dar, sí, no
+var S={
+m4:[4,ON,'Desconecta el módulo (F-C5). En el arnés mide el <b>pin 4, cable 521 amarillo</b>, contra tierra.','m4','G','V','24 V','m2','bo','Acepta de 18 a 32 V'],
+m2:[4,OFF,'Módulo desconectado. En el arnés mide el <b>pin 2, cable 200 negro</b>, contra tierra.','m2','G','Ω','menos de 1 Ω','m1','*Está cortada la tierra del módulo: cable 200 negro.'],
+m1:[4,OFF,'Módulo desconectado. En el arnés mide el <b>pin 1, cable A572 rosado</b>, contra tierra. Así revisas los tres interruptores de una vez.','m1','G','Ω','continuidad','k1','lo','OL = hay un interruptor abierto'],
+k1:[5,ON,'Conecta el módulo y espera <b>30 segundos</b>. Mide en CK-C2 el <b>pin 1, cable E554 rosado</b>, contra tierra.','k1','G','V','24 V','k2','*No sale corriente al embrague. Revisa el cable E554 y CONN 38 pin 3. Si el cable está bueno, el módulo 169-7443 está malo.','Engancha desde 16 V'],
+k2:[5,OFF,'Desconecta el embrague. En el arnés CK-C2 mide el <b>pin 2, cable 200 negro</b>, contra tierra.','k2','G','Ω','menos de 1 Ω','bob','*Está cortada la tierra del embrague: cable 200 negro, CONN 38 pin 4.'],
+bob:[5,OFF,'Embrague desconectado. Mide la bobina en CU-C3, lado del compresor, entre <b>pin 1 y pin 2</b>.','k1','k2','Ω','12,5 Ω','*La parte eléctrica está buena. La falla es del embrague o del compresor.','*Bobina mala. OL = cortada. Cerca de 0 = en corto.','A 20 °C. En caliente sube un poco'],
+lo:[6,OFF,'Desconecta el interruptor de baja (CK-C3). Mide en el interruptor, entre <b>pin 1 y pin 2</b>.','l1','l2','Ω','menos de 1 Ω','hi','*Interruptor de baja abierto. Conecta los manómetros: cierra a 103 ± 14 kPa (15 psi) y abre a 35 ± 7 kPa (5 psi). Si hay presión suficiente, el 149-6371 está malo. Si no hay, falta gas.'],
+hi:[7,OFF,'Desconecta el interruptor de alta y baja (CK-C4). Mide en el interruptor, entre <b>pin 1 y pin 2</b>.','h1','h2','Ω','menos de 1 Ω','te','*Interruptor de alta y baja abierto. Conecta los manómetros: debe estar cerrado entre 275 y 1.750 kPa (40 a 254 psi). Si la presión está ahí, el 114-5333 está malo. Si no, corrige la presión.'],
+te:[8,OFF,'Desconecta CONN 20. En el lado de la unidad (VV-C1) mide entre <b>pin 5 (522) y pin 2 (200)</b>, con la unidad a temperatura ambiente.','c5','c2','Ω','menos de 1 Ω','*Los tres interruptores están buenos. Hay un cable cortado: A572, 597 o 522. Revisa CONN 38 pines 1 y 2, CONN 3 pin 25 y CONN 20 pines 5 y 2.','*Termostato 3E-5464 malo, o cortado su cable dentro de la unidad.','Abre cerca de −1,1 °C y cierra cerca de 2,2 °C'],
+bo:[1,'Llave en contacto','Mide la salida del cortacircuito, <b>cable 124 verde</b>, contra tierra.','bo','G','V','24 V','sB','*Repón el cortacircuito. Si salta de nuevo, hay un corto. Si no sale corriente, mide si entra por el 112 morado.'],
+sB:[2,'Llave en contacto','Mide en el interruptor del ventilador el <b>terminal B, cable 124 verde</b>, contra tierra.','B','G','V','24 V','s1','*Cable 124 cortado. Revisa CONN 17 pin 23 y CONN 25 pin 6.'],
+s1:[2,ON,'Mide en el interruptor del ventilador el <b>terminal 1, cable 520 blanco</b>, contra tierra.','s1','G','V','24 V','t2','*Interruptor del ventilador 157-0217 malo.'],
+t2:[3,ON,'Mide en la tecla de A/C el <b>pin 2, cable 520 blanco</b>, contra tierra.','t2','G','V','24 V','t3','*Cable 520 blanco cortado entre el interruptor y la tecla.'],
+t3:[3,ON,'Mide en la tecla de A/C el <b>pin 3, cable 521 amarillo</b>, contra tierra.','t3','G','V','24 V','*La tecla está buena. Si al módulo no le llega corriente, el 521 está cortado: revisa CONN 25 pin 5 y CONN 3 pin 35.','*Tecla de A/C 230-5789 mala.'],
+fo:[1,'Llave en contacto','Mide la salida del cortacircuito, <b>cable 124 verde</b>, contra tierra.','bo','G','V','24 V','fB','*Repón el cortacircuito. Si salta de nuevo, hay un corto. Si no sale corriente, mide si entra por el 112 morado.'],
+fB:[2,'Llave en contacto','Mide en el interruptor del ventilador el <b>terminal B, cable 124 verde</b>, contra tierra.','B','G','V','24 V','fm','*Cable 124 cortado. Revisa CONN 17 pin 23 y CONN 25 pin 6.'],
+fm:[10,V4,'Mide en el enchufe del motor (VV-C2) entre <b>pin 1, 515 gris, y pin 2, 200 negro</b>.','o1','o2','V','24 V','*Le llega corriente y tierra: si no gira, el motor 174-1494 está malo o trabado.','fg'],
+fg:[10,OFF,'Desconecta el motor. En el arnés mide el <b>pin 2, cable 200 negro</b>, contra tierra.','o2','G','Ω','menos de 1 Ω','fc','*Está cortada la tierra del motor: cable 200 negro, CONN 20 pin 2.'],
+fc:[2,V4,'Desconecta CONN 20. En el lado del interruptor (AG-C25) mide el <b>pin 1, cable 515 gris</b>, contra tierra.','c1','G','V','24 V','*La corriente llega hasta CONN 20. El 515 está cortado entre CONN 20 y el motor.','*Interruptor 157-0217 malo o cable 515 cortado: revisa CONN 25 pin 1.'],
+r6:[9,OFF,'Desconecta CONN 20. En el lado de la unidad (VV-C1) mide entre <b>pin 6 y pin 1</b>. Es la velocidad 1.','c6','c1','Ω','continuidad','r4','*Resistencia 125-9740 cortada.','Es el valor más alto de los tres. Ohmios exactos no confirmados'],
+r4:[9,OFF,'Igual que antes, ahora entre <b>pin 4 y pin 1</b>. Es la velocidad 2.','c4','c1','Ω','continuidad','r3','*Resistencia 125-9740 cortada.','Debe dar menos que el pin 6'],
+r3:[9,OFF,'Ahora entre <b>pin 3 y pin 1</b>. Es la velocidad 3.','c3','c1','Ω','continuidad','v6','*Resistencia 125-9740 cortada.','Debe dar menos que el pin 4'],
+v6:[2,'Llave en contacto · ventilador en 1','La resistencia está buena. Con CONN 20 desconectado, mide en el lado del interruptor (AG-C25) el <b>pin 6, 518 naranjo</b>, contra tierra.','c6','G','V','24 V','v4','*Interruptor 157-0217 malo o cable 518 cortado: revisa CONN 25 pin 4.'],
+v4:[2,'Llave en contacto · ventilador en 2','Mide el <b>pin 4, 517 azul</b>, contra tierra.','c4','G','V','24 V','v3','*Interruptor 157-0217 malo o cable 517 cortado: revisa CONN 25 pin 3.'],
+v3:[2,'Llave en contacto · ventilador en 3','Mide el <b>pin 3, 516 verde</b>, contra tierra.','c3','G','V','24 V','v1','*Interruptor 157-0217 malo o cable 516 cortado: revisa CONN 25 pin 2.'],
+v1:[2,V4,'Mide el <b>pin 1, 515 gris</b>, contra tierra.','c1','G','V','24 V','*Todo mide bien. Revisa falso contacto en los pines de CONN 20.','*Interruptor 157-0217 malo o cable 515 cortado: revisa CONN 25 pin 1.']};
+var DE={1:'bo',2:'sB',3:'t2',4:'m4',5:'k1',6:'lo',7:'hi',8:'te',9:'r6',10:'fm'};
+function h(c,d){var k=K[c][1];return '<path d="'+d+'" fill="none" stroke="'+(c=='BK'?'#dfe6ec':'#0a1420')+'" stroke-width="9" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="'+k+'" stroke-width="6" stroke-linejoin="round"/>';}
+function l(x,y,s,a){return tx(x,y,s,{s:15,a:a});}
+function g(n,s){return '<g class="acD" data-d="'+n+'" role="button" tabindex="0" aria-label="Medir '+C[n][0]+'">'+s+'</g>';}
+function nu(x,y,n){return '<circle cx="'+x+'" cy="'+y+'" r="13" fill="#ff8c1a" stroke="#111" stroke-width="2"/>'+tx(x,y+5,n,{a:'middle',c:'#111',s:14});}
+function p(z,t){return '<circle cx="'+Z[z][0]+'" cy="'+Z[z][1]+'" r="9" fill="#e6ebf0" stroke="#111" stroke-width="2"/>'+tx(Z[z][0],Z[z][1]+5,t,{a:'middle',c:'#111',s:13});}
+function q(x,y,t){return '<rect x="'+(x-10)+'" y="'+(y-9)+'" width="20" height="18" rx="4" fill="#0f151b" stroke="#c8d4df" stroke-width="2"/>'+tx(x,y+5,t,{a:'middle',s:12});}
+function R(x,y,w,hh,f,r,s){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="'+(r||6)+'" fill="'+f+'" stroke="'+(s||'#0b1016')+'" stroke-width="2.5"/>';}
+var D=E+'viewBox="0 0 600 790" aria-label="Dibujo del sistema eléctrico de A/C con tester"><defs><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eef2"/><stop offset=".5" stop-color="#9aa6b1"/><stop offset="1" stop-color="#5d6873"/></linearGradient><linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a545e"/><stop offset="1" stop-color="#1b2127"/></linearGradient><radialGradient id="gC"><stop offset="0" stop-color="#eef2f5"/><stop offset=".6" stop-color="#8d99a4"/><stop offset="1" stop-color="#3f4952"/></radialGradient></defs>'
++R(4,4,592,404,'#24507d',12,'#5f8dbb')+R(4,412,592,150,'#2b4560',12,'#5f8dbb')+R(4,566,592,220,'#1d3a58',12,'#5f8dbb')+l(588,398,'CABINA','end')+l(168,431,'CHASIS')+l(16,778,'MOTOR')
+// cables
++h('PU','M65 14V52')+l(76,32,'112')+h('GN','M105 85H175')+l(126,74,'124')+h('WH','M265 85H330')+l(283,74,'520')+h('YL','M390 85H520V430')+l(440,74,'521')
++h('OR','M190 122V140H60V205')+h('BU','M210 126V152H110V205')+h('GN','M230 126V164H160V205')+h('GY','M250 122V176H220V205')+l(26,170,'518')+l(76,186,'517')+l(126,186,'516')+l(230,192,'515')
++R(16,198,392,184,'#c9d2da',10)+R(24,216,376,158,'#8fa0af',8,'#66757f')
++h('OR','M60 205V256')+h('BU','M110 205V256')+h('GN','M160 205V256')+h('GY','M220 205V294')+h('GY','M175 272H220')+h('BK','M290 180V325H269')+h('BK','M290 284H346')+h('BK','M290 205V186H326')+'<path d="M327 176V196M333 180V192M339 183V189" stroke="#fff" stroke-width="3"/>'
++h('WH','M290 700H318V387H434V178H372V262')+l(440,270,'522')+h('PK','M350 510V620H290')+l(357,600,'A572')+h('PK','M500 510V632')+l(492,600,'E554','end')+h('BK','M420 510V532')+h('BK','M540 632V545H566')+h('PU','M200 620H180V700H200')+l(172,664,'597','end')
++'<path d="M404 532H436M409 538H431M414 544H426M566 533V557M572 538V552M578 542V548" stroke="#fff" stroke-width="3"/>'
+// 1 cortacircuito
++g(1,R(25,50,80,70,'url(#gN)',8)+'<circle cx="65" cy="76" r="14" fill="#d9dfe5" stroke="#111" stroke-width="2"/>'+tx(65,81,'15',{a:'middle',c:'#111',s:14})+nu(40,107,1)+l(58,112,'15 A'))
+// 2 perilla
++g(2,'<circle cx="220" cy="85" r="46" fill="url(#gN)" stroke="#0b1016" stroke-width="3"/><circle cx="220" cy="85" r="26" fill="url(#gC)" stroke="#111" stroke-width="2"/><rect x="215" y="58" width="10" height="34" rx="4" fill="#222a31"/>'+nu(220,40,2)+l(240,34,'Ventilador'))
+// 3 tecla
++g(3,R(330,48,60,76,'#11161b',8)+R(338,56,44,30,'#2f3a44',4)+R(338,88,44,28,'#222b33',4)+tx(360,77,'❄',{a:'middle',s:20,c:'#7fe3ff'})+tx(360,108,'A/C',{a:'middle',s:14})+nu(360,36,3)+l(378,34,'Tecla A/C'))
+// 9 resistencia
++g(9,R(44,250,132,46,'#d8c9a8',4)+'<path d="M54 272q4-14 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0" fill="none" stroke="#7a3b12" stroke-width="4"/>'+nu(58,312,9)+l(76,317,'Resistencia'))
+// 10 motor
++g(10,'<circle cx="235" cy="327" r="36" fill="url(#gC)" stroke="#111" stroke-width="3"/>'+[0,60,120,180,240,300].map(function(a){return '<path d="M235 327q14-8 10-26q-16 4-10 26" fill="#39454f" transform="rotate('+a+' 235 327)"/>';}).join('')+'<circle cx="235" cy="327" r="8" fill="#e6ebf0" stroke="#111" stroke-width="2"/>'+nu(188,350,10)+l(172,355,'Motor','end'))
+// 8 termostato
++g(8,R(346,262,50,42,'#efe9dc',5)+'<circle cx="371" cy="283" r="12" fill="url(#gC)" stroke="#111" stroke-width="2"/>'+nu(318,342,8)+l(335,347,'Termostato').replace('font-size="15"','font-size="13"'))
+// 4 modulo
++g(4,R(335,430,220,80,'url(#gN)',8)+R(345,440,150,46,'#e8edf1',4)+tx(382,458,'MÓDULO A/C',{c:'#111',s:15})+tx(382,477,'169-7443',{c:'#111',s:14,w:400})+nu(364,463,4))
+// 6 y 7 interruptores
++g(6,R(214,604,62,32,'url(#gM)',4)+R(200,610,16,20,'#222b33',3)+R(274,610,16,20,'#222b33',3)+nu(245,620,6)+l(246,596,'Baja presión','middle'))
++g(7,R(214,684,62,32,'url(#gM)',4)+R(200,690,16,20,'#222b33',3)+R(274,690,16,20,'#222b33',3)+nu(245,700,7)+l(246,738,'Alta y baja','middle'))
+// 5 compresor
++g(5,R(484,622,72,22,'#222b33',4)+R(440,656,146,96,'url(#gM)',12)+[0,1,2,3].map(function(i){return '<path d="M'+(520+i*16)+' 662V746" stroke="#4d5862" stroke-width="4"/>';}).join('')+'<circle cx="452" cy="704" r="50" fill="url(#gN)" stroke="#0b1016" stroke-width="3"/><circle cx="452" cy="704" r="40" fill="none" stroke="#8b97a2" stroke-width="3"/><circle cx="452" cy="704" r="24" fill="url(#gC)" stroke="#111" stroke-width="2"/><path d="M500 644V668M540 644V668" stroke="#0a1420" stroke-width="5"/>'+nu(452,704,5)+l(590,774,'Embrague y compresor','end'))
++q(60,205,6)+q(110,205,4)+q(160,205,3)+q(220,205,1)+q(290,205,2)+q(372,205,5)+l(300,238,'CONN 20')
++q(318,410,25)+q(520,410,35)+l(332,406,'CONN 3')+q(318,565,1)+q(350,565,2)+q(500,565,3)+q(540,565,4)+l(394,584,'CONN 38')
++p('B','B')+p('s1','1')+p('t2','2')+p('t3','3')+p('m1','1')+p('m2','2')+p('m3','3')+p('m4','4')+p('k1','1')+p('k2','2')+p('l1','1')+p('l2','2')+p('h1','1')+p('h2','2')+p('o1','1')+p('o2','2')
++'<path d="M232 540V548M216 548H248M221 554H243M226 560H238" stroke="#fff" stroke-width="3"/>'+l(252,545,'Tierra')
+// tester
++R(18,424,140,134,'#ffcd11',14)+R(28,434,120,46,'#cfe0c8',5)+'<text id="gV" x="88" y="464" font-family="Arial" font-weight="700" font-size="19" fill="#111" text-anchor="middle"></text><circle cx="88" cy="510" r="22" fill="#222a31"/><path id="gP" d="M88 510V492" stroke="#fff" stroke-width="5"/>'+tx(48,512,'V',{a:'middle',c:'#111',s:18})+tx(130,512,'Ω',{a:'middle',c:'#111',s:18})+'<circle cx="60" cy="546" r="6" fill="#111"/><circle cx="116" cy="546" r="6" fill="#d40000"/><g id="gL" pointer-events="none"></g></svg>';
+var W=document.getElementById('acG'),X=document.getElementById('acGx'),I=null,ini=null,H=[];
+document.getElementById('acGd').innerHTML=D;
+function cab(a,b,c,o){var q=a==60?176:190,d='M'+a+' 546C'+a+' 590 '+q+' 590 '+q+' 540C'+q+' 480 '+b[0]+' '+(b[1]+90)+' '+b[0]+' '+(b[1]+20),e='M'+b[0]+' '+(b[1]+30)+'V'+(b[1]+8);return [[d,o,8],[d,c,5],[e,o,13],[e,c,9]].map(function(x){return '<path d="'+x[0]+'" fill="none" stroke="'+x[1]+'" stroke-width="'+x[2]+'" stroke-linecap="round"/>';}).join('')+'<circle class="acHal" cx="'+b[0]+'" cy="'+b[1]+'" r="15" fill="none" stroke="'+(c=='#111'?'#fff':'#ff3b30')+'" stroke-width="4"/>';}
+function marca(n){W.querySelectorAll('.acD').forEach(function(d){d.classList.toggle('on',d.dataset.d==n);});}
+function paso(i){I=i;var s=S[i];marca(s[0]);
+ document.getElementById('gL').innerHTML=cab(60,Z[s[4]],'#111','#fff')+cab(116,Z[s[3]],'#e02020','#fff');
+ var v=document.getElementById('gV');v.textContent=s[6];v.setAttribute('font-size',s[6].length>9?16:22);document.getElementById('gP').setAttribute('d',s[5]=='V'?'M88 510L70 510':'M88 510L106 510');
+ X.innerHTML='<div class="gt">Medición '+(H.length+1)+' · '+C[s[0]][0]+'</div><div class="gk">'+s[1]+'</div><p>'+s[2]+'</p><p><b>Tester en '+(s[5]=='V'?'voltaje DC':'ohmios')+'. Debe dar: <span class="gv">'+s[6]+'</span></b>'+(s[9]?'<br><small>'+s[9]+'</small>':'')+'</p><div class="gb"><button type="button" class="si" data-r="7">✔ Sí da</button><button type="button" class="no" data-r="8">✖ No da</button></div><div class="gb">'+(H.length?'<button type="button" data-r="a">← Anterior</button>':'')+'<button type="button" data-r="f">Ver ficha de la pieza</button></div>';}
+function fin(t,n){marca(n);document.getElementById('gL').innerHTML='';document.getElementById('gV').textContent='';X.innerHTML='<div class="gt">Resultado</div><p class="gr">'+t+'</p><div class="gb"><button type="button" data-r="a">← Anterior</button><button type="button" data-r="i">Empezar de nuevo</button></div>';}
+function va(i){ini=i;H=[];paso(i);W.querySelectorAll('[data-g]').forEach(function(b){b.classList.toggle('on',b.dataset.g==i);});}
+W.addEventListener('click',function(e){var b=e.target.closest('[data-g]'),d=e.target.closest('.acD'),r=e.target.closest('[data-r]');
+ if(b)va(b.dataset.g);else if(d){va(DE[d.dataset.d]);X.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ else if(r){var k=r.dataset.r;if(k=='a')paso(H.pop());else if(k=='i')va(ini);else if(k=='f')ver(S[I][0],true);else{var s=S[I],n=s[k];H.push(I);if(n.charAt(0)=='*')fin(n.slice(1),s[0]);else paso(n);}}});
+W.addEventListener('keydown',function(e){var d=e.target.closest('.acD');if(d&&(e.key=='Enter'||e.key==' ')){e.preventDefault();va(DE[d.dataset.d]);}});
+window.acGuia={S:S,Z:Z,va:va};va('m4');
+})();
+/* EACGUIA FIN */
 })();
 </script>
 <!-- EAC789 FIN --></div>
