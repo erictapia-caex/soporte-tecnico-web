@@ -25592,7 +25592,7 @@ $('fxm').textContent='Escribe el número de parte y sale el dibujo con sus medid
 <section class="vista" id="s-electrico"><style>#s-electrico .elSis{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px}#s-electrico .elSis button{flex:1 0 30%;min-height:46px;padding:7px 5px;background:#2a323b;color:#fff;border:1px solid #46525f;border-radius:8px;font:700 13px/1.2 Arial;cursor:pointer}#s-electrico .elSis button small{color:#ffcd11;font-size:12px}#s-electrico .elSis button.on{background:#ffcd11;color:#111;border-color:#ffcd11}#s-electrico .elSis button.on small{color:#111}#s-electrico .elRes button small{display:block}</style><button class="volver" type="button">◀ MENÚ</button>
 <div class="cab"><h2>ELÉCTRICO CAT 789-C</h2><p>Motor 3516B, transmisión, chasis, frenos, VIMS, ECM y guías · camión 2BW00723, motor 7TR01544, transmisión 6LE01513</p><img class="logo" alt="Logo Eric Tapia Valenzuela"></div>
 <div class="elBus"><label for="elQ">🔎 Buscar en todos los sistemas: nombre, N° de parte o código</label><input id="elQ" type="search" autocomplete="off" placeholder="Ej: temperatura, 144-0178, 0707"><div class="elRes" id="elRes" aria-live="polite"></div></div>
-<div class="elPes"><button type="button" class="on" data-p="0">MOTOR 3516B</button><button type="button" data-p="1">TRANSMISIÓN Y CHASIS</button><button type="button" data-p="2">FRENOS Y VIMS</button><button type="button" data-p="3">ECM Y GUÍAS</button></div>
+<div class="elPes"><button type="button" class="on" data-p="0">MOTOR 3516B</button><button type="button" data-p="1">TRANSMISIÓN Y CHASIS</button><button type="button" data-p="2">FRENOS Y VIMS</button><button type="button" data-p="3">ECM Y GUÍAS</button><button type="button" data-p="4">AIRE ACONDICIONADO</button></div>
 <div class="elPan on" id="elP0">
 <div class="elVis"></div><div class="elBar"></div>
 <div class="elLey"><span><i style="background:#39c6f0"></i>5 V</span><span><i style="background:#ff9a2e"></i>8 V</span><span><i style="background:#ffe14a"></i>12 V</span><span><i style="background:#5fd66b"></i>Interruptor</span><span><i style="background:#e3a6ff"></i>Otro</span><span>Número transparente = está al otro lado del motor</span></div>
@@ -25711,6 +25711,167 @@ $('fxm').textContent='Escribe el número de parte y sale el dibujo con sus medid
 <div class="elNota"><b>De dónde sale:</b> plano eléctrico RENR8122 (2BW659 a 1846) y manuales SENR1123, SENR1128, SENR1502, SENR1503, RSNR2212 y RENR2630.<br>
 <b>Otro camión:</b> pines, cables y números pueden cambiar según la serie. Compruébalos en el SIS.</div>
 </div>
+<div class="elPan" id="elP4"><!-- EAC789 INI -->
+<style>
+#elP4 .acIn,#elP4 .acSim,#elP4 .acAv{margin:0 14px 12px;padding:12px;background:#1e252c;border-radius:8px;font-size:15px;line-height:1.45}
+#elP4 .acAv{border-left:5px solid #ff6b5e}#elP4 .acAv b,#elP4 .acIn b{color:#ffcd11}
+#elP4 .acBt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+#elP4 .acBt button{flex:1 0 56px;min-height:46px;background:#2a323b;color:#fff;border:1px solid #46525f;border-radius:8px;font:700 14px Arial;cursor:pointer}
+#elP4 .acBt button.on{background:#ffcd11;color:#111}
+#elP4 .acEst{font-weight:700;color:#7fe3ff}
+#elP4 .acDib{margin:0 14px 12px;background:#17395f;border-radius:10px;padding:6px}
+#elP4 .acDib h3{color:#fff;font:700 17px Arial;margin:6px 6px 2px}
+#elP4 .acDib svg{display:block;width:100%;max-width:620px;margin:0 auto;height:auto}
+#elP4 .acC{cursor:pointer}#elP4 .acC rect.k,#elP4 .acC circle.k{fill:#f3f5f7;stroke:#0b1220;stroke-width:2.5}
+#elP4 .acC.on rect.k,#elP4 .acC.on circle.k{fill:#ffcd11;stroke:#fff;stroke-width:4}
+#elP4 .viva{opacity:0}#elP4 .viva.si{opacity:1;animation:acF 1s linear infinite}
+@keyframes acF{to{stroke-dashoffset:-26}}
+@media(prefers-reduced-motion:reduce){#elP4 .viva.si{animation:none}}
+#elP4 .acPin{display:grid;grid-template-columns:34px 26px 1fr;gap:6px 8px;align-items:center;margin:6px 0 10px;padding:10px;background:#0f151b;border:2px solid #6b7783;border-radius:10px}
+#elP4 .acPin i{width:32px;height:32px;border-radius:50%;background:#d9dfe5;color:#111;font:700 15px/32px Arial;text-align:center}
+#elP4 .acPin u{height:14px;border:1px solid #fff;border-radius:4px}
+#elP4 .elFicha h4{color:#ffcd11;margin:12px 0 4px;font-size:15px}#elP4 .elFicha ol,#elP4 .elGu ol{padding-left:22px}#elP4 .elFicha li,#elP4 .elGu li{margin:5px 0}
+#elP4 .nc{color:#ffb0a8}
+</style>
+<div class="acIn"><b>Cómo funciona en tu 789-C:</b> es un sistema sin ECM. La corriente pasa por el interruptor del ventilador, después por la tecla de A/C y llega al módulo de protección. El módulo solo conecta el embrague si los dos interruptores de presión y el termostato están cerrados a tierra. Si uno se abre, corta el compresor.</div>
+<div class="acSim"><b>Prueba cómo circula la corriente (llave en contacto)</b>
+<div>Ventilador</div><div class="acBt" id="acV"><button type="button" data-v="0">OFF</button><button type="button" data-v="1">1 baja</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4 alta</button></div>
+<div>Tecla de A/C</div><div class="acBt" id="acT"><button type="button" data-t="0">APAGADA</button><button type="button" data-t="1">PUESTA</button></div>
+<div class="acEst" id="acE" aria-live="polite"></div></div>
+<div class="acDib"><h3>COMPRESOR</h3><div id="acS1"></div></div>
+<div class="acDib"><h3>VENTILADOR</h3><div id="acS2"></div></div>
+<div class="elFicha" id="acF"></div>
+<div class="elLis"><table><thead><tr><th>N°</th><th>Componente</th><th>N° de parte</th><th>Enchufe</th></tr></thead><tbody id="acL"></tbody></table></div>
+<div class="acAv"><b>Cuidado con esto</b><br>
+• El cable <b>522 blanco</b> tiene dos usos. En el arnés corto del compresor (133-5942) es la <b>tierra</b> del embrague. En el resto del camión es la señal de los interruptores hacia el termostato.<br>
+• En el arnés del motor hay enchufes viejos de A/C <b>sin uso</b>: A-C23, A-C25 y A-C26. El plano dice que no se ocupan en esta máquina. No midas ahí.<br>
+• No sueltes interruptores, mangueras ni acoples con gas en el sistema: quema por congelación. Aquí solo se desconectan enchufes eléctricos.<br>
+• Llave cortada antes de desconectar un enchufe. Ohmios, siempre sin corriente.</div>
+<div class="elGu">
+<h3>PRUEBAS PARA ENCONTRAR LA FALLA</h3>
+<details open><summary>El compresor no engancha</summary>
+<ol><li>Motor detenido, freno de parqueo puesto y llave en contacto. Ventilador en cualquier velocidad y tecla de A/C puesta.</li>
+<li>Espera <b>30 segundos</b>: el módulo demora la conexión.</li>
+<li>Corta la llave y desconecta el módulo (enchufe <b>F-C5</b>). Vuelve a dar contacto y mide en el lado del arnés, <b>pin 4 (521 amarillo)</b> contra tierra: <b>24 V</b>. Tiene que estar entre 18 y 32 V. Si no hay, ve a "No llega corriente al módulo".</li>
+<li>Corta la llave. Ohmios entre <b>pin 2 (200 negro)</b> y tierra: continuidad. Si marca OL, está cortada la tierra del módulo.</li>
+<li>Ohmios entre <b>pin 1 (A572 rosado)</b> y tierra: continuidad. Si marca <b>OL</b>, hay un interruptor abierto: ve a "Un interruptor está abierto".</li>
+<li>Si las tres medidas están buenas, conecta el módulo. Da contacto, espera 30 segundos y mide en <b>CK-C2, pin 1 (E554 rosado)</b> contra tierra: <b>24 V</b>. Si no hay, revisa el cable E554 y CONN 38 pin 3. Si el cable está bueno, el módulo está malo.</li>
+<li>Con la llave cortada, revisa la tierra en <b>CK-C2, pin 2 (200 negro)</b>: continuidad.</li>
+<li>Mide la bobina en <b>CU-C3</b>, entre los pines 1 y 2: <b>12,5 ohmios</b> a 20 °C. OL = bobina cortada. Cerca de 0 = en corto.</li>
+<li>Si llegan 24 V, hay tierra y la bobina está buena, la falla es del embrague o del compresor, no eléctrica.</li></ol></details>
+<details><summary>No llega corriente al módulo (pin 4 sin 24 V)</summary>
+<ol><li>Cortacircuito de A/C, 15 A: salida, cable <b>124 verde</b>, 24 V.</li>
+<li>Interruptor del ventilador, <b>terminal B (124 verde)</b>: 24 V. Si no hay, revisa CONN 17 pin 23 y CONN 25 pin 6.</li>
+<li>Interruptor del ventilador, <b>terminal 1 (520 blanco)</b>, en cualquier velocidad: 24 V. Si no hay, el interruptor está malo.</li>
+<li>Tecla de A/C, enchufe AN-C1: <b>pin 2 (520)</b> 24 V siempre; <b>pin 3 (521)</b> 24 V con la tecla puesta. Si entra y no sale, la tecla está mala.</li>
+<li>Si sale por la tecla y no llega al módulo, el cable 521 está cortado: revisa CONN 25 pin 5 y CONN 3 pin 35.</li></ol></details>
+<details><summary>Un interruptor está abierto (pin 1 del módulo marca OL)</summary>
+<ol><li>Llave cortada. Desconecta <b>CONN 38</b> (F-C6 / CK-C1) y mide en el lado del motor (CK-C1).</li>
+<li>Entre <b>pin 2 (A572)</b> y <b>pin 1 (522)</b>: continuidad = los dos interruptores de presión están cerrados.</li>
+<li>Si marca OL, mide cada uno en su enchufe: baja en <b>CK-C3</b>, alta y baja en <b>CK-C4</b>. El que marque OL es el abierto.</li>
+<li><b>Antes de cambiarlo, conecta los manómetros.</b> Con el sistema sin gas es normal que estén abiertos.</li>
+<li>Si los dos están cerrados, mide en CONN 38, lado chasis (F-C6), <b>pin 1 (522)</b> a tierra. Si marca OL, el problema es el termostato o su cable: CONN 3 pin 25 y CONN 20 pin 5.</li></ol>
+<p class="elAv">No puentees los interruptores de presión para dejar trabajando el equipo: protegen el compresor.</p></details>
+<details><summary>El compresor engancha y corta a cada rato</summary>
+<ol><li>Mira las presiones con manómetros. Con poco gas se abre el interruptor de baja: corta al bajar a <b>35 ± 7 kPa (5 psi)</b> y vuelve a los <b>103 ± 14 kPa (15 psi)</b>.</li>
+<li>Con presión muy alta se abre el de alta: corta sobre <b>2.800 kPa (406 psi)</b> y vuelve al bajar a <b>1.750 kPa (254 psi)</b>. Revisa condensador tapado o exceso de gas.</li>
+<li>Con la unidad muy fría corta el termostato, cerca de <b>−1,1 °C</b>, y vuelve cerca de <b>2,2 °C</b>. Es normal si el aire sale bien frío. Revisa filtro tapado o poco aire.</li>
+<li>Si las presiones están buenas, busca un falso contacto en CONN 38, CONN 3 pin 25 y CONN 20 pin 5.</li>
+<li>El módulo limita los enganches a unos 4 por minuto.</li></ol></details>
+<details><summary>El ventilador no anda en ninguna velocidad</summary>
+<ol><li>Cortacircuito de A/C, 15 A. Si este corta, tampoco engancha el compresor.</li>
+<li>Terminal B del interruptor del ventilador (124 verde): 24 V.</li>
+<li>Pon velocidad 4 y mide en el motor, enchufe <b>VV-C2</b>, entre pin 1 (515 gris) y pin 2 (200 negro): 24 V.</li>
+<li>Hay 24 V y no gira: motor malo.</li>
+<li>No hay 24 V: mide pin 1 contra otra tierra buena. Si aparece, falta la tierra: revisa el 200 negro, CONN 20 pin 2. Si no aparece, revisa el 515: CONN 25 pin 1 y CONN 20 pin 1.</li></ol></details>
+<details><summary>El ventilador solo anda en alta (4)</summary>
+<ol><li>La velocidad 4 no pasa por la resistencia; las otras sí. Lo más probable es la <b>resistencia 125-9740</b> cortada.</li>
+<li>Llave cortada, desconecta CONN 20 y mide en el lado de la unidad (VV-C1), entre <b>pin 1 (515)</b> y los pines <b>6, 4 y 3</b>.</li>
+<li>Los tres deben dar continuidad. El 6 da el valor más alto, el 4 menos y el 3 el más bajo. <b>OL</b> en cualquiera = resistencia cortada.</li>
+<li>Al cambiarla, revisa que el ventilador gire libre: sin aire la resistencia se quema.</li></ol></details>
+<details><summary>Falta una sola velocidad</summary>
+<ol><li>Desconecta CONN 20, da contacto y pon la velocidad que falta.</li>
+<li>Mide en el lado del interruptor (AG-C25): velocidad 1 = pin 6 (518), 2 = pin 4 (517), 3 = pin 3 (516), 4 = pin 1 (515). Debe haber <b>24 V</b>.</li>
+<li>Sin 24 V: interruptor del ventilador malo o cable cortado hasta CONN 25.</li>
+<li>Con 24 V: mide la resistencia 125-9740 en ese pin.</li></ol>
+<p>Mide siempre con CONN 20 desconectado. Conectado, la corriente se devuelve por la resistencia y engaña.</p></details>
+<details><summary>Salta el cortacircuito de 15 A</summary>
+<ol><li>Pon el ventilador en OFF y repón. Si salta igual, el corto está en el cable <b>124 verde</b> o en el interruptor. El cable 124 tiene además otro ramal en el tablero (124-AN7): revísalo también.</li>
+<li>Tecla de A/C apagada y ventilador en 1, 2, 3 y 4. Si salta, revisa motor trabado, resistencia y cables 515 a 518.</li>
+<li>Si salta al poner la tecla de A/C: cable 521, módulo, cable E554 o bobina en corto. Desconecta el módulo y repite.</li>
+<li>Si salta 15 a 30 segundos después de poner el A/C: cable E554 o bobina. Debe medir 12,5 ohmios.</li></ol>
+<p class="elAv">No pongas un cortacircuito más grande.</p></details>
+</div>
+<div class="elNota"><b>De dónde sale:</b> plano eléctrico RENR8122-07 (2BW659 a 1846) y manual SENR5664.<br>
+<b>Aproximado:</b> las temperaturas del termostato son las que da el manual para los no ajustables; no nombra el 3E-5464.<br>
+<b>Sin confirmar:</b> los ohmios de la resistencia 125-9740 y el consumo del motor 174-1494; no los encontré en el SIS. El orden de las velocidades sale de cómo están dibujados los contactos en el plano.<br>
+<b>Demora del módulo:</b> un manual dice 15 a 20 segundos y otro 30.<br>
+<b>Opcional:</b> el plano muestra, solo si viene instalado, un interruptor de presión 111-9560 que pide más ventilador del motor por el A/C, y su solenoide 173-2056.</div>
+<script>
+(function(){
+var K={GN:['verde','#19a349'],WH:['blanco','#ffffff'],YL:['amarillo','#ffd60a'],PK:['rosado','#ff86bd'],PU:['morado','#8f45f0'],OR:['naranjo','#ff8a1f'],BU:['azul','#2f7dff'],GY:['gris','#8f99a3'],BK:['negro','#101214']};
+// n: nombre, parte, enchufe, lugar, pines [pin,cable,color,función], cómo medir, falla
+var C={
+1:['Cortacircuito del A/C, 15 A','6T-3643','Panel de cortacircuitos','En el panel de cortacircuitos de la cabina',[['Ent.','112','PU','Corriente con la llave en contacto'],['Sal.','124','GN','Salida protegida al interruptor del ventilador']],['Llave en contacto: 24 V en el 112 morado y 24 V en el 124 verde.','Llave cortada y cables sueltos: menos de 1 ohmio entre los dos lados.'],'Entran 24 V y no salen: repónlo. Si salta de nuevo, busca el corto antes de cambiarlo.'],
+2:['Interruptor del ventilador','157-0217','Terminales sueltos','En el tablero',[['B','124','GN','Entrada 24 V'],['1','520','WH','Salida a la tecla de A/C, en cualquier velocidad'],['3','518','OR','Velocidad 1, baja'],['4','517','BU','Velocidad 2'],['5','516','GN','Velocidad 3'],['6','515','GY','Velocidad 4, alta: directo al motor']],['Llave en contacto: 24 V en B.','En cualquier velocidad: 24 V en el 1.','Con CONN 20 desconectado, 24 V solo en el terminal de la velocidad elegida.'],'Entra por B y no sale por uno de los terminales: interruptor malo. Si falla el terminal 1, el ventilador anda pero el compresor no engancha.'],
+3:['Tecla de A/C','230-5789','AN-C1 (3E-7996)','En el tablero',[['2','520','WH','Entrada, desde el ventilador'],['3','521','YL','Salida al módulo de protección'],['A','614','PU','Luz de fondo'],['B','R982','YL','Luz de fondo']],['Llave en contacto y ventilador en 1: 24 V en el pin 2.','Tecla puesta: 24 V en el pin 3.','Desconectada: menos de 1 ohmio entre 2 y 3 con la tecla puesta, OL apagada.'],'Entra por el 2 y no sale por el 3: tecla mala.'],
+4:['Módulo de protección del compresor','169-7443','F-C5 (155-2272)','En la zona del secador de aire, según la tabla del plano',[['1','A572','PK','Señal: sale a los interruptores de presión y al termostato'],['2','200','BK','Tierra'],['3','E554','PK','24 V al embrague, después de la demora'],['4','521','YL','Entrada 24 V, desde la tecla de A/C']],['Desconectado, llave en contacto, ventilador y A/C puestos: pin 4 del arnés a tierra, 24 V (trabaja entre 18 y 32 V).','Llave cortada: pin 2 a tierra, continuidad.','Llave cortada: pin 1 a tierra, continuidad = los tres interruptores están cerrados.','Conectado y pasados 30 segundos: 24 V en el pin 3.'],'Si las tres primeras medidas están buenas y no sale corriente por el pin 3, el módulo está malo.'],
+5:['Embrague del compresor','198-4564 (compresor)','CU-C3 (3E-3364) con CK-C2 (155-2269)','En el compresor de A/C, en el motor',[['1','E554','PK','24 V desde el módulo. Del enchufe a la bobina sigue como 513 naranjo'],['2','200','BK','Tierra. Del enchufe a la bobina sigue como 522 blanco']],['Bobina desconectada, entre 1 y 2: 12,5 ohmios a 20 °C.','En el arnés CK-C2, pin 1: 24 V. Engancha desde 16 V.','Corriente de trabajo: 1,9 A como máximo.'],'OL = bobina cortada. Con 24 V, tierra buena y 12,5 ohmios, si no engancha la falla es mecánica.'],
+6:['Interruptor de baja presión','149-6371','CK-C3 (155-2269)','En el compresor, en la conexión de baja 199-3414',[['1','A572','PK','Desde el módulo, pin 1'],['2','597','PU','Al interruptor de alta y baja']],['Desconectado, entre 1 y 2: menos de 1 ohmio con el sistema cargado.','Cierra al subir a 103 ± 14 kPa (15 ± 2 psi).','Abre al bajar a 35 ± 7 kPa (5 ± 1 psi).'],'OL con presión correcta en el manómetro: interruptor malo. OL sin gas: es normal, falta carga.'],
+7:['Interruptor de alta y baja presión','114-5333','CK-C4 (155-2269)','En el compresor, en la conexión de alta 285-0051',[['1','597','PU','Desde el interruptor de baja'],['2','522','WH','Al termostato']],['Desconectado, entre 1 y 2: menos de 1 ohmio con 275 a 1.750 kPa (40 a 254 psi).','Por poca presión: abre bajo 170 kPa (25 psi) y cierra al subir a 275 kPa (40 psi).','Por mucha presión: abre sobre 2.800 kPa (406 psi) y cierra al bajar a 1.750 kPa (254 psi).'],'OL con la presión dentro del rango: interruptor malo. Fuera del rango está protegiendo: corrige la presión.'],
+8:['Termostato','3E-5464','En la unidad de A/C','En la unidad de A/C de la cabina, costado izquierdo',[['—','522','WH','Desde el interruptor de alta y baja'],['—','200','BK','Tierra']],['Llave cortada, CONN 20 desconectado, lado de la unidad (VV-C1): entre pin 5 (522) y pin 2 (200), menos de 1 ohmio con la unidad a temperatura ambiente.','Abre cerca de −1,1 °C y cierra cerca de 2,2 °C.'],'OL a temperatura ambiente: termostato malo. Si nunca abre, se congela el evaporador y deja de salir aire.'],
+9:['Resistencia de velocidades','125-9740','CONN 20: AG-C25 (155-2273) con VV-C1 (3E-3381)','En la unidad de A/C, por dentro de la placa 146-9932',[['6','518','OR','Velocidad 1, pasa por toda la resistencia'],['4','517','BU','Velocidad 2'],['3','516','GN','Velocidad 3'],['1','515','GY','Salida al motor. También trae la velocidad 4 directa'],['2','200','BK','Tierra del motor y del termostato'],['5','522','WH','Termostato, no es del ventilador']],['Llave cortada, CONN 20 desconectado, lado VV-C1: pin 1 contra 6, 4 y 3. Los tres con continuidad.','El 6 da más ohmios, el 4 menos y el 3 el más bajo.'],'OL en alguno: resistencia cortada. Señal típica: el ventilador solo anda en alta.'],
+10:['Motor del ventilador','174-1494','VV-C2 (3E-3360)','En la unidad de A/C de la cabina',[['1','515','GY','Corriente'],['2','200','BK','Tierra']],['Velocidad 4: 24 V entre 1 y 2.','En las otras velocidades el voltaje es menor: lo baja la resistencia.','Llave cortada y desconectado: OL entre los pines = motor cortado.'],'Con 24 V y tierra, si no gira el motor está malo o trabado.']};
+var E='<svg xmlns="http://www.w3.org/2000/svg" ';
+function hilo(c,d,v){var k=K[c][1];return '<path d="'+d+'" fill="none" stroke="'+(c=='BK'?'#dfe6ec':'#0a1420')+'" stroke-width="13"/><path d="'+d+'" fill="none" stroke="'+k+'" stroke-width="8"/><path class="viva" data-w="'+v+'" d="'+d+'" fill="none" stroke="'+(c=='YL'||c=='WH'||c=='PK'?'#d40000':'#fff36b')+'" stroke-width="4" stroke-dasharray="13 13"/>';}
+function tx(x,y,s,o){o=o||{};return '<text x="'+x+'" y="'+y+'" font-family="Arial" font-size="'+(o.s||19)+'" font-weight="'+(o.w||700)+'" fill="'+(o.c||'#fff')+'" text-anchor="'+(o.a||'start')+'">'+s+'</text>';}
+function caja(n,x,y,w,h,s,b){return '<g class="acC" data-c="'+n+'" role="button" tabindex="0" aria-label="'+C[n][0]+'"><rect class="k" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10"/><circle cx="'+(x+24)+'" cy="'+(y+h/2)+'" r="16" fill="#ff8c1a" stroke="#111" stroke-width="2"/>'+tx(x+24,y+h/2+6,n,{a:'middle',c:'#111',s:17})+tx(x+48,y+h/2-3,s,{c:'#111',s:19})+tx(x+48,y+h/2+19,b,{c:'#35424f',s:16,w:400})+'</g>';}
+function tie(x,y){return '<path d="M'+(x-20)+' '+y+'H'+(x+20)+'M'+(x-13)+' '+(y+8)+'H'+(x+13)+'M'+(x-6)+' '+(y+16)+'H'+(x+6)+'" stroke="#fff" stroke-width="4"/>';}
+function pin(x,y,t){return '<circle cx="'+x+'" cy="'+y+'" r="13" fill="#d9dfe5" stroke="#111" stroke-width="2"/>'+tx(x,y+6,t,{a:'middle',c:'#111',s:16});}
+function et(x,y,a,b,an){return tx(x,y,a,{a:an})+(b?tx(x,y+20,b,{a:an,s:15,w:400,c:'#cfe3f7'}):'');}
+var S1=E+'viewBox="0 0 600 1130" aria-label="Esquema eléctrico del compresor de A/C">'
++hilo('GN','M300 78V150','a')+et(326,108,'124 verde','CONN 17 pin 23 · CONN 25 pin 6')
++hilo('WH','M300 214V290','b')+et(326,258,'520 blanco')
++hilo('YL','M300 354V470','c')+et(326,398,'521 amarillo','CONN 25 pin 5 · CONN 3 pin 35')
++hilo('BK','M300 570V622','x')+tie(300,626)+et(322,616,'200 negro')
++hilo('PK','M130 570V670','c')+et(152,612,'A572 rosado','CONN 38 pin 2')
++hilo('PU','M130 736V806','c')+et(152,778,'597 morado')
++hilo('WH','M130 872V966','c')+et(152,900,'522 blanco','CONN 38 pin 1 · CONN 3 pin 25')+et(152,920,'','CONN 20 pin 5')
++hilo('BK','M130 1032V1086','c')+tie(130,1090)+et(152,1074,'200 negro')
++hilo('PK','M470 570V700','e')+et(448,652,'E554 rosado','CONN 38 pin 3','end')
++hilo('BK','M470 768V850','e')+tie(470,854)+et(448,808,'200 negro','CONN 38 pin 4','end')
++caja(1,175,14,250,64,'Cortacircuito','15 A · 6T-3643')+caja(2,150,150,300,64,'Interruptor ventilador','157-0217')+caja(3,150,290,300,64,'Tecla de A/C','230-5789 · AN-C1')
++caja(4,50,470,500,100,'Módulo de protección','169-7443 · F-C5 · demora 15 a 30 s')
++caja(6,10,670,262,66,'Baja presión','149-6371 · CK-C3')+caja(7,10,806,262,66,'Alta y baja presión','114-5333 · CK-C4')+caja(8,10,966,262,66,'Termostato','3E-5464')+caja(5,330,700,262,68,'Embrague','198-4564 · CK-C2')
++pin(300,150,'B')+pin(300,214,'1')+pin(300,290,'2')+pin(300,354,'3')+pin(300,470,'4')+pin(130,570,'1')+pin(300,570,'2')+pin(470,570,'3')+pin(130,670,'1')+pin(130,736,'2')+pin(130,806,'1')+pin(130,872,'2')+pin(470,700,'1')+pin(470,768,'2')+'</svg>';
+var X=[[95,'518','OR','naranjo','1 baja','3','6','v1'],[215,'517','BU','azul','2','4','4','v2'],[335,'516','GN','verde','3','5','3','v3'],[490,'515','GY','gris','4 alta','6','1','v4']];
+var S2=E+'viewBox="0 0 600 850" aria-label="Esquema eléctrico del ventilador de A/C">'+hilo('GN','M300 78V150','a')+et(326,108,'124 verde','CONN 17 pin 23 · CONN 25 pin 6');
+X.forEach(function(x,i){S2+=hilo(x[2],'M'+x[0]+' 240V'+(i==3?530:470),x[7]);});
+S2+=hilo('GY','M430 530H490','r')+hilo('GY','M490 530V640','m')+hilo('BK','M490 736V790','m')+tie(490,794)+et(466,772,'200 negro','CONN 20 pin 2','end')+'<circle cx="490" cy="530" r="9" fill="#fff" stroke="#111" stroke-width="3"/>'
++'<g class="acC" data-c="2" role="button" tabindex="0" aria-label="Interruptor del ventilador"><rect class="k" x="30" y="150" width="540" height="90" rx="10"/><circle cx="58" cy="180" r="16" fill="#ff8c1a" stroke="#111" stroke-width="2"/>'+tx(58,186,'2',{a:'middle',c:'#111',s:17})+tx(84,187,'Interruptor ventilador',{c:'#111'})+tx(84,207,'157-0217',{c:'#35424f',s:15,w:400})+X.map(function(x){return tx(x[0]+18,232,x[4],{c:'#111',s:15});}).join('')+'</g>'
++'<rect x="62" y="352" width="462" height="34" rx="6" fill="#0f151b" stroke="#9fb0c0" stroke-width="2"/>'+tx(140,408,'CONN 20',{s:15,c:'#cfe3f7'});
+X.forEach(function(x){S2+=pin(x[0],240,x[5])+pin(x[0],369,x[6])+et(x[0]+12,290,x[1],x[3]);});
+S2+='<g class="acC" data-c="9" role="button" tabindex="0" aria-label="Resistencia de velocidades"><rect class="k" x="50" y="470" width="380" height="120" rx="10"/><path d="M95 470V505M215 470V505M335 470V505M95 505l10-10 16 20 16-20 16 20 16-20 16 20 16-20 14 10 10-10 16 20 16-20 16 20 16-20 16 20 16-20 14 10 12-10 14 20 14-20 14 20 12-10 14 25" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/><circle cx="76" cy="560" r="16" fill="#ff8c1a" stroke="#111" stroke-width="2"/>'+tx(76,566,'9',{a:'middle',c:'#111',s:17})+tx(100,557,'Resistencia de velocidades',{c:'#111',s:18})+tx(100,578,'125-9740',{c:'#35424f',s:15,w:400})+'</g>'
++et(466,616,'515 gris','','end')+'<g class="acC" data-c="10" role="button" tabindex="0" aria-label="Motor del ventilador"><circle class="k" cx="490" cy="688" r="50"/>'+tx(490,694,'MOTOR',{a:'middle',c:'#111',s:17})+'<circle cx="430" cy="688" r="16" fill="#ff8c1a" stroke="#111" stroke-width="2"/>'+tx(430,694,'10',{a:'middle',c:'#111',s:15})+tx(404,684,'Motor del ventilador',{a:'end'})+tx(404,705,'174-1494 · VV-C2',{a:'end',s:15,w:400,c:'#cfe3f7'})+'</g>'
++caja(1,175,14,250,64,'Cortacircuito','15 A · 6T-3643')+pin(300,150,'B')+pin(490,640,'1')+pin(490,737,'2')+'</svg>';
+var P=document.getElementById('elP4'),F=document.getElementById('acF'),V=1,T=1;
+document.getElementById('acS1').innerHTML=S1;document.getElementById('acS2').innerHTML=S2;
+function pinta(){var on={a:1,b:V>0,c:V>0&&T,e:V>0&&T,x:V>0&&T,v1:V==1,v2:V==2,v3:V==3,v4:V==4,r:V>0&&V<4,m:V>0};
+ P.querySelectorAll('.viva').forEach(function(w){w.classList.toggle('si',!!on[w.dataset.w]);});
+ P.querySelectorAll('#acV button').forEach(function(b){b.classList.toggle('on',+b.dataset.v==V);});P.querySelectorAll('#acT button').forEach(function(b){b.classList.toggle('on',+b.dataset.t==T);});
+ document.getElementById('acE').textContent=!V?'Ventilador apagado: no le llega corriente a la tecla de A/C, así que el compresor tampoco engancha.':(V==4?'Alta: la corriente va directo al motor.':'La corriente pasa por la resistencia antes del motor.')+(T?' El compresor engancha después de 15 a 30 segundos, si las presiones y el termostato están bien.':' Compresor apagado.');}
+function li(a){return a.map(function(x){return '<li>'+x+'</li>';}).join('');}
+function ver(n,mueve){var c=C[n];P.querySelectorAll('.acC').forEach(function(g){g.classList.toggle('on',g.dataset.c==n);});
+ F.innerHTML='<h2>'+n+' · '+c[0]+'</h2><dl><dt>N° de parte</dt><dd>'+c[1]+'</dd><dt>Enchufe</dt><dd>'+c[2]+'</dd><dt>Dónde está</dt><dd>'+c[3]+'</dd></dl><h4>Conector y cables</h4><div class="acPin">'+c[4].map(function(p){return '<i style="'+(p[0].length>2?'font-size:11px;':'')+'">'+p[0]+'</i><u style="background:'+K[p[2]][1]+'"></u><span><b>'+p[1]+' '+K[p[2]][0]+'</b> · '+p[3]+'</span>';}).join('')+'</div><h4>Cómo medirlo</h4><ol>'+li(c[5])+'</ol><h4>Cómo saber si falla</h4><p>'+c[6]+'</p>';
+ if(mueve)F.scrollIntoView({behavior:'smooth',block:'start'});}
+window.ac789=function(n){if(n)ver(n,true);};window.ac789Lista=C;
+P.addEventListener('click',function(e){var g=e.target.closest('.acC,[data-l]'),b=e.target.closest('.acBt button');if(b){if(b.dataset.v)V=+b.dataset.v;else T=+b.dataset.t;pinta();}else if(g)ver(+(g.dataset.c||g.dataset.l),true);});
+P.addEventListener('keydown',function(e){var g=e.target.closest('.acC');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();ver(+g.dataset.c,true);}});
+document.getElementById('acL').innerHTML=Object.keys(C).sort(function(a,b){return C[a][0].localeCompare(C[b][0],'es');}).map(function(n){return '<tr data-l="'+n+'"><td>'+n+'</td><td>'+C[n][0]+'</td><td>'+C[n][1]+'</td><td>'+C[n][2]+'</td></tr>';}).join('');
+pinta();ver(4);
+})();
+</script>
+<!-- EAC789 FIN --></div>
 </section>
 <script>
 // ELECTRICO JS: motor 3516B (plano RENR8122, RSNR2212, SEBP2790) y transmision/chasis (RENR8122, SENR1502/1520/1522/1532)
@@ -26082,8 +26243,8 @@ function cuadro(){if(go){cam.position.lerp(go.p,.14);ctl.target.lerp(go.t,.14);i
   A.forEach(function(a){a.s.b.style.transform='translate('+Math.round(Math.max(16,Math.min(W-16,a.x)))+'px,'+Math.round(Math.max(16,Math.min(H-16,a.y)))+'px)';});}
 var viva=false;function loop(){if(!SEC.classList.contains('ver')||!PA.classList.contains('on')){viva=false;return;}requestAnimationFrame(loop);cuadro();}function arranca(){if(viva)return;viva=true;size();loop();}arranca();return {va:arranca,sel:sel};
 }
-function abre(i){pes=i;[0,1,2,3].forEach(function(k){document.getElementById('elP'+k).classList.toggle('on',k==i);});[].forEach.call(SEC.querySelectorAll('.elPes button'),function(b){b.classList.toggle('on',b.dataset.p==i);});
-  if(i==3)return guias();if(arr[i])return arr[i].va&&arr[i].va();var pa=document.getElementById('elP'+i);if(window.THREE)try{arr[i]=crea({id:i,S:DAT[i],pa:pa});}catch(e){arr[i]={};pa.querySelector('.elVis').innerHTML='<p style="padding:20px;color:#fff">Este equipo no pudo abrir el dibujo 3D.</p>';}}
+function abre(i){pes=i;[0,1,2,3,4].forEach(function(k){document.getElementById('elP'+k).classList.toggle('on',k==i);});[].forEach.call(SEC.querySelectorAll('.elPes button'),function(b){b.classList.toggle('on',b.dataset.p==i);});
+  if(i==3)return guias();if(i==4)return;if(arr[i])return arr[i].va&&arr[i].va();var pa=document.getElementById('elP'+i);if(window.THREE)try{arr[i]=crea({id:i,S:DAT[i],pa:pa});}catch(e){arr[i]={};pa.querySelector('.elVis').innerHTML='<p style="padding:20px;color:#fff">Este equipo no pudo abrir el dibujo 3D.</p>';}}
 window.abrirElec=function(){abre(pes);};
 // ===== ECM Y GUIAS
 var GP=document.getElementById('elP3'),gl=false;
@@ -26110,12 +26271,13 @@ function busca(){var tx=llano(Q.value).trim();RE.innerHTML='';if(pega(tx).length
     if(pu)R.push([pu,i,s]);});});
   R.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]||a[2].n-b[2].n;});
   var GG=buscaGuia(tx).slice(0,5);GG.forEach(function(m){var b=document.createElement('button');b.type='button';b.innerHTML='<b>'+m.textContent+'</b><small>ECM Y GUÍAS</small>';b.onclick=function(){RE.innerHTML='';Q.blur();abreGuia(m);};RE.appendChild(b);});
-  if(!R.length&&GG.length)return;
+  var AC=window.ac789Lista||{},na=0;Object.keys(AC).forEach(function(n){var c=AC[n],nom=pega(llano(c[0]+' aire acondicionado A/C cabina')),num=[c[1],c[2]].concat(c[4].map(function(p){return p[1];})).map(function(w){return pega(llano(w));}).join(' ');if(!((/\d/.test(jun)&&jun.length>=3&&num.indexOf(jun)>=0)||(pal.length&&pal.every(function(w){return nom.indexOf(w)>=0;}))))return;na++;var b=document.createElement('button');b.type='button';b.innerHTML='<b>'+n+' · '+c[0]+'</b><small>AIRE ACONDICIONADO</small><small>N° de parte '+c[1]+'</small>';b.onclick=function(){RE.innerHTML='';Q.blur();abre(4);window.ac789(+n);};RE.appendChild(b);});
+  if(!R.length&&(GG.length||na))return;
   if(!R.length){RE.innerHTML='<p>No está en ELÉCTRICO. Revisa el número o prueba con otra palabra.</p>';return;}
   R.slice(0,40).forEach(function(r){var s=r[2],b=document.createElement('button');b.type='button';b.innerHTML='<b>'+s.n+' · '+s.t+'</b><small>'+NOM[r[1]]+' · sistema '+sisDe(r[1],s.n).join(' y ')+'</small><small>N° de parte '+s.pn+'</small>';b.style.borderLeftColor=s.c;b.onclick=function(){RE.innerHTML='';Q.blur();abre(r[1]);if(arr[r[1]].sel)arr[r[1]].sel(s,'busca');document.getElementById('elP'+r[1]).querySelector(s.p?'.elVis':'.elFicha').scrollIntoView({behavior:'smooth',block:'start'});};RE.appendChild(b);});
   if(R.length>40){var p=document.createElement('p');p.textContent='Hay '+R.length+' resultados: escribe algo más para afinar.';RE.appendChild(p);}}
 // LISTA789
-(function(){var L=[];DAT.forEach(function(D,i){D.forEach(function(s){L.push({t:s.t,n:s.n,pn:s.pn,s:NOM[i]+' · '+sisDe(i,s.n).join(' y '),k:s.c==VE&&!/^(solenoide|válvula|relé|luz|luces)/i.test(s.t),ir:function(){irA(i,s.n)}});});});window.listaElec(Q.parentNode,L);})();
+(function(){var L=[];DAT.forEach(function(D,i){D.forEach(function(s){L.push({t:s.t,n:s.n,pn:s.pn,s:NOM[i]+' · '+sisDe(i,s.n).join(' y '),k:s.c==VE&&!/^(solenoide|válvula|relé|luz|luces)/i.test(s.t),ir:function(){irA(i,s.n)}});});});var AC=window.ac789Lista||{};Object.keys(AC).forEach(function(n){L.push({t:AC[n][0]+' (A/C)',n:+n,pn:AC[n][1],s:'AIRE ACONDICIONADO',k:/presión|Termostato/.test(AC[n][0]),ir:function(){abre(4);window.ac789(+n);}});});window.listaElec(Q.parentNode,L);})();
 Q.addEventListener('input',busca);Q.addEventListener('keydown',function(e){if(e.key=='Enter'){busca();var b=RE.querySelector('button');if(b)b.click();}});
 })();
 // ELECTRICO JS FIN
