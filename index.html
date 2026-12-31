@@ -12972,7 +12972,7 @@ V3D.difer=new Viewer(function(P,K){var T=K.T,Y=HQ.paint(T),S=HQ.steel(T),SM=HQ.s
   P(52,[2,6,0],torus(.2,.04,RB,'x',[.62,4.9,.6]));o=P(52,[0,7,-1],torus(.17,.04,RB,'z',[-3.2,4.4,.3]));o.userData.nb=true;
   P(53,[0,8,0],torus(.2,.04,RB,'x',[-2.72,4.4,0]));
 });
-V3D.difer.real=true;V3D.difer.hq=true;V3D.difer.frente=true;V3D.difer.hDir=[.75,.5,.85];V3D.difer.dDir=[.6,.5,.9];V3D.difer.fitArmado=true;V3D.difer.fitK=1.05;
+V3D.difer.real=true;V3D.difer.hq=true;V3D.difer.frente=false;/*FLECHA-CHICA*/V3D.difer.extra=function(P,K){FX.frp(function(n,o,g){return P(n,[-6,-4,3],g);},[-5.5,6.2,1.7],[0,.75,.66],2.2);};V3D.difer.hDir=[.75,.5,.85];V3D.difer.dDir=[.6,.5,.9];V3D.difer.fitArmado=true;V3D.difer.fitK=1.05;
 V3D.difer.colors={'38':0xd8dcdf,'24':0xe6e9ec,'50':0x8a8d90,'14':0x121212,'15':0x121212,'16':0x121212,'54':0x151515,'58':0x1f3fa8};
 // ===== Modelo: FILTRO DE AIRE DEL MOTOR (CAJA CICLÓNICA) 6I-2972 / 175-5251 / 175-5253 =====
 // ===== Modelo: FILTRO DE AIRE DEL MOTOR (CAJA CICLÓNICA) 6I-2972 / 175-5251 / 175-5253 — un filtro (lado izquierdo) =====
