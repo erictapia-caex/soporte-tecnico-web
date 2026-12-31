@@ -811,6 +811,7 @@ window.addEventListener('online',function(){ revisar(); });
     <button class="op" type="button" data-ir="pruebas"><div class="ic"><img src="img/ic_pruebas.jpg" alt="Manómetros de prueba"></div><div><b>PRUEBAS Y PRESIONES</b><span>Dónde medir, presiones y valores de cada sistema</span></div><div class="fl">›</div></button>
     <button class="op" type="button" data-ir="electrico"><div class="ic"><svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true"><path d="M33 7L15 32h12l-4 19 20-27H30z" fill="#ffc400" stroke="#1e2024" stroke-width="3" stroke-linejoin="round"/></svg></div><div><b>ELÉCTRICO</b><span>Sensores, solenoides, ECM y guías: ubicación, medidas y buscador</span></div><div class="fl">›</div></button>
     <button class="op" type="button" data-ir="torques"><div class="ic"><img src="img/ic_torque.jpg" alt="Llaves de torque"></div><div><b>TORQUES</b><span>Valores de apriete por componente y conversor</span></div><div class="fl">›</div></button>
+    <button class="op" type="button" data-ir="lubricantes"><div class="ic"><svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true"><path d="M29 6C29 6 13 26 13 37a16 16 0 0 0 32 0C45 26 29 6 29 6z" fill="#ffc400" stroke="#1e2024" stroke-width="3" stroke-linejoin="round"/><path d="M21 37a8 8 0 0 0 7 8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></div><div><b>LUBRICANTES</b><span>Litros de cada sistema, estanque, masa y mando final</span></div><div class="fl">›</div></button>
     <button class="op" type="button" data-ir="tareas"><div class="ic"><img src="img/ic_calib.jpg" alt="Calibración"></div><div><b>CALIBRACIÓN</b><span>ET y VIMS: calibraciones, flasheo y tareas paso a paso</span></div><div class="fl">›</div></button>
   </div>
 </div>
@@ -6714,6 +6715,112 @@ pinta();
 })();
 </script>
 <!-- FILTROS FIN -->
+<!-- LUBRICANTES INICIO -->
+<style>
+#s-lubricantes{padding:10px 10px 40px;font-family:Arial,sans-serif;color:#e8eef7}
+#s-lubricantes .lu-caja{background:rgba(16,28,52,.95);border:1px solid rgba(56,189,248,.35);border-radius:10px;overflow:hidden;max-width:980px;margin:0 auto}
+#s-lubricantes h2{background:#1f2328;color:#f2b51c;font-family:'Oswald',Arial Narrow,sans-serif;font-size:22px;letter-spacing:1px;padding:12px 12px 2px;margin:0}
+#s-lubricantes .lu-sub{background:#1f2328;color:#9cc9f5;font-size:13px;padding:0 12px 10px}
+#s-lubricantes input{display:block;width:calc(100% - 24px);box-sizing:border-box;margin:12px;font-size:18px;padding:11px 12px;border-radius:8px;border:1px solid #2e5a8a;background:#fff;color:#111}
+#s-lubricantes h3{margin:18px 12px 8px;color:#ffb020;font:bold 17px 'Oswald',Arial Narrow,sans-serif;letter-spacing:1px}
+#s-lubricantes table{width:calc(100% - 24px);margin:0 12px;border-collapse:collapse;font-size:15px}
+#s-lubricantes th{color:#9cc9f5;font-size:13px;text-align:left;padding:6px 8px;border-bottom:2px solid #2e5a8a;vertical-align:bottom}
+#s-lubricantes td{padding:9px 8px;border-bottom:1px solid #24466e;vertical-align:top;line-height:1.35}
+#s-lubricantes .lu-r{text-align:right;white-space:nowrap}
+#s-lubricantes td.lu-r b{color:#ffb020;font-size:18px}
+#s-lubricantes .lu-ir{all:unset;cursor:pointer;color:#fff;text-decoration:underline;text-decoration-color:#4a78ad;text-underline-offset:3px}
+#s-lubricantes .lu-ir:focus-visible{outline:2px solid #ffb020;outline-offset:2px}
+#s-lubricantes .lu-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;padding:0 12px}
+#s-lubricantes .lu-c{background:#101c34;border:1px solid #24466e;border-radius:8px;padding:12px;display:flex;flex-direction:column;scroll-margin-top:70px}
+#s-lubricantes .lu-c.lu-on{border-color:#ffb020;box-shadow:0 0 0 2px #ffb020}
+#s-lubricantes .lu-n{font-weight:bold;font-size:16px;color:#fff}
+#s-lubricantes .lu-l{color:#ffb020;font-weight:bold;font-size:26px;margin:4px 0 2px}
+#s-lubricantes .lu-l small{color:#c8d6e8;font-size:14px;font-weight:normal;margin-left:6px}
+#s-lubricantes .lu-d{font-size:14px;line-height:1.42;color:#d5e0ee;margin:7px 0 0}
+#s-lubricantes .lu-d b{color:#9cc9f5}
+#s-lubricantes .lu-c button{margin-top:12px;padding:10px;border-radius:8px;border:1px solid #2e5a8a;background:#0f1d36;color:#ffb020;font:bold 14px Arial;cursor:pointer}
+#s-lubricantes .lu-m{padding:0 12px;color:#ff9d7a;font-size:15px}
+#s-lubricantes .lu-k{margin:16px 12px 14px;padding:10px 12px;background:rgba(255,176,32,.12);color:#ffd58a;font-size:14px;line-height:1.45;border-radius:6px}
+</style>
+<section class="vista" id="s-lubricantes"><button class="volver" type="button">◀ MENÚ</button>
+<div class="lu-caja">
+  <h2>LUBRICANTES CAT 789-C</h2>
+  <div class="lu-sub">Litros, tipo de aceite y cambios · camión 2BW00723 · manual SEBU7174</div>
+  <input id="luq" type="search" autocomplete="off" aria-label="Buscar compartimiento o aceite" placeholder="Ej: mando final, dirección, SAE 60">
+  <div class="lu-m" id="lum" aria-live="polite"></div>
+  <div id="lul"></div>
+  <div id="lux">
+  <h3>GRASAS</h3>
+  <table><tr><th>Dónde</th><th>Grasa Cat</th><th>Cuándo</th></tr>
+  <tr><td>Estría del cardán (junta deslizante)</td><td>Aplicaciones extremas, NLGI 1 o 2</td><td>500 h o 3 meses</td></tr>
+  <tr><td>Rodamiento del ventilador</td><td>Cojinetes de bolas, NLGI 2</td><td>250 h o 1 mes</td></tr>
+  <tr><td>Polea de ajuste de la correa del ventilador</td><td>Aplicaciones extremas, NLGI 1 o 2</td><td>250 h o 1 mes</td></tr>
+  <tr><td>Sistema de engrase automático</td><td>Aplicaciones extremas: NLGI 1 de −35 a 40 °C, NLGI 2 de −30 a 50 °C. Con mucho calor, hasta 60 °C: Desert, NLGI 2. Sin grafito ni PTFE</td><td>Llenar cada 500 h o 3 meses, y cuando haga falta</td></tr></table>
+  <h3>CUÁNDO SE CAMBIA</h3>
+  <table><tr><th>Horas</th><th>Qué se cambia</th></tr>
+  <tr><td>500 h o 3 meses</td><td>Aceite y filtros del motor. Aceite de las masas delanteras. Filtros de transmisión, convertidor, dirección, parqueo y eje trasero.</td></tr>
+  <tr><td>1.000 h o 6 meses</td><td>Aceite de la transmisión.</td></tr>
+  <tr><td>2.000 h o 1 año</td><td>Aceite de levante, convertidor y frenos. Aceite de dirección. Aceite del diferencial y de los mandos finales.</td></tr>
+  <tr><td>6.000 h o 3 años</td><td>Agregar prolongador al refrigerante ELC.</td></tr>
+  <tr><td>12.000 h o 6 años</td><td>Refrigerante ELC.</td></tr></table>
+  <h3>MUESTRAS Y NIVELES</h3>
+  <table><tr><th>Cada cuánto</th><th>Qué se hace</th></tr>
+  <tr><td>10 h o cada día</td><td>Revisar nivel de motor, transmisión, levante/convertidor/frenos, dirección, diferencial, mandos finales y refrigerante.</td></tr>
+  <tr><td>250 h o 1 mes</td><td>Revisar nivel de las masas delanteras y los tapones magnéticos.</td></tr>
+  <tr><td>500 h</td><td>Sacar muestra de aceite de motor, transmisión, levante/convertidor/frenos, dirección, masas delanteras, diferencial y mandos finales.</td></tr></table>
+  </div>
+  <div class="lu-k"><b>SISTEMA Y ESTANQUE NO ES LO MISMO:</b> el sistema es todo el aceite, con cañerías y componentes. El estanque es solo lo que lleva el estanque.<br><b>LOS LITROS SON DE REFERENCIA:</b> el manual avisa que cambian según el trabajo hecho. Termina siempre por la mirilla, la varilla o el tapón de nivel.<br><b>DE DÓNDE SALE:</b> manual de operación y mantenimiento SEBU7174 del 789-C. Los litros vienen de la tabla vigente en inglés, que cambió el motor de 291 a 273 litros; lo demás es igual a la tabla en español. Los litros de las suspensiones salen del procedimiento de carga que ya está en PRUEBAS Y PRESIONES.</div>
+</div>
+</section>
+<script>
+(function(){
+// [id, grupo, nombre, litros, galones, nota de cantidad, aceite, nivel, cambio, cuidado, dibujo, otras palabras]
+var TR='Cat TDTO (TO-4): SAE 30 de 0 a 50 °C, SAE 10W de −20 a 10 °C, TDTO-TMS de −10 a 50 °C.',CO='Cat TDTO (TO-4) SAE 10W, de −20 a 50 °C.',
+DI='Cat HYDO Advanced 10, o TDTO SAE 10W, de −20 a 40 °C. TDTO SAE 30, de 10 a 50 °C.',FD='Cat FDAO SAE 60 o FDAO SYN (norma FD-1), de −10 a 50 °C.',
+S='SISTEMAS COMPLETOS',E='ESTANQUES',M='MASAS, MANDOS FINALES Y DIFERENCIAL',O='SUSPENSIONES Y ENGRASE',
+FE='Pasado del nivel, se calienta y hace espuma.';
+var D=[
+['dif',M,'Diferencial','417','110','',FD,'Hasta la parte de abajo de la mirilla.','2.000 h o 1 año, o según análisis.',FE,'difer','corona eje trasero'],
+['mf',M,'Mando final, cada uno','83','22','Son 2: 166 litros en total',FD,'Tapón de drenaje abajo: llenar hasta el borde de abajo del tapón de llenado.','2.000 h o 1 año, o según análisis.',FE,'mandofin','rueda trasera masa trasera'],
+['ma',M,'Masa delantera, cada una','22','6','Son 2: 44 litros en total',FD,'Tapón de drenaje abajo: llenar hasta el borde de abajo del tapón de llenado.','500 h o 3 meses, o según análisis.','','masadel','rueda delantera'],
+['ec',E,'Estanque de combustible','3.218','850','','Diésel según la norma Cat, ASTM D975 o EN 590.','','','Drenar agua y sedimentos cada día.','','petroleo diesel'],
+['eg',E,'Estanque de combustible, alta capacidad','3.790','1.001','Es opcional: ve cuál trae tu camión','Diésel según la norma Cat, ASTM D975 o EN 590.','','','Drenar agua y sedimentos cada día.','','petroleo diesel opcional'],
+['ed',E,'Estanque de dirección','130','34','',DI,'Motor parado: FULL en la mirilla de arriba. Motor andando: mirilla de abajo.','2.000 h o 1 año.','No lo llenes con el motor andando: puede rebalsar al parar.','depdir','hidraulico'],
+['eh',E,'Estanque de levante, convertidor y frenos','531','140','',CO,'Dentro de la zona verde de la mirilla.','2.000 h o 1 año.','Después del cambio, sube y baja la tolva y rellena hasta que el nivel se quede fijo.','estanque','hidraulico tolva'],
+['et',E,'Estanque de la transmisión','78','21','',TR,'Frío y parado: zona verde de la mirilla de abajo. Caliente en ralentí: zona verde de la mirilla de arriba.','1.000 h o 6 meses.','Deja la palanca en NEUTRO hasta que el sistema esté lleno, o se dañan los embragues.','estanque','caja'],
+['ag',E,'Estanque del lavaparabrisas','4','1','','Líquido lavaparabrisas.','','Llenar cuando haga falta.','','','agua limpiaparabrisas'],
+['si',S,'Dirección','188','50','',DI,'Motor parado: FULL en la mirilla de arriba.','2.000 h o 1 año.','','bomdir','hidraulico'],
+['sh',S,'Levante, convertidor y frenos','909','240','',CO,'Dentro de la zona verde de la mirilla.','2.000 h o 1 año.','','convertidor','hidraulico tolva'],
+['sm',S,'Motor, con filtros','273','72','La tabla antigua en español dice 291; la vigente dice 273','Cat DEO o DEO-ULS: SAE 15W-40 de −9,5 a 50 °C, SAE 10W-30 de −18 a 40 °C.','Entre ADD y FULL de la varilla. Un lado es con motor parado y el otro en ralentí.','500 h o 3 meses.','Ni sobre FULL ni bajo ADD: las dos cosas dañan el motor.','filtromot','carter 3516'],
+['sr',S,'Refrigerante','662','175','','Refrigerante de larga duración Cat ELC. Nunca agua sola.','','12.000 h o 6 años. Prolongador a las 6.000 h o 3 años.','No lo mezcles con otro refrigerante. Son dos circuitos: camisas y posenfriador, cada uno con su tapa y su drenaje.','radiador','agua enfriamiento radiador'],
+['st',S,'Transmisión','224','59','',TR,'Se ve en las mirillas del estanque de la transmisión.','1.000 h o 6 meses.','Saca también los 2 tapones de drenaje de la caja de extensión.','transmision','caja'],
+['gr',O,'Depósito de grasa automático','27 kg','60 lb','','Grasa Cat para aplicaciones extremas, sin grafito ni PTFE.','Llenar hasta que salga grasa por la ventilación.','Llenar cada 500 h o 3 meses.','Si no tiene ventilación fija, saca el tapón de ventilación antes de llenar, o se daña el sello.','grasa','engrase'],
+['sd',O,'Suspensión delantera, cada una','60,1','15,9','Son 2: 120,2 litros en total, vacías','Cat TDTO SAE 10W con 1 % de modificador 1U-9891.','Se carga con el cilindro comprimido a su medida: mira PRUEBAS Y PRESIONES.','','','suspdel','cilindro'],
+['su',O,'Suspensión trasera, cada una','35,6','9,4','Son 2: 71,2 litros en total, vacías','Cat TDTO SAE 10W con 1 % de modificador 1U-9891.','Se carga con el cilindro comprimido a su medida: mira PRUEBAS Y PRESIONES.','','','susptras','cilindro']
+];
+var q=document.getElementById('luq'),L=document.getElementById('lul'),A=document.getElementById('lum'),X=document.getElementById('lux'),GR=[S,E,M,O];
+function lim(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function un(d){return / kg$/.test(d[3])?d[3]:d[3]+' L';}
+function halla(t){var p=lim(t).trim().split(/\s+/).filter(function(x){return x&&!/^(de|del|la|el|los|las|litros|cuantos|lleva|un|una|aceite|aceites|y|con)$/.test(x);});
+ return D.filter(function(d){var s=lim(d[2]+' '+d[6]+' '+d[11]).replace(/estanque/g,'estanque tanque');return p.every(function(w){return s.indexOf(w)>=0||(w.length>4&&/s$/.test(w)&&s.indexOf(w.slice(0,-1))>=0)||(w.length>5&&/es$/.test(w)&&s.indexOf(w.slice(0,-2))>=0);});});}
+function pinta(){var R=halla(q.value),h='',b=!!q.value.trim();X.style.display=b?'none':'';
+ A.textContent=R.length?'':'No encontré ese compartimiento. Prueba con otro nombre.';
+ if(!b){h+='<h3>TABLA RÁPIDA DE LITROS</h3><table><tr><th>Compartimiento</th><th class="lu-r">Litros</th><th class="lu-r">Galones<br>EE. UU.</th></tr>';
+  GR.forEach(function(g){R.forEach(function(d){if(d[1]==g)h+='<tr><td><button type="button" class="lu-ir" data-lu="'+d[0]+'">'+(g==S?'Sistema: ':'')+d[2]+'</button></td><td class="lu-r"><b>'+d[3]+'</b></td><td class="lu-r">'+d[4]+'</td></tr>';});});
+  h+='<tr><td><b>Todo el aceite del camión</b><br>Suma de los sistemas, el diferencial, los 2 mandos finales y las 2 masas, sin suspensiones</td><td class="lu-r"><b>2.221</b></td><td class="lu-r">587</td></tr></table>';}
+ GR.forEach(function(g){var r=R.filter(function(d){return d[1]==g;});if(!r.length)return;h+='<h3>'+g+'</h3><div class="lu-g">';
+  r.forEach(function(d){h+='<div class="lu-c" id="lu-'+d[0]+'"><div class="lu-n">'+d[2]+'</div><div class="lu-l">'+un(d)+'<small>'+d[4]+(/lb/.test(d[4])?'':' gal')+'</small></div>'+(d[5]?'<p class="lu-d">'+d[5]+'.</p>':'')+
+   [['Qué lleva',6],['Nivel',7],['Cambio',8],['Ojo',9]].map(function(k){return d[k[1]]?'<p class="lu-d"><b>'+k[0]+':</b> '+d[k[1]]+'</p>':'';}).join('')+
+   (d[10]?'<button type="button" data-ld="'+d[10]+'">VER EN EL DIBUJO ›</button>':'')+'</div>';});h+='</div>';});
+ L.innerHTML=h;}
+q.oninput=pinta;
+L.onclick=function(e){var a=e.target.closest('[data-lu]'),b=e.target.closest('[data-ld]');
+ if(a){var c=document.getElementById('lu-'+a.dataset.lu);[].forEach.call(L.querySelectorAll('.lu-on'),function(x){x.classList.remove('lu-on');});c.classList.add('lu-on');c.scrollIntoView({block:'center'});}
+ if(b){location.hash='repuestos';setTimeout(function(){var c=document.querySelector('#s-repuestos .chips [data-c="conj-'+b.dataset.ld+'"]');if(c)c.click();},350);}};
+pinta();
+})();
+</script>
+<!-- LUBRICANTES FIN -->
 <section class="vista" id="s-pruebas"><button class="volver" type="button">◀ MENÚ</button>
 <div class="portada">
   <div class="cab"><h2>PRUEBAS Y PRESIONES<br><span class="sub2">CAT 789-C</span></h2><p>Puntos de prueba, presiones y valores por sistema</p><img class="logo" alt="Logo Eric Tapia Valenzuela"></div>
@@ -27715,7 +27822,7 @@ Q.addEventListener('input',busca);Q.addEventListener('keydown',function(e){if(e.
 (function(){
 document.querySelectorAll('img.logo,img.logoimg').forEach(function(i){i.src=IMG.logo});
 document.querySelectorAll('img[data-img]').forEach(function(i){i.src=IMG[i.dataset.img]});
-var V=['inicio','codigos','cod773','cod793','elec793','elec773','repuestos','flexibles','filtros','pruebas','electrico','torques','tareas'];
+var V=['inicio','codigos','cod773','cod793','elec793','elec773','repuestos','flexibles','filtros','pruebas','electrico','torques','lubricantes','tareas'];
 function ajustarH(){var h=document.querySelector('#s-inicio .placa h1');h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth&&s>12){s-=1;h.style.fontSize=s+'px';}}
 function mostrar(){var h=(location.hash||'').slice(1);if(V.indexOf(h)<0)h='inicio';
  V.forEach(function(v){document.getElementById('s-'+v).classList.toggle('ver',v==h)});
