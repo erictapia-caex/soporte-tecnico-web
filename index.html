@@ -8656,7 +8656,7 @@ function buscarParams(t){
   T.forEach(function(x){if(nm.some(function(y){return y==x||(x.length>=4&&y.indexOf(x.slice(0,4))==0)}))sc+=2});
   if(!v[2].split('/').some(function(m){return {'27':1,'36':1,'49':1,'81':1,'87':1,'116':1,'83':1}[m]}))sc-=3;
   if(/menos/.test(v[1]))sc-=1;
-  if(t.indexOf(v[0])>=0)sc+=10; if(num&&num==n)sc+=10;
+  if(t.indexOf(v[0])>=0)sc+=10+v[0].length*0.3; if(num&&num==n)sc+=10; // gana el mensaje mas completo (LTF BRK TEMP antes que BRK TEMP)
   if(/filtro/.test(sinAc(t)+' '+T.join(' '))&&!/filtro/.test(sinAc(v[1])))sc-=1;
   if(sc>0)res.push({n:n,v:v,sc:sc-(nm.length*0.05)});})});
  res.sort(function(a,b){return b.sc-a.sc});return res.slice(0,4);}
@@ -24208,11 +24208,14 @@ var v=new Viewer(function(P,K){var T=K.T,h=K73(function(){},K,[0,0,0],10),V=h.V,
   pon(q[0],pone(G(cy(12.5,55,84,VD,40),cy(13.6,60,66,VD,40),cy(9,84,90,NG),hilos([q[2],AM],89,112,4)),p,UP,ES));});
 
  // ================= INTERRUPTOR DE MARCHA =================
- var EM=1.5,PM=[1500,-30,314];
- pon('MC',arma(LT,'MC BM',10,[1700,-400,0]),[120,-40,300]);
- pon('M1',arma(LT,'PS',10,[1700,-400,0]),[120,-40,190],1);
- pon('M2',G(pone(G(h.box(44,5,44,2,h.ZN,[0,2.5,0]),cy(17,4,13,NG,48),cy(15,13,28,NG,48),[[-17,-17],[17,-17],[-17,17],[17,17]].reduce(function(g,q){g.add(h.cyl(3.6,3,h.ZN,[q[0],6.4,q[1]],UP,6));return g;},G())),PM,ZA,EM),h.tub([[1500,-30,314],[1500,-30,296],[1530,-20,284],[1575,15,282],[1600,40,290]],6,NG)),[-130,40,95]);
- pon('C13',pone(G(cy(17.5,14,46,GC,48),cy(19.5,20,32,GC,10),cy(12.5,46,58,NG,40),hilos([CA,BL,OC,AM,VE,NN,AZ,RO],57,82,7.5)),PM,ZA,EM));
+ var EM=1.25,PM=[1701,-66,272]; // abajo del múltiple, mirando adelante (lámina 8E-3842, vista A-A)
+ pon('MC',arma(LT,'MC BM',10,[1700,-400,0]),[-250,-30,150]);
+ pon('M1',(function(){function pl(d,z,l,m){var s=new T.Shape();[[1565+d,97-d],[1571+d,103-d],[1636-d,103-d],[1636-d,10+d*.4],[1591,-18+d],[1574+d*.5,-18+d],[1565+d,2+d*.5]].forEach(function(p,i){s[i?'lineTo':'moveTo'](p[0],p[1]);});s.closePath();var o=h.ext(s,l,m,.8);o.position.z=z;return G(o);}
+  var g=G(pl(0,283,6.4,h.SM),pl(1.6,289.6,1,NG),pl(0,290.8,6.4,h.SM),h.cyl(6.4,6,NG,[1599.2,74,282],ZA),h.cyl(3,1,h.ZN,[1599.2,74,298],ZA),h.box(44,18,5,1,NG,[1599.2,12.5,299]));
+  for(var i=0;i<12;i++){var a=i*Math.PI/6;g.add(h.rod(.6,[1599.2+Math.cos(a)*16,74+Math.sin(a)*16,297.8],[1599.2+Math.cos(a)*21,74+Math.sin(a)*21,297.8],NG,6));}
+  [[1624.6,94],[1579,-8]].forEach(function(p){g.add(h.ring(4.9,9.5,2.5,h.ZN,[p[0],p[1],299],ZA),h.cyl(6,4,h.ZN,[p[0],p[1],302],ZA,6));});return g;})(),[-120,-30,150]);
+ pon('M2',G(pone(G(h.box(44,5,44,2,NG,[0,2.5,0]),cy(17,4,13,NG,48),cy(15,13,28,NG,48),[[-17,-17],[17,-17],[-17,17],[17,17]].reduce(function(g,q){g.add(h.cyl(3.6,3,h.ZN,[q[0],6.4,q[1]],UP,6));return g;},G())),PM,XF,EM),h.tub([[1700,-66,272],[1682,-66,273],[1655,-58,279],[1630,-36,290],[1612,-14,301],[1603,6,305]],5.6,col('#a04e04',.7)),h.box(36,13,8,1,BL,[1599,12.5,305])),[-20,-30,150]);
+ pon('C13',pone(G(cy(17.5,14,46,GC,48),cy(19.5,20,32,GC,10),cy(12.5,46,58,NG,40),hilos([CA,BL,OC,AM,VE,NN,AZ,RO],57,82,7.5)),PM,XF,EM));
 
  // ================= ENCHUFES DETRÁS DE LA CABINA =================
  var PA=[2950,545,330],DA=[-.6,-.8,0];
@@ -24230,7 +24233,7 @@ var v=new Viewer(function(P,K){var T=K.T,h=K73(function(){},K,[0,0,0],10),V=h.V,
  pon('HL',G(corr([[2917.5,724,329],[2918,690,335],[2950,645,338],[3000,612,336]],10),corr([[3082.5,724,329],[3080,690,335],[3050,645,338],[3000,612,336]],10),corr([[3000,612,336],[2982,585,333],[2958,556,330]],13),corr([[3000,612,336],[3025,594,332],[3056,590,330]],13),corr([[3000,612,336],[2996,608,290],[3012,596,205],[3030,591,172],[3056,590,165]],13),amarra([3000,611,336],UP,15)),[0,190,0]);
  // 154-7540 TRANSMISIÓN
  var t1=corr([[2879,450,330],[2860,425,330],[2805,325,332],[2765,190,334],[2745,90,336],[2728,-40,352],[2690,-135,395],[2610,-225,445],[2520,-268,488],[2393,-292,520],[2160,-302,540],[1976,-300,548],[1871,-278,545],[1800,-205,505],[1752,-120,452]],13),
-  t2=corr([[1752,-120,452],[1725,-80,458],[1660,-50,478],[1560,-34,478],[1508,-30,458],[1500,-30,434]],9),
+  t2=corr([[1752,-120,452],[1790,-126,446],[1850,-112,410],[1882,-88,350],[1874,-70,298],[1842,-66,273],[1802,-66,272]],9),
   t3=corr([[1752,-120,452],[1762,-20,425],[1768,110,395],[1764,230,350],[1742,322,296],[1700,352,272],[1620,358,264],[1480,358,262]],9),H1=G(t1,t2,t3);
  sl.forEach(function(q){H1.add(corr([ade([q[1],178,233],UP,110*ES),[q[1],327,242],[q[1]+14,352,258],[q[1]+30,358,263]],5));H1.add(amarra([q[1]+32,358,264],XF,9));});
  H1.add(corr(c1[1].concat([[2545,190,330],[2610,205,336],[2690,160,337],[2752,112,335]]),6.5));
@@ -31175,6 +31178,7 @@ function busca(){var tx=llano(Q.value).trim();RE.innerHTML='';if(pega(tx).length
   if(!R.length){RE.innerHTML='<p>No está en ELÉCTRICO. Revisa el número o prueba con otra palabra.</p>';return;}
   R.slice(0,40).forEach(function(r){var s=r[2],b=document.createElement('button');b.type='button';b.innerHTML='<b>'+s.n+' · '+s.t+'</b><small>'+NOM[r[1]]+' · sistema '+sisDe(r[1],s.n).join(' y ')+'</small><small>N° de parte '+s.pn+'</small>';b.style.borderLeftColor=s.c;b.onclick=function(){RE.innerHTML='';Q.blur();abre(r[1]);if(arr[r[1]].sel)arr[r[1]].sel(s,'busca');document.getElementById('elP'+r[1]).querySelector(s.p?'.elVis':'.elFicha').scrollIntoView({behavior:'smooth',block:'start'});};RE.appendChild(b);});
   if(R.length>40){var p=document.createElement('p');p.textContent='Hay '+R.length+' resultados: escribe algo más para afinar.';RE.appendChild(p);}}
+window.E789={DAT:DAT,NOM:NOM,irA:irA}; // para el boton MOSTRAR SENSOR de CODIGOS VIMS
 // LISTA789
 (function(){var L=[];DAT.forEach(function(D,i){D.forEach(function(s){L.push({t:s.t,n:s.n,pn:s.pn,s:NOM[i]+' · '+sisDe(i,s.n).join(' y '),k:s.c==VE&&!/^(solenoide|válvula|relé|luz|luces)/i.test(s.t),ir:function(){irA(i,s.n)}});});});var AC=window.ac789Lista||{};Object.keys(AC).forEach(function(n){L.push({t:AC[n][0]+' (A/C)',n:+n,pn:AC[n][1],s:'AIRE ACONDICIONADO',k:/presión|Termostato/.test(AC[n][0]),ir:function(){abre(4);window.ac789(+n);}});});window.listaElec(Q.parentNode,L);})();
 Q.addEventListener('input',busca);Q.addEventListener('keydown',function(e){if(e.key=='Enter'){busca();var b=RE.querySelector('button');if(b)b.click();}});
@@ -31723,6 +31727,87 @@ window.ver793=function(m,c,f){location.hash='cod793';setTimeout(function(){$('mi
   window.addEventListener('online',revisar);
 })();
 </script>
+<!-- MOSTRAR-SENSOR INI (02-01-2027): boton en CODIGOS VIMS que lleva al sensor en ELECTRICO, y boton para volver que solo sale si se entro por ahi. NO BORRAR -->
+<style>
+.mSen{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px!important}
+.mSen button{flex:1 1 220px;padding:12px 14px!important;border:2px solid #0b1220;border-radius:12px;background:linear-gradient(135deg,#ff8c1a,#ffb020);color:#0b1220;font:800 17px/1.2 Arial,sans-serif;letter-spacing:.5px;text-align:center;cursor:pointer;box-shadow:0 3px 0 #8a4a10}
+.mSen button small{display:block;margin-top:4px!important;font:700 13px/1.25 Arial,sans-serif;letter-spacing:0;color:#0b1220}
+.mSen p{margin:0;font-size:13px;opacity:.8}
+#mSenV{position:fixed;left:0;right:0;top:0;z-index:90000;display:none;align-items:center;gap:10px;padding:8px 10px;background:#0b1220;border-bottom:3px solid #ff8c1a;box-shadow:0 3px 12px rgba(0,0,0,.5)}
+#mSenV button{flex:0 0 auto;padding:10px 14px;border:0;border-radius:22px;background:linear-gradient(135deg,#ff8c1a,#ffb020);color:#0b1220;font:800 15px/1.15 Arial,sans-serif;cursor:pointer}
+#mSenV span{min-width:0;color:#fff;font:700 13px/1.25 Arial,sans-serif}
+@media(max-width:600px){#mSenV{flex-direction:column;align-items:stretch;gap:5px;padding:6px 8px}#mSenV span{text-align:center;font-size:12px}}
+body.mSenOn #s-electrico,body.mSenOn #s-elec773,body.mSenOn #s-elec793{padding-top:84px!important}
+body.mSenOn #s-electrico .elVis,body.mSenOn #s-electrico .elFicha,body.mSenOn #e3v,body.mSenOn #e3f,body.mSenOn #e7vis,body.mSenOn #e7v2{scroll-margin-top:84px}
+</style>
+<div id="mSenV"><button type="button">◀ VOLVER A CÓDIGOS VIMS</button><span></span></div>
+<script>
+(function(){
+ // ===== 789-C: [pestaña,número del dibujo]. Los códigos que ya están en la ficha del sensor se leen solos
+ var X789={'027-0190':'0,9','116-0190':'0,9','116-0700':'1,5','116-0701':'1,1','116-0702':'1,8','116-0704':'1,17','027-0168':'1,25','027-0269':'1,25','027-0967':'1,25','027-1326':'1,25','036-0296':'1,25','049-0296':'1,25','116-0296':'1,25','116-0168':'2,28','116-0269':'2,28','116-0967':'2,28','116-1326':'2,28','049-0533':'2,28','049-0041':'2,52','049-0817':'2,52','027-0800':'2,52','036-0800':'2,52','116-0800':'2,52','049-0819':'2,48','049-0821':'2,48','049-0833':'2,31 2,32'};
+ // parámetros del VIMS (los que salen al buscar un evento por su mensaje)
+ var P789={100:'0,8',101:'0,15',103:'0,15',105:'0,1',106:'0,14',107:'0,14 0,13',108:'0,13',109:'0,1',110:'0,7',112:'0,7',122:'0,12',123:'2,37',130:'0,10',131:'0,5',132:'0,5',133:'0,3',134:'0,11',135:'0,6',137:'2,43',138:'2,42',144:'0,4',145:'0,1',146:'0,1',147:'0,3',171:'0,5',485:'0,4 0,5',907:'0,5',790:'0,2',
+  231:'2,5',327:'2,5',232:'2,3',328:'2,3',234:'2,6 2,7',513:'2,6 2,7',235:'2,4',325:'2,4',305:'1,5',349:'1,5',306:'1,8',351:'1,8',366:'1,8',310:'1,21',311:'1,2',312:'1,22',313:'1,4',314:'1,4',341:'1,26',350:'1,3',362:'1,3',355:'1,1',356:'1,19',357:'1,20',303:'1,19 1,20',365:'1,19 1,20',374:'1,16',453:'1,16',376:'1,17',
+  418:'2,1',419:'2,2',436:'2,30 2,32',437:'2,29 2,31',450:'2,29 2,30',464:'2,29 2,30',451:'2,31 2,32',465:'2,31 2,32',455:'2,29 2,30 2,31 2,32',460:'2,29',461:'2,31',462:'2,30',463:'2,32',441:'2,40',442:'2,39',444:'2,38',452:'2,12',550:'2,12',456:'2,9 2,10 2,11',466:'2,8',493:'2,8',505:'1,23 1,24',712:'1,23 1,24',524:'2,24',
+  708:'1,7',724:'1,7',726:'1,7',727:'1,6',710:'2,33 2,34',711:'2,35 2,36',720:'2,33',721:'2,35',722:'2,34',723:'2,36',728:'2,33 2,34 2,35 2,36',729:'2,33 2,34 2,35 2,36',751:'1,14',791:'2,41'};
+ var E789={17:'0,6',21:'0,13 0,14',35:'0,11',38:'0,6',71:'0,10',72:'0,10',73:'0,4 0,5',74:'0,4 0,5',92:'0,1',93:'0,1',95:'0,12',100:'0,5',101:'0,3',190:'0,8',272:'0,2 0,15'};
+ // ===== 773-F y 793F: lo que no viene en la ficha del sensor. Claves: MID-CID o E+evento
+ var X773={'27-707':'','27-708':'','116-607':'323','116-608':'324','27-701':'412 413','81-191':'412 413','87-191':'412 413','161-1251':'24','122-1251':'24','36-41':'10','36-262':'10','116-41':'572','116-262':'572','116-1482':'572','87-41':'571','87-1482':'571','27-269':'571','161-254':'574','122-254':'574','122-168':'574','122-269':'574','87-1960':'504','49-267':'103','39-2683':'517','263-3':'11','263-8':'12','263-91':'515',
+  E96:'19',E155:'401',E119:'225',E172:'6',E179:'24',E237:'221 222 223 224',E2126:'221 222 223 224',E284:'304',E330:'412 413',E667:'412 413',E361:'1',E362:'8 7',E360:'5',E363:'17',E390:'18',E539:'2',E542:'205',E617:'104',E768:'104',E620:'106',E621:'228',E663:'228',E765:'403',E875:'101 24',E876:'101 24',E1003:'310',E1004:'305 306'};
+ var N773=[[/^modulo de control del motor/,'10'],[/^modulo de control del chasis/,'571'],[/^control de freno/,'572'],[/^modulo principal del vims|^sistema de monitoreo de carga/,'573']];
+ var X793={'116-607':'195','116-608':'202','134-3317':'158','134-3318':'162','134-3319':'157','134-3320':'160','134-3321':'159','134-3322':'163','134-3323':'161','134-3324':'164','134-3329':'158','134-3330':'162','134-3331':'157','134-3332':'160','134-3333':'159','134-3334':'163','134-3335':'161','134-3336':'164',
+  '36-41':'281','36-262':'281','36-168':'281','36-253':'281','36-268':'281','36-254':'281','36-99':'299 296','36-291':'228','36-267':'322','49-267':'322','116-269':'99','116-1482':'99','81-262':'101','49-41':'16 17','87-420':'6-R3','36-2417':'232 233','36-545':'232 233','36-546':'232 233','27-627':'193 200','116-627':'193 200','27-701':'213 214','116-701':'213 214','122-1251':'280','161-1251':'280','161-4682':'37','87-1022':'251','116-2671':'316','36-1834':'86','49-371':'226','49-457':'190 192 197 199','49-830':'190 197','49-833':'192 199','116-711':'218 223',
+  '263-91':'12','263-94':'301','263-98':'300','263-100':'296','263-101':'292','263-102':'310','263-105':'308','263-107':'185','263-109':'293','263-110':'294','263-111':'189','263-157':'305','263-171':'174','263-174':'304','263-175':'297','263-190':'312','263-1208':'299','263-1381':'302','263-2809':'186','263-2810':'187','263-2811':'188',
+  E155:'211',E766:'270',E765:'271',E877:'212',E762:'212',E531:'210 246 256',E330:'213 214',E664:'258 265',E1388:'84',E1403:'84',E2269:'204',E541:'204',E1561:'203',E1363:'179',E662:'179',E38:'294',E17:'294',E199:'294',E361:'294',E71:'300',E72:'300',E171:'300',E73:'299 296',E74:'299 296',E99:'299 296',E86:'190',E87:'197',E88:'192',E89:'199',E90:'181',E96:'301',E198:'301',E101:'292',E1036:'292',E583:'185',E584:'186',E585:'187',E586:'188',E272:'185 186 187 188',E119:'183',E190:'312',E362:'312',E360:'296',E100:'296',E245:'313',E246:'311',E323:'311',E194:'311 313',E21:'311 313',E278:'311 313',E2163:'311 313',E197:'297',E98:'153 264',E233:'153 264',E95:'303 301',E390:'303 301',E232:'184',E239:'193',E240:'200',E237:'191 198 194 201',E2126:'191 198 194 201',E334:'175',E521:'175',E363:'304',E396:'305',E398:'305',E1220:'305',E1069:'305',E770:'306',E542:'206',E543:'206',E582:'180',E650:'180',E595:'244',E620:'268',E621:'176',E663:'176',E627:'193 200',E2344:'193 200',E645:'247',E647:'243',E648:'243',E649:'250',E652:'203',E528:'203',E525:'178',E526:'178',E527:'178',E661:'177',E1651:'177',E665:'253 254',E678:'252',E680:'261 262',E179:'280',E875:'280',E876:'280',E1331:'213 214 195 202',E1633:'190 197',E1004:'242',E1044:'309 310',E1228:'307 308',E539:'308',E1130:'307',E2079:'191',E2080:'198',E2081:'194',E2082:'201',E2112:'293',E2141:'269',E2142:'205',E2143:'189 257',E1129:'302',E2172:'302',E540:'298',E2089:'317',E1569:'303'};
+ delete X793.E1633; // compara ruedas delanteras: no hay sensor de velocidad delantero en el dibujo
+ var N793=[[/^modulo de control del motor \(ecm/,'281'],[/^modulo de control del chasis/,'100'],[/^control de freno/,'99'],[/^control de la transmision/,'101'],[/^modulo principal del vims/,'16 17']];
+ var NOHER=/voltaje|enlace de datos|suministro|ubicacion|modulo|calibracion|retorno|aplicacion|parametro/; // nombres generales: no se heredan de otro módulo
+ function llano(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+ function esc(s){return String(s).replace(/[&<>"]/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})}
+ function lista(s){return s?String(s).split(' '):[]}
+ var IDX={};
+ function indice(q){if(IDX[q])return IDX[q];var I={c:{},n:{},nom:{}};function pon(k,n){var a=I.c[k]||(I.c[k]=[]);if(a.indexOf(n)<0)a.push(n)}
+  if(q=='789'){E789X().DAT.forEach(function(D,p){D.forEach(function(s){var m=/MID (\d+) ·/.exec(s.k),mi=m?m[1]:['036','027'][p];if(!mi)return;(String(s.k).replace(/MID \d+/,'').match(/E?\d+/g)||[]).forEach(function(c){if(c[0]!='E')pon(mi+'-'+('000'+c).slice(-4),p+','+s.n)})})})}
+  else{var W=q=='773'?[window.E773.D2]:[window.E793.D,window.E793.D2];W.forEach(function(D){Object.keys(D).forEach(function(n){(D[n][6]||[]).forEach(function(c){pon(Array.isArray(c)?c[0]+'-'+c[1]:'36-'+c,n)})})});
+   var N=q=='773'?C773N:C793N,R=q=='773'?C773R:C793R;R.forEach(function(r){var e=r[1]=='e',k=e?'E'+r[2]:r[0]+'-'+r[2];I.nom[k]=N[r[4]];if(!e&&I.c[k]){var x=llano(N[r[4]]),a=I.n[x]||(I.n[x]=[]);I.c[k].forEach(function(n){if(a.indexOf(n)<0)a.push(n)})}})}
+  return IDX[q]=I}
+ function E789X(){return window.E789||{DAT:[]}}
+ // devuelve los sensores de un código (k = MID-CID) o evento (k = E+número)
+ function busca(q,k){var I=indice(q);if(q=='789')return lista(X789[k]).concat(X789[k]?[]:I.c[k]||[]);
+  var X=q=='773'?X773:X793,Z=q=='773'?N773:N793;if(k in X)return lista(X[k]);if(I.c[k])return I.c[k];if(k[0]=='E')return [];
+  var x=llano(I.nom[k]),r=Z.filter(function(z){return z[0].test(x)})[0];if(r)return lista(r[1]);
+  var iny=/^inyector del cilindro(?: n°)? 0*(\d+)$/.exec(x);if(iny&&q=='793'&&+iny[1]<17)return [+iny[1]%2?'285':'284'];if(iny&&q=='773'&&+iny[1]<13)return [+iny[1]%2?'11':'12'];
+  return NOHER.test(x)?[]:I.n[x]||[]}
+ function dato(q,n){if(q=='789'){var a=n.split(','),s=(E789X().DAT[a[0]]||[]).filter(function(o){return o.n==a[1]})[0];return s&&[s.n,s.t]}
+  var D=q=='773'?window.E773.D2[n]:window.E793.D[n]||window.E793.D2[n];return D&&[n,D[0]]}
+ window.sensorDe={busca:busca,dato:dato,P789:P789,E789:E789};
+ // ===== botón en el resultado
+ function pone(q,card,L,cod){if(card.querySelector('.mSen'))return;var d=document.createElement('div');d.className='mSen';L=L.filter(function(n,i){return L.indexOf(n)==i&&dato(q,n)});
+  d.innerHTML=L.length?L.map(function(n){var s=dato(q,n);return '<button type="button" data-q="'+q+'" data-s="'+n+'" data-k="'+esc(cod)+'">📍 MOSTRAR SENSOR<small>'+s[0]+' · '+esc(s[1])+'</small></button>'}).join(''):'<p>Este código no tiene un sensor marcado en el dibujo eléctrico.</p>';
+  (card.querySelector('.c')||card).appendChild(d)}
+ function revisa(q,R){if(!R.firstChild)return;[].forEach.call(R.querySelectorAll('.card.cid'),function(c){var h=c.querySelector('h3'),t=h?h.textContent:'',m,av=c;
+  if(!/QUÉ COMPONENTE|LO QUE DICE LA PANTALLA|QUÉ PASÓ/.test(t)||c.querySelector('.mSen'))return;
+  while(av&&!(av.classList.contains('aviso')&&/^(Código|Evento)/.test(av.textContent)))av=av.previousElementSibling;var a=av?av.textContent:'';
+  if(q=='789'){if(/LO QUE DICE/.test(t)){var tx=R.textContent,e=/código de evento E0*(\d+)/.exec(tx),p=/Escribe (\d+)/.exec(tx),n=/^Evento (.+?)(?: · CAEX|\. Confirma)/.exec(a);pone(q,c,lista(e?E789[+e[1]]:p?P789[+p[1]]:''),'Evento '+(n?n[1]:''));return}
+   m=/(\d{3})-(\d{4})-(\d+)/.exec(a);if(m)pone(q,c,busca(q,m[1]+'-'+m[2]),'Código '+m[0]);return}
+  if(/QUÉ PASÓ/.test(t)){m=/EVENTO E(\d+)/.exec(t);if(m)pone(q,c,busca(q,'E'+m[1]),'Evento E'+m[1]);return}
+  m=/(\d+)-(\d+)-(\d+)/.exec(a);if(m)pone(q,c,busca(q,+m[1]+'-'+ +m[2]),'Código '+m[0])})}
+ [['789','res'],['773','res7'],['793','resn']].forEach(function(x){var R=document.getElementById(x[1]);if(!R)return;new MutationObserver(function(){try{revisa(x[0],R)}catch(e){console.warn('mostrar sensor',e)}}).observe(R,{childList:true})});
+ // ===== ir al dibujo y volver
+ var COD={'789':'codigos','773':'cod773','793':'cod793'},ELE={'789':'electrico','773':'elec773','793':'elec793'},B=document.getElementById('mSenV'),va=null;
+ function quita(){va=null;B.style.display='none';document.body.classList.remove('mSenOn')}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mSen button');if(!b)return;var q=b.dataset.q,n=b.dataset.s,s=dato(q,n);
+  va={q:q,card:b.closest('.card')};B.lastChild.textContent=b.dataset.k+' → '+s[0]+' · '+s[1];B.style.display='flex';document.body.classList.add('mSenOn');location.hash=ELE[q];
+  setTimeout(function(){if(q=='789'){var a=n.split(',');window.E789.irA(+a[0],+a[1])}else if(q=='773')window.E773.ir2(n);else if(window.E793.D[n]){window.E793.tab(0);window.E793.sel(n,'e7vis')}else window.E793.ir2(n,'e7v2')},200);
+  var yo=va;[1100,2000,3200,4600].forEach(function(ms){setTimeout(function(){if(va===yo&&!yo.toco)centra(ELE[yo.q])},ms)})});
+ ['touchstart','wheel','mousedown'].forEach(function(n){window.addEventListener(n,function(){if(va)va.toco=1},{passive:true,capture:true})}); // si la persona ya mueve la pantalla, no se la movemos
+ // deja el número rojo a la vista si quedó fuera de la pantalla o bajo la barra
+ function centra(h){var x=[].filter.call(document.querySelectorAll('#s-'+h+' .num.on'),function(b){return b.offsetWidth&&b.style.display!='none'})[0];if(!x)return;var r=x.getBoundingClientRect(),a=B.offsetHeight;if(r.top<a+50||r.bottom>innerHeight-70)window.scrollBy(0,(r.top+r.bottom)/2-(innerHeight+a)/2)}
+ B.firstChild.onclick=function(){var v=va;quita();if(!v)return;location.hash=COD[v.q];setTimeout(function(){if(v.card&&v.card.isConnected)v.card.scrollIntoView({block:'start'})},120)};
+ window.addEventListener('hashchange',function(){if(va&&location.hash!='#'+ELE[va.q])quita()});
+})();
+</script>
+<!-- MOSTRAR-SENSOR FIN -->
 <!-- CUADRITO CON EL NOMBRE DEL SENSOR (27-12-2026): sale al lado del numero rojo en los tres ELECTRICOS. NO BORRAR -->
 <style>
 #s-electrico .num.on,#s-elec793 .num.on,#s-elec773 .num.on{background:#d8232a!important;color:#fff!important;opacity:1!important;border-style:solid!important;z-index:6}
