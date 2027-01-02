@@ -30812,7 +30812,7 @@ var S=[
 {n:14,t:'Temperatura de escape izquierdo',pn:'163-7882',p:[6740,986,-235],d:[0,0,-1],c:NA,co:'J30/P30 (plano: A-C9)',e:'P2-25',w:'F703-GY',m:M8,k:'827',u:'Arriba, lado izquierdo, en el escape antes del turbo'},
 {n:15,t:'Presión de admisión del turbo derecho',pn:'161-9926',p:[7600,1000,440],d:[0,1,0],c:AZ,co:'J25/P25 (plano: A-C14)',e:'P2-2',w:'F714-PK',m:M5,k:'275',u:'Adelante, arriba, lado derecho. Lo marcado es el conector (posición aproximada). El izquierdo, J28 y P2-14, sale SIN USO en el plano de tu camión'},
 {n:16,t:'Toma de calibración de sincronización',pn:'Sin número en lo revisado',p:[4990,40,400],d:[0,0,1],c:MO,co:'J26/P26 (plano: A-C43), 2 pines',e:'P1-18 y P1-12',w:'F723-PK y F724-PU',m:'Sensor de calibración: 110 a 200 Ω entre 1 y 2 · más de 6,0 V CA en ralentí',k:'261',u:'Atrás, lado derecho, en la caja del volante (posición aproximada)'},
-{n:17,t:'Alternador',pn:'9X-7803 (reemplazo 197-8820)',p:[7480,357,805],d:[0,0,1],c:AM,co:'Borne B+ y terminal R (plano: A-C21 con F-C4)',e:'Terminal R: módulo sin confirmar',w:'109-OR (positivo) y 403-GN (terminal R)',m:'Motor andando: 27 a 28 V entre el borne B+ y tierra · motor detenido: lo mismo que las baterías, unos 25 V',k:'168',u:'Adelante, lado derecho del motor'},
+{n:17,t:'Alternador',pn:'9X-7803 (reemplazo 197-8820)',p:[7480,357,805],d:[0,0,1],c:MO,co:'Borne B+ y terminal R (plano: A-C21 con F-C4)',e:'Terminal R: módulo sin confirmar',w:'109-OR (positivo) y 403-GN (terminal R)',m:'Motor andando: 27 a 28 V entre el borne B+ y tierra · motor detenido: lo mismo que las baterías, unos 25 V',k:'168',u:'Adelante, lado derecho del motor'},
 {n:18,t:'ECM del motor',pn:'132-8900',p:[7710,386,650],d:[0,0,1],c:MO,co:'J1/P1 y J2/P2, 40 pines cada uno',e:'P1 y P2',w:'Arnés del motor 223-9126',m:'Corriente del módulo con la llave puesta: lo mismo que las baterías, de 24 a 28 V',k:'Los del MID 36 que no tienen sensor propio',u:'Adelante, lado derecho del motor, arriba de la bomba de agua'}];
 S.forEach(function(s){var c=PR[s.n];if(c)s.pr=s.c==AZ?[[c,'03','FMI 03'],[c,'04','FMI 04']]:[[c,'','VER PRUEBA']];});
 // ===== TRANSMISIÓN Y CHASIS (MID 027). p = mm del 3D del SIS; x = números antiguos o de reemplazo, solo para el buscador; ap = posición aproximada
@@ -31739,9 +31739,9 @@ window.ver793=function(m,c,f){location.hash='cod793';setTimeout(function(){$('mi
 <!-- MOSTRAR-SENSOR INI (02-01-2027): boton en CODIGOS VIMS que lleva al sensor en ELECTRICO, y boton para volver que solo sale si se entro por ahi. NO BORRAR -->
 <style>
 .mSen{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px!important}
-.mSen button{flex:1 1 220px;padding:12px 14px!important;border:2px solid #0b1220;border-radius:12px;background:linear-gradient(135deg,#ff8c1a,#ffb020);color:#0b1220;font:800 17px/1.2 Arial,sans-serif;letter-spacing:.5px;text-align:center;cursor:pointer;box-shadow:0 3px 0 #8a4a10}
-.mSen button small{display:block;margin-top:4px!important;font:700 13px/1.25 Arial,sans-serif;letter-spacing:0;color:#0b1220}
-.mSen p{margin:0;font-size:13px;opacity:.8}
+.mSen button{flex:1 1 260px;padding:16px 12px!important;border:3px solid #fff;border-radius:12px;background:linear-gradient(135deg,#ff8c1a,#ffb020);color:#0b1220;font:900 24px/1.15 Arial,sans-serif;letter-spacing:.5px;text-align:center;cursor:pointer;box-shadow:0 4px 0 #8a4a10,0 0 16px rgba(255,140,26,.65)}
+.mSen button small{display:block;margin-top:6px!important;font:800 18px/1.25 Arial,sans-serif;letter-spacing:0;color:#0b1220}
+.mSen p{margin:0;font-size:15px;opacity:.9}
 #mSenV{position:fixed;left:0;right:0;top:0;z-index:90000;display:none;align-items:center;gap:10px;padding:8px 10px;background:#0b1220;border-bottom:3px solid #ff8c1a;box-shadow:0 3px 12px rgba(0,0,0,.5)}
 #mSenV button{flex:0 0 auto;padding:10px 14px;border:0;border-radius:22px;background:linear-gradient(135deg,#ff8c1a,#ffb020);color:#0b1220;font:800 15px/1.15 Arial,sans-serif;cursor:pointer}
 #mSenV span{min-width:0;color:#fff;font:700 13px/1.25 Arial,sans-serif}
