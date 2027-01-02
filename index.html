@@ -31736,11 +31736,17 @@ window.ver793=function(m,c,f){location.hash='cod793';setTimeout(function(){$('mi
 #mSenV{position:fixed;left:0;right:0;top:0;z-index:90000;display:none;align-items:center;gap:10px;padding:8px 10px;background:#0b1220;border-bottom:3px solid #ff8c1a;box-shadow:0 3px 12px rgba(0,0,0,.5)}
 #mSenV button{flex:0 0 auto;padding:10px 14px;border:0;border-radius:22px;background:linear-gradient(135deg,#ff8c1a,#ffb020);color:#0b1220;font:800 15px/1.15 Arial,sans-serif;cursor:pointer}
 #mSenV span{min-width:0;color:#fff;font:700 13px/1.25 Arial,sans-serif}
-@media(max-width:600px){#mSenV{flex-direction:column;align-items:stretch;gap:5px;padding:6px 8px}#mSenV span{text-align:center;font-size:12px}}
+@media(max-width:600px){#mSenV{flex-wrap:wrap;gap:5px;padding:6px 8px}#mSenV button{flex:1 1 0;padding:8px 6px;font-size:13px}#mSenV span{flex:1 1 100%;text-align:center;font-size:12px}}
 body.mSenOn #s-electrico,body.mSenOn #s-elec773,body.mSenOn #s-elec793{padding-top:84px!important}
 body.mSenOn #s-electrico .elVis,body.mSenOn #s-electrico .elFicha,body.mSenOn #e3v,body.mSenOn #e3f,body.mSenOn #e7vis,body.mSenOn #e7v2{scroll-margin-top:84px}
+#mSenV .mMed{background:#ffcd11}
+#mSenM{margin:14px 0;padding:14px;border:2px solid #ff8c1a;border-radius:12px;background:#14202e;color:#eef3f8;font:16px/1.45 Arial,sans-serif;text-align:left;overflow-wrap:anywhere}
+#mSenM h3{margin:0 0 6px;color:#ffb020;font:800 19px/1.25 Arial,sans-serif}#mSenM h4{margin:16px 0 6px;color:#ffcd11;font:800 16px/1.25 Arial,sans-serif;letter-spacing:.3px}
+#mSenM p{margin:4px 0}#mSenM ol,#mSenM ul{margin:4px 0 4px 22px}#mSenM li{margin:3px 0}#mSenM .sb{font-size:13px;color:#b7c4d2}
+#mSenM .mF{display:flex;gap:10px;margin:8px 0;padding:10px;border-radius:10px;background:#1d2d40}#mSenM .mF>div{min-width:0}#mSenM .mF i{flex:0 0 28px;height:28px;border-radius:50%;background:#ffcd11;color:#111;font:800 15px/28px Arial,sans-serif;text-align:center}
+#mSenM .ok{color:#7be29a}#mSenM .no{color:#ffc48a}#mSenM svg{max-width:100%;height:auto}
 </style>
-<div id="mSenV"><button type="button">◀ VOLVER A CÓDIGOS VIMS</button><span></span></div>
+<div id="mSenV"><button type="button">◀ VOLVER A CÓDIGOS VIMS</button><button type="button" class="mMed">CÓMO MEDIRLO ▼</button><span></span></div>
 <script>
 (function(){
  // ===== 789-C: [pestaña,número del dibujo]. Los códigos que ya están en la ficha del sensor se leen solos
@@ -31793,16 +31799,102 @@ body.mSenOn #s-electrico .elVis,body.mSenOn #s-electrico .elFicha,body.mSenOn #e
   if(/QUÉ PASÓ/.test(t)){m=/EVENTO E(\d+)/.exec(t);if(m)pone(q,c,busca(q,'E'+m[1]),'Evento E'+m[1]);return}
   m=/(\d+)-(\d+)-(\d+)/.exec(a);if(m)pone(q,c,busca(q,+m[1]+'-'+ +m[2]),'Código '+m[0])})}
  [['789','res'],['773','res7'],['793','resn']].forEach(function(x){var R=document.getElementById(x[1]);if(!R)return;new MutationObserver(function(){try{revisa(x[0],R)}catch(e){console.warn('mostrar sensor',e)}}).observe(R,{childList:true})});
+ // ===== COMO MEDIR (02-01-2027): que pasa, que puede ser y cuanto debe dar, junto al dibujo del sensor. NO BORRAR
+ function hueca(x){var d=document.createElement('div');d.innerHTML=x;[].forEach.call(d.querySelectorAll('.mSen,button,input,textarea,select'),function(e){e.parentNode.removeChild(e)});[].forEach.call(d.querySelectorAll('[id]'),function(e){e.removeAttribute('id')});return d.innerHTML}
+ // tarjetas del mismo resultado (hasta el próximo código, si salieron varios módulos)
+ function tarjetas(card){var T={},a=card,x=[card];while((a=a.previousElementSibling)&&!a.classList.contains('aviso'))x.push(a);a=card;while((a=a.nextElementSibling)&&!(a.classList.contains('aviso')&&/^(Código|Evento)/.test(a.textContent)))x.push(a);
+  x.forEach(function(c){var h=c.querySelector&&c.querySelector('h3'),b=h&&c.querySelector('.c');if(!b)return;var t=h.textContent,k=/PRUEBA GUIADA/.test(t)?'guia':/CAUSAS/.test(t)?'causas':/FALSA ALARMA/.test(t)?'falsa':/QUÉ HACER/.test(t)?'hacer':/TIPO DE FALLA/.test(t)?'fmi':/QUÉ PASÓ|LO QUE DICE/.test(t)?'paso':'';if(k&&!T[k])T[k]=hueca(b.innerHTML)});return T}
+ function pieza(q,n){var o={q:q,n:n,w:[]};
+  if(q=='789'){var a=n.split(','),s=E789X().DAT[a[0]].filter(function(z){return z.n==a[1]})[0],x=s.t+' '+s.m;o.s=s;o.t=s.t;o.p=+a[0];
+   o.k=/^ECM|módulo principal/i.test(s.t)?'otro':/solenoide|bobinas|relé/i.test(s.t)?'sol':/^(Luz|Luces|Alarma|Centro|Teclado|Conjunto|Velocímetro)/.test(s.t)?'otro':/A-B:|Alimentación:/.test(s.m)?'act':/contacto/i.test(x)||/interruptor|rejilla|filtro|sobrecarrera/i.test(s.t)?'sw':'otro';return o}
+  var d=q=='773'?window.E773.D2[n]:window.E793.D[n]||window.E793.D2[n];o.d=d;o.t=d[0];o.mot=q=='793'&&!!window.E793.D[n];
+  o.w=d[5].filter(function(z){return z[1]&&!/sin cable|malla/i.test(z[3])}).map(function(z){return {p:z[0],c:z[1]+' '+(z[2]=='cafe'?'café':z[2]||''),f:z[3],a:z[4]||''}});
+  function h(r){return o.w.filter(function(z){return r.test(z.f)})}o.h=h;
+  var v=h(/^Corriente (5|8|10|24) V/)[0],se=h(/^Señal$/)[0];
+  o.k=d[2]=='I'?'iny':h(/^Señal [+−]$/).length==2?'vel':/^(solenoide)/i.test(o.t)||h(/bobina (izq|der)/i).length?'sol':v&&se&&h(/Retorno|Tierra/).length?'act':se&&/sensor/i.test(o.t)?(/nivel/i.test(o.t)?'niv':'pas'):/^(interruptor|presostato)/i.test(o.t)&&h(/Señal|Contacto/).length?'sw':'otro';
+  if(v)o.v=/(\d+) V/.exec(v.f)[1];return o}
+ var NK={act:'sensor con corriente propia (3 cables)',pas:'sensor de temperatura de 2 cables',niv:'sensor de nivel de 2 cables',vel:'sensor de velocidad de 2 cables',sw:'interruptor',sol:'solenoide (bobina)',iny:'inyectores',otro:'componente eléctrico'};
+ function pasa(f,k,T,ev){var sol=k=='sol'||k=='iny',sw=k=='sw',S={
+   0:['El módulo está recibiendo bien el dato, pero el valor está <b>más alto de lo normal</b>. Lo más probable es que la condición sea <b>real</b> y que el sensor esté haciendo su trabajo.',['La condición es real (temperatura, presión o velocidad alta)','Sensor que marca mal','Enchufe con humedad o sulfato que cambia la lectura']],
+   1:['El módulo está recibiendo bien el dato, pero el valor está <b>más bajo de lo normal</b>. Lo más probable es que la condición sea <b>real</b>: revisa nivel, fugas o presión antes de cambiar el sensor.',['La condición es real (falta nivel, fuga o presión baja)','Sensor que marca mal','Enchufe con humedad o sulfato que cambia la lectura']],
+   2:['La señal <b>aparece y desaparece</b> o no tiene sentido. Casi siempre es un contacto malo, no el componente.',['Enchufe suelto o pin abierto','Cable quebrado por dentro que se corta con la vibración','Roce del arnés contra el bastidor o el motor','Componente que falla a ratos']],
+   3:[sol?'El módulo ve <b>voltaje de más</b> en el cable de la bobina. Pasa cuando ese cable toca otro que tiene corriente, o la bobina está en corto.':'Al módulo le llega un <b>voltaje demasiado alto</b> por el cable de señal. Casi siempre es un <b>circuito abierto</b>: el módulo quedó sin conexión con el sensor.',sol?['Cable de la bobina tocando un cable con corriente','Bobina en corto','Agua en el enchufe']:['Enchufe suelto, sulfatado o con agua','Cable de señal cortado','Cable de retorno cortado','Sensor malo por dentro','Cable de señal tocando uno con corriente']],
+   4:[sol?'El módulo ve <b>casi cero voltios</b> en el cable de la bobina: está tocando tierra.':'Al módulo le llegan <b>casi cero voltios</b> por el cable de señal: algo lo está llevando a tierra.',sol?['Cable pelado tocando el bastidor','Bobina en corto contra su cuerpo','Agua en el enchufe']:['Cable de señal pelado tocando tierra o el retorno','Sensor en corto por dentro','Agua en el enchufe']],
+   5:['El módulo manda la orden, pero <b>no pasa corriente</b>: el circuito está abierto.',['Enchufe suelto o sulfatado','Cable de corriente o de retorno cortado','Bobina cortada por dentro']],
+   6:['Está pasando <b>demasiada corriente</b>: hay un corto.',['Cable de corriente pelado tocando tierra','Bobina en corto','Agua en el enchufe']],
+   7:['La parte eléctrica responde, pero <b>el mecanismo no hace lo que se le pide</b>.',['Pieza mecánica trabada o gastada','Falta de presión de aceite o de aire','Válvula pegada con suciedad']],
+   8:['La señal llega, pero con una <b>frecuencia fuera de lo normal</b>.',['Punta del sensor sucia, golpeada o muy separada','Enchufe flojo','Cable que se corta a ratos','Falta la corriente del sensor','Sensor malo']],
+   9:['Al módulo <b>no le llegan los datos a tiempo</b> por la red.',['Cable de la red de datos cortado o en corto','Módulo sin corriente o sin tierra','Enchufe del módulo flojo']],
+   10:['El valor <b>cambia más rápido de lo posible</b>. Es típico de un contacto que se corta.',['Enchufe flojo','Cable quebrado por dentro','Sensor que falla a ratos']],
+   11:['El módulo sabe que hay una falla, pero <b>no puede decir de qué tipo</b>. Mide todo el circuito en orden.',['Enchufe o cable malo','Componente malo','Falla mecánica del sistema']],
+   12:['El módulo cree que <b>el componente está malo por dentro</b>.',['Componente malo','Corriente o tierra mala del componente','Enchufe flojo']],
+   13:['El componente está <b>fuera de calibración</b>.',['Falta calibrar después de un cambio','Sensor corrido o mal montado']],
+   18:['Falla la <b>corriente que el módulo le entrega al sensor</b>.',['Otro sensor del mismo cable en corto','Cable de corriente cortado o pelado','Módulo malo (lo último)']],
+   21:['El dato está <b>corrido</b>: el sensor no llega a marcar lo que debe.',['Sensor malo','Conducto del sensor tapado','Enchufe o cable con resistencia']]};
+  if(f===null)return [(T.paso||'')+'<p>Es un <b>evento</b>: avisa algo que está pasando de verdad en el camión. El sensor marcado es el que lo detecta. Primero confirma la condición con un instrumento y después sospecha del sensor.</p>',T.causas||'',sw?['Condición real','Interruptor pegado o malo','Cable cortado o tocando tierra']:['Condición real','Sensor que marca mal','Enchufe o cable malo']];
+  var s=S[f];return [(s?'<p>'+s[0]+'</p>':'')+(T.fmi&&!s?T.fmi:''),T.causas||'',s?s[1]:['Enchufe suelto, sulfatado o con agua','Cable cortado o pelado','Componente malo']]}
+ function pin(z){return 'pin <b>'+z.p+'</b> (cable '+z.c+')'}
+ function filas(o,f){var R=[],h=o.h,x=function(a,b,c,d){R.push([a,b,c,d])};
+  if(o.q=='789'){var s=o.s,cab='cable '+s.w+', pin '+s.e;
+   if(o.k=='act')x('Corriente y señal del sensor','Desenchufa el sensor. Llave puesta. Mide en el enchufe del arnés entre A y B. Después enchúfalo y mide la señal entre C y B.',s.m,'Sin corriente entre A y B: cable cortado, o un sensor del mismo cable en corto. Con corriente buena y señal pegada: sensor malo.');
+   else if(o.k=='sw'){x('Contacto del interruptor','Llave cortada. Desenchúfalo y mide con el tester en ohmios entre sus dos cables, antes y después de accionarlo.',s.m+'. Cerrado: menos de 5 Ω. Abierto: el tester marca OL','Si no cambia nunca, el interruptor está malo o pegado.');x('Cable hasta el módulo','Con el interruptor desenchufado, une un momento los dos cables en el enchufe del arnés y mira el estado en Cat ET.','El estado cambia al unirlos','Si cambia, el cable está bueno y el malo es el interruptor. Si no cambia, está cortado el cable ('+cab+').')}
+   else x('Referencia del componente','Mide según el plano: '+cab+'.',s.m,'Si no da, revisa primero el enchufe y después el cable.');
+   return R}
+  if(o.k=='act'){var v=h(/^Corriente \d+ V/)[0],r=h(/Retorno|Tierra/)[0],c=h(/^Señal$/)[0],de=o.mot&&o.d[2]!='S'?o.v+',0 ± 0,2 V':'unos '+o.v+' V'+(o.v=='24'?' (lo mismo que las baterías)':'');
+   x('Corriente que llega al sensor','Desenchufa el sensor y pon la llave. Tester en voltios CC, en el enchufe del arnés: '+pin(v)+' con '+pin(r)+'.',de,'Si no llega, desenchufa los otros sensores que usan el cable '+v.c+': uno en corto los bota a todos. Si sigue igual, el cable está cortado hasta '+donde(o,v)+'.');
+   puente(x,c,r,f);
+   x('Señal del sensor','Enchufa el sensor, llave puesta. '+(o.v=='5'?'Mide por detrás del enchufe: '+pin(c)+' con '+pin(r)+'.':'Mira el dato en Cat ET mientras cambia la temperatura, la presión, la posición o el giro.'),o.v=='5'?'Entre 0,2 y 4,8 V, y se mueve al cambiar la condición':'El dato cambia parejo, sin saltos','Si queda pegado y los cables están buenos, el sensor está malo.')}
+  else if(o.k=='pas'||o.k=='niv'){var c=h(/^Señal$/)[0],r=h(/Retorno|Tierra/)[0];
+   x('Resistencia del sensor','Llave cortada. Desenchufa el sensor y mide en ohmios entre sus pines <b>'+c.p+'</b> y <b>'+r.p+'</b>.',o.k=='niv'?'Cambia parejo al mover el flotador. Nunca OL ni 0 Ω':'Cambia al calentarlo. Nunca OL ni 0 Ω','OL es sensor cortado. 0 Ω es sensor en corto. No tengo el valor exacto del SIS: compáralo con uno bueno del mismo N° de parte.');puente(x,c,r,f)}
+  else if(o.k=='vel'){var a=h(/^Señal \+$/)[0],b=h(/^Señal −$/)[0];
+   x('Bobina del sensor','Llave cortada. Desenchufa el sensor y mide en ohmios entre sus dos pines.','Parecido a otro sensor igual. Nunca OL ni 0 Ω','OL es bobina cortada. 0 Ω es bobina en corto: cambia el sensor.');
+   x('Sensor contra el cuerpo','Mide cada pin del sensor contra su cuerpo metálico.','OL, sin continuidad','Si marca, está en corto por dentro: cámbialo.');
+   if(o.mot)x('Voltaje en el arnés','Sensor desenchufado y llave puesta. Mide '+pin(a)+' y después '+pin(b)+', cada uno contra tierra.','2,5 ± 0,2 V en cada uno','Si no da, el problema es el cable o el módulo.');
+   x('Punta del sensor','Saca el sensor y mira la punta.','Limpia, sin virutas ni golpes, y bien asentado','Con virutas o golpeada no lee bien. Límpialo o cámbialo.')}
+  else if(o.k=='sw'){var P=o.w.map(function(z){return pin(z)}).join(', '),s2=h(/Señal|Contacto/)[0],r=h(/Retorno|Tierra/)[0];
+   x('Contacto del interruptor','Llave cortada. Desenchúfalo y mide en ohmios entre sus pines: '+P+'. Hazlo antes y después de accionarlo.','Debe cambiar: cerrado menos de 5 Ω, abierto OL','Si no cambia nunca, está malo o pegado.');
+   if(r)x('Cable hasta el módulo','En el enchufe del arnés une un momento '+pin(s2)+' con '+pin(r)+' y mira el estado en Cat ET.','El estado cambia al unirlos','Si cambia, el cable está bueno y el malo es el interruptor. Si no cambia, el cable está cortado.')}
+  else if(o.k=='sol'){var cs=h(/Corriente|Bobina (izq|der)/),rs=h(/Retorno|Tierra/);
+   x('Resistencia de la bobina','Llave cortada. Desenchufa el solenoide y mide en ohmios entre sus pines: '+cs.map(pin).join(' o ')+' con '+rs.map(pin).join(' o ')+'.','Parecido a otra bobina del mismo N° de parte. Nunca OL ni cerca de 0 Ω','OL es bobina cortada (FMI 05). Cerca de 0 Ω es bobina en corto (FMI 06). No tengo el valor exacto del SIS para esta bobina.');
+   x('Bobina contra el cuerpo','Mide cada pin del solenoide contra su cuerpo metálico.','Más de 20.000 Ω u OL','Si marca menos, la bobina está a tierra: cambia el solenoide.');
+   x('Orden del módulo','Enchúfalo y actívalo con Cat ET, si la pieza aparece en la lista de pruebas.','Se escucha un clic','Si hay orden y la bobina está buena pero no suena, puede estar trabada.')}
+  return R}
+ function donde(o,z){return z.a&&o.mot?'el pin '+z.a+' del ECM del motor':'el módulo (el pin sale en la tabla de cables, más abajo)'}
+ function puente(x,c,r,f){if(f==3||f===null)x('Prueba del puente','Sensor desenchufado y llave puesta. Une '+pin(c)+' con '+pin(r)+' en el enchufe del arnés. Espera 30 segundos mirando Cat ET.',f==3?'El código cambia de FMI 03 a FMI 04':'El dato se va de un extremo al otro','Si cambia, el cable y el módulo están buenos: el malo es el sensor. Si no cambia, está cortado el cable.');
+  else if(f==4)x('Prueba con el sensor desenchufado','Desenchufa el sensor, llave puesta. Espera 30 segundos mirando Cat ET.','El código cambia de FMI 04 a FMI 03','Si cambia, el sensor está en corto: cámbialo. Si sigue en 04, el cable '+c.c+' está tocando tierra.')}
+ function cables(o){var L=o.q=='789'?'cable '+o.s.w+' (pin '+o.s.e+')':o.w.length&&o.w.length<7?o.w.map(function(z){return z.c}).join(', '):'cada cable del componente';
+  return [['Cables cortados','Llave cortada. Desenchufa el componente y el módulo. Mide en ohmios cada cable de punta a punta: '+L+'.','Menos de 5 Ω','Más de 5 Ω u OL: cable cortado o pin malo.'],['Cables en corto','Con los dos lados desenchufados, mide cada cable contra el bastidor y contra los otros cables. No cuentes los cables de tierra: esos sí marcan con el bastidor.','Más de 20.000 Ω u OL','Menos: cable pelado o agua en un enchufe.']]}
+ function ver(R,i){return R.map(function(r,j){return '<div class="mF"><i>'+(i+j)+'</i><div><b>'+r[0]+'</b><p>📍 '+r[1]+'</p><p class="ok">✅ Debe dar: <b>'+r[2]+'</b></p><p class="no">⚠️ '+r[3]+'</p></div></div>'}).join('')}
+ var M=document.createElement('div');M.id='mSenM';
+ function hoja(q,n,cod,card){var o=pieza(q,n),T=tarjetas(card),m=/-(\d+)$/.exec(cod),f=m?+m[1]:null,P=pasa(f,o.k,T),g='';
+  if(q=='789'){g=T.guia||'';if(!g&&o.s.pr&&o.s.pr.map){var fp=[window.pruebaElec,window.prueba027,window.pruebaVF][o.p];g=fp?hueca(o.s.pr.map(function(z){return fp(z[0],z[1])}).filter(Boolean)[0]||''):''}}
+  var R=g?[]:filas(o,f),h='<h3>'+esc(cod)+' · '+esc(o.t)+'</h3><h4>QUÉ ESTÁ PASANDO</h4>'+P[0]+'<p class="sb">Lo marcado en el dibujo es un '+NK[o.k]+'.</p><h4>QUÉ PUEDE SER</h4>'+(P[1]||'<ol>'+P[2].map(function(z){return '<li>'+z+'</li>'}).join('')+'</ol><p class="sb">Van de lo más común a lo menos común.</p>')+(T.falsa?'<h4>¿FALLA REAL O FALSA ALARMA?</h4>'+T.falsa:'');
+  h+='<h4>CÓMO MEDIRLO</h4>';
+  if(o.k=='iny')h+='<div class="e7ojo rojo"><b>PELIGRO:</b> los inyectores trabajan con alto voltaje. Corta la llave y la corriente del ECM antes de tocar un enchufe.</div><p>No midas con la llave puesta. En Cat ET haz la prueba de solenoides de inyectores: dice si está bueno, abierto o en corto. Los cables de cada cilindro salen en la ficha, más abajo.</p>';
+  else if(g)h+=g;
+  else if(R.length)h+=ver(R,1);
+  else h+='<p>Este componente no se mide como un sensor. Sigue <b>CÓMO PROBARLO</b> en la ficha de más abajo, si sale, y revisa los cables así:</p>';
+  if(!/punta a punta|Continuidad/i.test(g))h+=ver(cables(o),R.length+1);
+  h+='<h4>CÓMO DECIDIR</h4><ul><li>La pieza no da lo que debe: <b>cambia la pieza</b>.</li><li>La pieza está buena y un cable no da: <b>repara ese cable o enchufe</b>.</li><li>Pieza y cables buenos: borra el código y pruébalo de nuevo. Si vuelve, recién ahí <b>sospecha del módulo</b>.</li></ul>';
+  if(T.hacer&&f===null)h+='<h4>QUÉ HACER</h4>'+T.hacer;
+  h+='<p class="sb">Los 5 Ω y 20.000 Ω de los cables son referencia general de taller. Confirma siempre los valores en el SIS.</p>';return h}
+ function ficha(q,n){if(q=='773')return document.getElementById('e3f');if(q=='793')return document.getElementById(window.E793.D[n]?'e7fic':'e7f2');return [].filter.call(document.querySelectorAll('#s-electrico .elFicha'),function(e){return e.offsetWidth||e.offsetParent})[0]}
+ function ponM(v){if(va!==v)return;var F=ficha(v.q,v.n);if(!F)return;if(M.nextElementSibling!==F){try{M.innerHTML=hoja(v.q,v.n,v.k,v.card)}catch(e){console.warn('como medir',e);return}F.parentNode.insertBefore(M,F)}}
+ window.sensorHoja=hoja;
+ // si toca otro número del dibujo, la hoja del anterior se quita
+ document.addEventListener('click',function(e){var v=va;if(!v||!M.parentNode||M.contains(e.target)||B.contains(e.target))return;setTimeout(function(){if(va!==v||!M.parentNode)return;var x=[].filter.call(document.querySelectorAll('#s-'+ELE[v.q]+' .num.on'),function(b){return b.offsetWidth})[0];if(x&&x.textContent.trim()!=dato(v.q,v.n)[0]){M.remove();B.children[1].style.display='none'}},700)});
  // ===== ir al dibujo y volver
  var COD={'789':'codigos','773':'cod773','793':'cod793'},ELE={'789':'electrico','773':'elec773','793':'elec793'},B=document.getElementById('mSenV'),va=null;
- function quita(){va=null;B.style.display='none';document.body.classList.remove('mSenOn')}
+ function quita(){va=null;if(M.parentNode)M.remove();B.style.display='none';document.body.classList.remove('mSenOn')}
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mSen button');if(!b)return;var q=b.dataset.q,n=b.dataset.s,s=dato(q,n);
-  va={q:q,card:b.closest('.card')};B.lastChild.textContent=b.dataset.k+' → '+s[0]+' · '+s[1];B.style.display='flex';document.body.classList.add('mSenOn');location.hash=ELE[q];
+  if(M.parentNode)M.remove();B.children[1].style.display='';va={q:q,n:n,k:b.dataset.k,card:b.closest('.card')};B.lastChild.textContent=b.dataset.k+' → '+s[0]+' · '+s[1];B.style.display='flex';document.body.classList.add('mSenOn');location.hash=ELE[q];
   setTimeout(function(){if(q=='789'){var a=n.split(',');window.E789.irA(+a[0],+a[1])}else if(q=='773')window.E773.ir2(n);else if(window.E793.D[n]){window.E793.tab(0);window.E793.sel(n,'e7vis')}else window.E793.ir2(n,'e7v2')},200);
-  var yo=va;[1100,2000,3200,4600].forEach(function(ms){setTimeout(function(){if(va===yo&&!yo.toco)centra(ELE[yo.q])},ms)})});
+  var yo=va;[500,1200,2500].forEach(function(ms){setTimeout(function(){if(!M.parentNode&&!yo.ya){ponM(yo);yo.ya=!!M.parentNode}},ms)});
+  [1100,2000,3200,4600].forEach(function(ms){setTimeout(function(){if(va===yo&&!yo.toco)centra(ELE[yo.q])},ms)})});
  ['touchstart','wheel','mousedown'].forEach(function(n){window.addEventListener(n,function(){if(va)va.toco=1},{passive:true,capture:true})}); // si la persona ya mueve la pantalla, no se la movemos
  // deja el número rojo a la vista si quedó fuera de la pantalla o bajo la barra
  function centra(h){var x=[].filter.call(document.querySelectorAll('#s-'+h+' .num.on'),function(b){return b.offsetWidth&&b.style.display!='none'})[0];if(!x)return;var r=x.getBoundingClientRect(),a=B.offsetHeight;if(r.top<a+50||r.bottom>innerHeight-70)window.scrollBy(0,(r.top+r.bottom)/2-(innerHeight+a)/2)}
+ B.children[1].onclick=function(){if(va)va.toco=1;if(M.parentNode)window.scrollBy({top:M.getBoundingClientRect().top-B.offsetHeight-8,behavior:'smooth'})};
  B.firstChild.onclick=function(){var v=va;quita();if(!v)return;location.hash=COD[v.q];setTimeout(function(){if(v.card&&v.card.isConnected)v.card.scrollIntoView({block:'start'})},120)};
  window.addEventListener('hashchange',function(){if(va&&location.hash!='#'+ELE[va.q])quita()});
 })();
